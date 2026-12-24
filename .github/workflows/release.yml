@@ -67,6 +67,8 @@ jobs:
         with:
           name: npm-tarballs
           path: .pack-artefacts/*.tgz
+          # The action skips a folder whose name starts with a dot unless told not to.
+          include-hidden-files: true
           if-no-files-found: error
 
       - name: detect npm token

@@ -148,6 +148,14 @@ describe('release workflow', () => {
     }
   });
 
+  it('lets the upload action read a folder whose name starts with a dot', () => {
+    const uploads = readdirSync(WORKFLOWS)
+      .flatMap((name) => readWorkflow(name).split(/\n {6}- /))
+      .filter((step) => step.includes('uses: actions/upload-artifact@'));
+    expect(uploads).not.toHaveLength(0);
+    expect(uploads.filter((step) => /[\s"'/]\.\w/.test(step) && !/^ +include-hidden-files: true$/m.test(step))).toEqual([]);
+  });
+
   it('touches GitHub Pages only while the playground is switched on', () => {
     const steps = readWorkflow('playground.yml').split(/\n {6}- /).filter((step) => /uses: actions\/\S*pages/.test(step));
     expect(steps).toHaveLength(3);
