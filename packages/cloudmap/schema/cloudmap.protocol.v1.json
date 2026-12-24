@@ -1,0 +1,986 @@
+{
+  "$comment": "DO NOT EDIT — generated from the zod schemas in packages/cloudmap/src/protocol by scripts/gen-schema.mts (`pnpm --filter @mihari/cloudmap run gen:schema`); CI fails when this file drifts. Every body of the cloudmap.snapshot/v1 wire contract (docs/protocol/snapshot-v1.md): the gzip Envelope of snapshot/delta/declared messages, the plain ≤ 4 KB control messages Hello/Heartbeat/RotateKey, the ConfigResponse and the ErrorBody. $defs also carries MessageKind (X-Cloudmap-Kind header) and ScopeStatus. Same policy as the snapshot schema: additive-only; a breaking change is cloudmap.snapshot/v2 in a new file.",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/mihari-inc/cloudmap/main/packages/cloudmap/schema/cloudmap.protocol.v1.json",
+  "anyOf": [
+    {
+      "$ref": "#/$defs/Envelope"
+    },
+    {
+      "$ref": "#/$defs/Hello"
+    },
+    {
+      "$ref": "#/$defs/Heartbeat"
+    },
+    {
+      "$ref": "#/$defs/RotateKey"
+    },
+    {
+      "$ref": "#/$defs/ConfigResponse"
+    },
+    {
+      "$ref": "#/$defs/ErrorBody"
+    }
+  ],
+  "title": "cloudmap protocol v1 wire bodies",
+  "description": "One of the request or response bodies of the wire contract",
+  "$defs": {
+    "Envelope": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "type": "string",
+          "const": "cloudmap.snapshot/v1"
+        },
+        "agent": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "description": "= fingerprint(publicKey)"
+            },
+            "version": {
+              "type": "string",
+              "minLength": 1
+            },
+            "publicKey": {
+              "type": "string",
+              "minLength": 1,
+              "description": "base64 raw Ed25519 public key; === X-Cloudmap-Public-Key"
+            },
+            "engineVersion": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "id",
+            "version",
+            "publicKey",
+            "engineVersion"
+          ]
+        },
+        "scope": {
+          "$ref": "#/$defs/ScopeRef"
+        },
+        "seq": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "description": "=== X-Cloudmap-Seq"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "snapshot",
+            "delta",
+            "declared"
+          ],
+          "description": "=== X-Cloudmap-Kind; snapshot/declared ⇒ Snapshot.kind live/declared; delta ⇒ patch on the last accepted live snapshot"
+        },
+        "observedAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+        },
+        "ref": {
+          "description": "Deploy sha or tfstate serial+lineage (declared)",
+          "type": "string"
+        },
+        "coverage": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Coverage"
+          }
+        },
+        "stats": {
+          "$ref": "#/$defs/SnapshotStats"
+        },
+        "resources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/IngestableResource"
+          }
+        },
+        "relationships": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Relationship"
+          }
+        },
+        "deleted": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "id"
+            ]
+          },
+          "description": "Resource ids removed since the previous message (delta)"
+        }
+      },
+      "required": [
+        "schema",
+        "agent",
+        "scope",
+        "seq",
+        "kind",
+        "observedAt",
+        "coverage",
+        "stats",
+        "resources",
+        "relationships",
+        "deleted"
+      ],
+      "description": "Body of snapshot/delta/declared messages; every chunk repeats the head and carries a slice of resources, relationships and deleted"
+    },
+    "ScopeRef": {
+      "type": "object",
+      "properties": {
+        "provider": {
+          "type": "string",
+          "enum": [
+            "aws",
+            "azure",
+            "gcp",
+            "kubernetes",
+            "terraform"
+          ],
+          "description": "Target cloud after alias resolution; terraform only for unaliased rows"
+        },
+        "externalId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Equals Scope.account"
+        },
+        "name": {
+          "type": "string"
+        },
+        "platform": {
+          "type": "string"
+        },
+        "region": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "provider",
+        "externalId"
+      ]
+    },
+    "Coverage": {
+      "type": "object",
+      "properties": {
+        "provider": {
+          "type": "string",
+          "enum": [
+            "aws",
+            "azure",
+            "gcp",
+            "kubernetes",
+            "terraform"
+          ],
+          "description": "Target cloud after alias resolution; terraform only for unaliased rows"
+        },
+        "region": {
+          "type": "string"
+        },
+        "service": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "ok",
+            "denied",
+            "throttled",
+            "timeout",
+            "truncated",
+            "unsupported"
+          ]
+        },
+        "rows": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "error": {
+          "description": "Human-readable failure; the field is `error`, never `message`",
+          "type": "string"
+        }
+      },
+      "required": [
+        "provider",
+        "service",
+        "status"
+      ]
+    },
+    "SnapshotStats": {
+      "type": "object",
+      "properties": {
+        "resources": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "relationships": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "byKind": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        }
+      },
+      "required": [
+        "resources",
+        "relationships",
+        "byKind"
+      ]
+    },
+    "IngestableResource": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z2-7]{26}$",
+          "description": "base32(sha256(providerId|typeKey|account|nativeId))[0:26]"
+        },
+        "urn": {
+          "type": "string",
+          "pattern": "^cm:[a-z]+:[^:]+:[^:]+:.+$",
+          "description": "cm:<provider>:<account|clusterUid>:<region|global>:<type>:<local>"
+        },
+        "nativeId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "ARN | lower-cased ARM id | GCP full resource name | k8s metadata.uid | tf:<address>"
+        },
+        "akas": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Cross-system aliases: instance id, ENI id, IPs, DNS names, providerID, host.id …"
+        },
+        "provider": {
+          "type": "string",
+          "enum": [
+            "aws",
+            "azure",
+            "gcp",
+            "kubernetes",
+            "terraform"
+          ],
+          "description": "Target cloud after alias resolution; terraform only for unaliased rows"
+        },
+        "type": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Provider-native type, verbatim"
+        },
+        "kind": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Open union. Documented kinds: organization, account, folder, resource_group, region, availability_zone, network, subnet, network_interface, ip_address, route_table, route, internet_gateway, nat_gateway, vpn_gateway, customer_gateway, transit_gateway, dx_connection, gateway, peering, security_group, network_acl, firewall_rule, load_balancer, target_group, cdn, api, dns_zone, dns_record, certificate, instance, instance_group, container_cluster, node_pool, k8s_node, k8s_namespace, k8s_workload, k8s_pod, k8s_service, k8s_ingress, container, function, database, cache, queue, topic, stream, bucket, volume, snapshot, image, registry, secret, key, iam_role, iam_user, iam_policy, unknown. Consumers treat other values as unknown."
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Open union. Documented categories: compute, storage, networking, database, messaging, security, access_control, dns, management, monitoring, devops, ai, unknown."
+        },
+        "service": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "parentId": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-z2-7]{26}$",
+              "description": "base32(sha256(providerId|typeKey|account|nativeId))[0:26]"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Exactly one parent → a tree"
+        },
+        "placement": {
+          "type": "object",
+          "properties": {
+            "networkId": {
+              "type": "string",
+              "pattern": "^[a-z2-7]{26}$",
+              "description": "base32(sha256(providerId|typeKey|account|nativeId))[0:26]"
+            },
+            "subnetId": {
+              "type": "string",
+              "pattern": "^[a-z2-7]{26}$",
+              "description": "base32(sha256(providerId|typeKey|account|nativeId))[0:26]"
+            },
+            "zone": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "running",
+            "stopped",
+            "pending",
+            "terminated",
+            "available",
+            "creating",
+            "deleting",
+            "error",
+            "unknown"
+          ]
+        },
+        "stateRaw": {
+          "type": "string"
+        },
+        "tags": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+        },
+        "network": {
+          "type": "object",
+          "properties": {
+            "privateIps": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "publicIps": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "dnsNames": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "ports": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 65535
+              }
+            }
+          },
+          "required": [
+            "privateIps",
+            "publicIps",
+            "dnsNames"
+          ]
+        },
+        "exposure": {
+          "type": "string",
+          "enum": [
+            "public",
+            "internal",
+            "none",
+            "unknown"
+          ]
+        },
+        "size": {
+          "type": "object",
+          "properties": {
+            "cpu": {
+              "type": "number",
+              "minimum": 0
+            },
+            "memoryMb": {
+              "type": "number",
+              "minimum": 0
+            },
+            "storageGb": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        },
+        "cost": {
+          "type": "object",
+          "properties": {
+            "hints": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "type": [
+                  "string",
+                  "number"
+                ]
+              }
+            },
+            "monthlyEstimate": {
+              "type": "number",
+              "minimum": 0
+            },
+            "currency": {
+              "type": "string",
+              "enum": [
+                "USD",
+                "EUR"
+              ]
+            },
+            "confidence": {
+              "type": "string",
+              "enum": [
+                "live",
+                "static",
+                "usage",
+                "free"
+              ]
+            }
+          },
+          "required": [
+            "hints"
+          ]
+        },
+        "raw": {
+          "description": "Allowlisted per type, ≤ 32 KB, scrubbed; never env values or user data"
+        },
+        "rawHash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "sha256 of the canonical JSON of raw"
+        },
+        "provenance": {
+          "type": "object",
+          "properties": {
+            "source": {
+              "type": "string",
+              "enum": [
+                "aws-sdk",
+                "aws-config",
+                "azure-arg",
+                "gcp-cai",
+                "k8s-api",
+                "terraform-state",
+                "terraform-plan",
+                "pulumi",
+                "cloudformation",
+                "otel"
+              ],
+              "description": "Observed sources only; `manual` is never ingestable"
+            },
+            "observedAt": {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+            },
+            "firstSeenAt": {
+              "description": "Server fact; never fabricated by a pusher",
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+            },
+            "lastSeenAt": {
+              "description": "Server fact; never fabricated by a pusher",
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+            }
+          },
+          "required": [
+            "source",
+            "observedAt"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "urn",
+        "nativeId",
+        "akas",
+        "provider",
+        "type",
+        "kind",
+        "category",
+        "service",
+        "name",
+        "scope",
+        "parentId",
+        "state",
+        "tags",
+        "exposure",
+        "raw",
+        "rawHash",
+        "provenance"
+      ],
+      "description": "A Resource observed by an agent: the model Resource with provenance.source narrowed to the ingestable sources"
+    },
+    "Scope": {
+      "type": "object",
+      "properties": {
+        "provider": {
+          "type": "string",
+          "enum": [
+            "aws",
+            "azure",
+            "gcp",
+            "kubernetes",
+            "terraform"
+          ],
+          "description": "Target cloud after alias resolution; terraform only for unaliased rows"
+        },
+        "account": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Account id, subscription id, project id or cluster uid"
+        },
+        "region": {
+          "type": "string",
+          "minLength": 1
+        },
+        "zone": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "provider",
+        "account"
+      ]
+    },
+    "Relationship": {
+      "type": "object",
+      "properties": {
+        "key": {
+          "type": "string",
+          "description": "`${type}|${from}|${to}`"
+        },
+        "type": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[^|]+$",
+          "description": "Open union. Documented types: contains, attached_to, member_of, runs_on, routes_to, secured_by, depends_on, exposes, peers_with, represents."
+        },
+        "from": {
+          "type": "string",
+          "pattern": "^[a-z2-7]{26}$",
+          "description": "base32(sha256(providerId|typeKey|account|nativeId))[0:26]"
+        },
+        "to": {
+          "type": "string",
+          "pattern": "^[a-z2-7]{26}$",
+          "description": "base32(sha256(providerId|typeKey|account|nativeId))[0:26]"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "authoritative",
+            "inferred",
+            "declared"
+          ]
+        },
+        "source": {
+          "type": "string",
+          "enum": [
+            "aws-sdk",
+            "aws-config",
+            "azure-arg",
+            "gcp-cai",
+            "k8s-api",
+            "terraform-state",
+            "terraform-plan",
+            "pulumi",
+            "cloudformation",
+            "otel",
+            "manual"
+          ]
+        },
+        "attrs": {
+          "type": "object",
+          "properties": {
+            "port": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 65535
+            },
+            "protocol": {
+              "type": "string"
+            },
+            "path": {
+              "type": "string"
+            },
+            "rule": {
+              "type": "string"
+            }
+          }
+        },
+        "provenance": {
+          "description": "Optional on the wire; never hashed",
+          "type": "object",
+          "properties": {
+            "observedAt": {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+            },
+            "firstSeenAt": {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+            },
+            "lastSeenAt": {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+            }
+          },
+          "required": [
+            "observedAt"
+          ]
+        }
+      },
+      "required": [
+        "key",
+        "type",
+        "from",
+        "to",
+        "confidence",
+        "source"
+      ]
+    },
+    "Hello": {
+      "type": "object",
+      "properties": {
+        "agent": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "description": "= fingerprint(publicKey)"
+            },
+            "version": {
+              "type": "string",
+              "minLength": 1
+            },
+            "engineVersion": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "id",
+            "version",
+            "engineVersion"
+          ]
+        },
+        "scope": {
+          "$ref": "#/$defs/ScopeRef"
+        },
+        "statsByKind": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        }
+      },
+      "required": [
+        "agent",
+        "scope",
+        "statsByKind"
+      ]
+    },
+    "Heartbeat": {
+      "type": "object",
+      "properties": {
+        "agent": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "description": "= fingerprint(publicKey)"
+            },
+            "version": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "id",
+            "version"
+          ]
+        },
+        "scope": {
+          "type": "object",
+          "properties": {
+            "externalId": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "externalId"
+          ]
+        },
+        "stats": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "type": "number"
+          }
+        }
+      },
+      "required": [
+        "agent",
+        "scope"
+      ]
+    },
+    "RotateKey": {
+      "type": "object",
+      "properties": {
+        "agent": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "description": "= fingerprint(publicKey)"
+            }
+          },
+          "required": [
+            "id"
+          ]
+        },
+        "scope": {
+          "type": "object",
+          "properties": {
+            "externalId": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "externalId"
+          ]
+        }
+      },
+      "required": [
+        "agent",
+        "scope"
+      ]
+    },
+    "ConfigResponse": {
+      "type": "object",
+      "properties": {
+        "sourceId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Opaque server-chosen channel id bound into every signature (channelId in older notes)"
+        },
+        "accepted": {
+          "description": "POST responses only",
+          "type": "boolean"
+        },
+        "lastSeq": {
+          "description": "POST responses only",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "runId": {
+          "description": "POST responses only, when a run was enqueued",
+          "type": "string"
+        },
+        "config": {
+          "$ref": "#/$defs/AgentConfig"
+        }
+      },
+      "required": [
+        "sourceId",
+        "config"
+      ]
+    },
+    "AgentConfig": {
+      "type": "object",
+      "properties": {
+        "fullIntervalMin": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "description": "Minutes between full snapshots"
+        },
+        "deltaIntervalSec": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "description": "Seconds between deltas"
+        },
+        "excludedKinds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Kinds the agent must not send"
+        },
+        "maxResources": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991,
+          "description": "Resource cap; beyond it the server truncates deterministically, never refuses"
+        },
+        "scopeStatus": {
+          "$ref": "#/$defs/ScopeStatus"
+        },
+        "reason": {
+          "description": "Human-readable explanation of scopeStatus",
+          "type": "string"
+        },
+        "retryAfterSec": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "lastRunStatus": {
+          "$ref": "#/$defs/LastRunStatus"
+        }
+      },
+      "required": [
+        "fullIntervalMin",
+        "deltaIntervalSec",
+        "excludedKinds",
+        "maxResources",
+        "scopeStatus"
+      ]
+    },
+    "ScopeStatus": {
+      "$ref": "#/$defs/ScopeStatus",
+      "$defs": {
+        "ScopeStatus": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "active",
+            "quota",
+            "disabled"
+          ],
+          "description": "pending = awaiting approval; active = pushes applied; quota = applied but truncated to maxResources; disabled = every push refused"
+        }
+      }
+    },
+    "LastRunStatus": {
+      "type": "object",
+      "properties": {
+        "seq": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "ok",
+            "partial",
+            "failed"
+          ]
+        },
+        "error": {
+          "description": "e.g. SCHEMA_INVALID:<path>, ENVELOPE_HEADER_MISMATCH, INFLATED_TOO_LARGE",
+          "type": "string"
+        }
+      },
+      "required": [
+        "seq",
+        "status"
+      ]
+    },
+    "ErrorBody": {
+      "type": "object",
+      "properties": {
+        "error": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "minLength": 1
+            },
+            "message": {
+              "type": "string"
+            },
+            "url": {
+              "description": "Documentation link",
+              "type": "string"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ]
+        }
+      },
+      "required": [
+        "error"
+      ]
+    },
+    "MessageKind": {
+      "$ref": "#/$defs/MessageKind",
+      "$defs": {
+        "MessageKind": {
+          "type": "string",
+          "enum": [
+            "hello",
+            "snapshot",
+            "delta",
+            "declared",
+            "heartbeat",
+            "rotate-key"
+          ],
+          "description": "Value of the X-Cloudmap-Kind header"
+        }
+      }
+    }
+  }
+}

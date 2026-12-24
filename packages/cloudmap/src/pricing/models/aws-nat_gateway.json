@@ -1,0 +1,37 @@
+{
+  "$comment": "Cost components of a NAT gateway. The hourly charge is knowable; the data charge is the classic surprise line of an AWS bill and is never guessed here.",
+  "id": "aws.nat_gateway",
+  "vendor": "aws",
+  "provider": "aws",
+  "kind": "nat_gateway",
+  "service": "AmazonEC2",
+  "components": [
+    {
+      "id": "nat.hours",
+      "name": "NAT gateway hours",
+      "unit": "Hrs",
+      "quantity": { "kind": "hours" },
+      "price": {
+        "kind": "lookup",
+        "service": "AmazonEC2",
+        "productFamily": "NAT Gateway",
+        "unit": "Hrs",
+        "attributes": { "usagetype": "NatGateway-Hours" }
+      }
+    },
+    {
+      "id": "nat.data-processed",
+      "name": "Data processed",
+      "unit": "GB",
+      "note": "Every gigabyte through the gateway is billed, in either direction.",
+      "quantity": { "kind": "usage", "default": 100 },
+      "price": {
+        "kind": "lookup",
+        "service": "AmazonEC2",
+        "productFamily": "NAT Gateway",
+        "unit": "GB",
+        "attributes": { "usagetype": "NatGateway-Bytes" }
+      }
+    }
+  ]
+}

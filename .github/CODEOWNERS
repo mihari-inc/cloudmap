@@ -1,0 +1,8 @@
+# Licence policy: any change to the allowlist, the exception list or the notices
+# requires a review by the maintainers in the same pull request.
+/scripts/license-*.mjs        @mihari-inc/cloudmap-maintainers
+/scripts/lib/license-*.mjs    @mihari-inc/cloudmap-maintainers
+/LICENSE                      @mihari-inc/cloudmap-maintainers
+/NOTICE                       @mihari-inc/cloudmap-maintainers
+/THIRD_PARTY_LICENSES.md      @mihari-inc/cloudmap-maintainers
+/.github/workflows/ci.yml     @mihari-inc/cloudmap-maintainers

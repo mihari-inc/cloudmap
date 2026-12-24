@@ -1,0 +1,165 @@
+{
+  "skus": [
+    {
+      "name": "services/6F81-5844-456A/skus/2E27-4F75-95CD",
+      "skuId": "2E27-4F75-95CD",
+      "description": "N2 Instance Core running in Belgium",
+      "category": {
+        "serviceDisplayName": "Compute Engine",
+        "resourceFamily": "Compute",
+        "resourceGroup": "N2Standard",
+        "usageType": "OnDemand"
+      },
+      "serviceRegions": ["europe-west1"],
+      "pricingInfo": [
+        {
+          "effectiveTime": "2025-01-01T00:00:00Z",
+          "pricingExpression": {
+            "usageUnit": "h",
+            "usageUnitDescription": "hour",
+            "baseUnit": "s",
+            "baseUnitConversionFactor": 3600,
+            "displayQuantity": 1,
+            "tieredRates": [
+              { "startUsageAmount": 0, "unitPrice": { "currencyCode": "USD", "units": "0", "nanos": 29000000 } }
+            ]
+          },
+          "currencyConversionRate": 1
+        },
+        {
+          "effectiveTime": "2026-08-01T00:00:00Z",
+          "pricingExpression": {
+            "usageUnit": "h",
+            "usageUnitDescription": "hour",
+            "baseUnit": "s",
+            "baseUnitConversionFactor": 3600,
+            "displayQuantity": 1,
+            "tieredRates": [
+              { "startUsageAmount": 0, "unitPrice": { "currencyCode": "USD", "units": "0", "nanos": 31611000 } }
+            ]
+          },
+          "currencyConversionRate": 1
+        }
+      ],
+      "serviceProviderName": "Google",
+      "geoTaxonomy": { "type": "REGIONAL", "regions": ["europe-west1"] }
+    },
+    {
+      "name": "services/6F81-5844-456A/skus/E5F0-6A5D-7BAD",
+      "skuId": "E5F0-6A5D-7BAD",
+      "description": "N2 Instance Ram running in Belgium",
+      "category": {
+        "serviceDisplayName": "Compute Engine",
+        "resourceFamily": "Compute",
+        "resourceGroup": "N2Standard",
+        "usageType": "OnDemand"
+      },
+      "serviceRegions": ["europe-west1"],
+      "pricingInfo": [
+        {
+          "effectiveTime": "2026-08-01T00:00:00Z",
+          "pricingExpression": {
+            "usageUnit": "GiBy.h",
+            "usageUnitDescription": "gibibyte hour",
+            "baseUnit": "By.s",
+            "baseUnitConversionFactor": 3865470566400,
+            "displayQuantity": 1,
+            "tieredRates": [
+              { "startUsageAmount": 0, "unitPrice": { "currencyCode": "USD", "units": "0", "nanos": 4237000 } }
+            ]
+          },
+          "currencyConversionRate": 1
+        }
+      ],
+      "serviceProviderName": "Google"
+    },
+    {
+      "name": "services/6F81-5844-456A/skus/1A1A-2B2B-3C3C",
+      "skuId": "1A1A-2B2B-3C3C",
+      "description": "Spot Preemptible N2 Instance Core running in Belgium",
+      "category": {
+        "serviceDisplayName": "Compute Engine",
+        "resourceFamily": "Compute",
+        "resourceGroup": "N2Standard",
+        "usageType": "Preemptible"
+      },
+      "serviceRegions": ["europe-west1"],
+      "pricingInfo": [
+        {
+          "effectiveTime": "2026-08-01T00:00:00Z",
+          "pricingExpression": {
+            "usageUnit": "h",
+            "usageUnitDescription": "hour",
+            "baseUnit": "s",
+            "baseUnitConversionFactor": 3600,
+            "displayQuantity": 1,
+            "tieredRates": [
+              { "startUsageAmount": 0, "unitPrice": { "currencyCode": "USD", "units": "0", "nanos": 7654000 } }
+            ]
+          },
+          "currencyConversionRate": 1
+        }
+      ],
+      "serviceProviderName": "Google"
+    },
+    {
+      "name": "services/6F81-5844-456A/skus/4D4D-5E5E-6F6F",
+      "skuId": "4D4D-5E5E-6F6F",
+      "description": "Commitment v1: N2 Cpu in Belgium for 1 Year",
+      "category": {
+        "serviceDisplayName": "Compute Engine",
+        "resourceFamily": "Compute",
+        "resourceGroup": "N2Standard",
+        "usageType": "Commit1Yr"
+      },
+      "serviceRegions": ["europe-west1"],
+      "pricingInfo": [
+        {
+          "effectiveTime": "2026-08-01T00:00:00Z",
+          "pricingExpression": {
+            "usageUnit": "h",
+            "usageUnitDescription": "hour",
+            "baseUnit": "s",
+            "baseUnitConversionFactor": 3600,
+            "displayQuantity": 1,
+            "tieredRates": [
+              { "startUsageAmount": 0, "unitPrice": { "currencyCode": "USD", "units": "0", "nanos": 19915000 } }
+            ]
+          },
+          "currencyConversionRate": 1
+        }
+      ],
+      "serviceProviderName": "Google"
+    },
+    {
+      "name": "services/6F81-5844-456A/skus/7G7G-8H8H-9I9I",
+      "skuId": "7G7G-8H8H-9I9I",
+      "description": "N2 Instance Core running in Americas",
+      "category": {
+        "serviceDisplayName": "Compute Engine",
+        "resourceFamily": "Compute",
+        "resourceGroup": "N2Standard",
+        "usageType": "OnDemand"
+      },
+      "serviceRegions": ["us-central1"],
+      "pricingInfo": [
+        {
+          "effectiveTime": "2026-08-01T00:00:00Z",
+          "pricingExpression": {
+            "usageUnit": "h",
+            "usageUnitDescription": "hour",
+            "baseUnit": "s",
+            "baseUnitConversionFactor": 3600,
+            "displayQuantity": 1,
+            "tieredRates": [
+              { "startUsageAmount": 0, "unitPrice": { "currencyCode": "USD", "units": "0", "nanos": 27180000 } }
+            ]
+          },
+          "currencyConversionRate": 1
+        }
+      ],
+      "serviceProviderName": "Google"
+    }
+  ],
+  "nextPageToken": "COMPUTE-PAGE-2"
+}

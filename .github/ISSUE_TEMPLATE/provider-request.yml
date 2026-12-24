@@ -1,0 +1,35 @@
+name: Provider request
+description: Ask for a new cloud or platform discovery provider, or a new resource type in an existing one.
+labels: [provider]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Providers are added one at a time and only against a public, permissively licensed SDK.
+        Please check the "What is supported / what is not" section of the README first.
+  - type: input
+    id: provider
+    attributes:
+      label: Provider or resource type
+      placeholder: "e.g. AWS::ElastiCache::ReplicationGroup, or a whole new platform"
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What would appear on the map, and how it relates to existing resources
+      description: Containment (what is it inside of) and edges (what does it talk to, secure, route to).
+    validations:
+      required: true
+  - type: textarea
+    id: api
+    attributes:
+      label: Read-only API calls involved and their licence
+      description: SDK package, version, SPDX licence, and the least-privilege permissions needed.
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Contribution
+      options:
+        - label: I can record redacted fixtures for this provider.
+        - label: I can open a pull request.

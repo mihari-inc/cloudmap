@@ -1,0 +1,60 @@
+# SPDX-License-Identifier: MIT
+#
+# Host install of the cloudmap agent.
+#
+# The two secrets are read from an EnvironmentFile that only root can read, and
+# never appear on the ExecStart line: a unit file is world-readable and
+# `systemctl show` prints the command line, so a token or a seed written there
+# is a leaked secret. The unit is otherwise as locked down as a process that
+# only reads a cloud API and writes to one directory can be.
+[Unit]
+Description=cloudmap agent — pushes a signed cloud topology snapshot to Mihari
+Documentation=https://github.com/mihari-inc/cloudmap
+After=network-online.target
+Wants=network-online.target
+# [Unit], not [Service]: both directives moved here in systemd v230 and are
+# ignored (with an "Unknown key name" warning) anywhere else. The agent paces
+# itself from the server's configuration; a crash loop must not turn into a
+# request loop, and with Restart=always that only holds if the rate limit is
+# actually parsed.
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=cloudmap
+Group=cloudmap
+
+# CLOUDMAP_TOKEN, CLOUDMAP_AGENT_KEY, CLOUDMAP_INGEST_URL. Keep it 0600, owned by root.
+EnvironmentFile=/etc/cloudmap/agent.env
+ExecStart=/usr/bin/cloudmap agent --source aws --scope account --key-file /var/lib/cloudmap/agent.key
+
+Restart=always
+RestartSec=30s
+
+# The key file is the only thing the process writes.
+StateDirectory=cloudmap
+StateDirectoryMode=0700
+ReadWritePaths=/var/lib/cloudmap
+
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+LockPersonality=yes
+MemoryDenyWriteExecute=no
+SystemCallArchitectures=native
+CapabilityBoundingSet=
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

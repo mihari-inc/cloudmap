@@ -1,0 +1,30 @@
+{
+  "schema": "cloudmap.icons/v1",
+  "comment": "Checksum pins of the vendor icon archives `cloudmap icons fetch` can bring onto a user's machine. None of this artwork ships with cloudmap: the AWS, Azure and Google Cloud architecture icon sets are published under each vendor's own terms (NOASSERTION), so the published packages carry none of it and a user fetches what they want, having accepted those terms. An empty `sha256` means the archive is not pinned yet: the fetch then refuses to run rather than accepting whatever bytes arrive, and the user passes the digest they verified themselves with --sha256. An empty `url` means this build points at no download location, and the archive must be supplied with --from.",
+  "sets": [
+    {
+      "id": "aws",
+      "name": "AWS Architecture Icons",
+      "terms": "https://aws.amazon.com/architecture/icons/",
+      "archive": "aws-architecture-icons.zip",
+      "url": "",
+      "sha256": ""
+    },
+    {
+      "id": "azure",
+      "name": "Azure architecture icons",
+      "terms": "https://learn.microsoft.com/azure/architecture/icons/",
+      "archive": "azure-architecture-icons.zip",
+      "url": "",
+      "sha256": ""
+    },
+    {
+      "id": "gcp",
+      "name": "Google Cloud architecture icons",
+      "terms": "https://cloud.google.com/icons",
+      "archive": "google-cloud-architecture-icons.zip",
+      "url": "",
+      "sha256": ""
+    }
+  ]
+}

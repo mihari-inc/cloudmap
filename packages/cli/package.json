@@ -1,0 +1,87 @@
+{
+  "name": "@mihari/cloudmap-cli",
+  "version": "0.1.0",
+  "description": "Command line for @mihari/cloudmap: import IaC, validate, diff, layout, render and push snapshots. Not affiliated with AWS Cloud Map.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mihari-inc/cloudmap.git",
+    "directory": "packages/cli"
+  },
+  "homepage": "https://github.com/mihari-inc/cloudmap#readme",
+  "bugs": "https://github.com/mihari-inc/cloudmap/issues",
+  "keywords": [
+    "cloudmap",
+    "cli",
+    "terraform",
+    "topology",
+    "svg"
+  ],
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "bin": {
+    "cloudmap": "./bin/cloudmap.mjs"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "types": "./dist/index.d.ts",
+  "files": [
+    "bin",
+    "deploy",
+    "dist",
+    "README.md",
+    "LICENSE",
+    "NOTICE",
+    "THIRD_PARTY_LICENSES.md",
+    "icons.manifest.json",
+    "tools.manifest.json"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "node --disable-warning=ExperimentalWarning src/dev/cloudmap.mjs",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "prepack": "node ../../scripts/sync-legal.mjs"
+  },
+  "dependencies": {
+    "@mihari/cloudmap": "workspace:*",
+    "c12": "3.3.4",
+    "citty": "0.2.2"
+  },
+  "peerDependencies": {
+    "@aws-icons/svg": "4.1.1",
+    "@mihari/cloudmap-aws": "0.1.0",
+    "@mihari/cloudmap-azure": "0.1.0",
+    "@mihari/cloudmap-gcp": "0.1.0",
+    "@mihari/cloudmap-k8s": "0.1.0"
+  },
+  "peerDependenciesMeta": {
+    "@aws-icons/svg": {
+      "optional": true
+    },
+    "@mihari/cloudmap-aws": {
+      "optional": true
+    },
+    "@mihari/cloudmap-azure": {
+      "optional": true
+    },
+    "@mihari/cloudmap-gcp": {
+      "optional": true
+    },
+    "@mihari/cloudmap-k8s": {
+      "optional": true
+    }
+  }
+}

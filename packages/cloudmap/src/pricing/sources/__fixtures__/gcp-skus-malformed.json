@@ -1,0 +1,25 @@
+{
+  "skus": [
+    {
+      "name": "services/6F81-5844-456A/skus/BAD0-BAD0-BAD0",
+      "skuId": "BAD0-BAD0-BAD0",
+      "description": "N2 Instance Core running in Belgium",
+      "category": {
+        "serviceDisplayName": "Compute Engine",
+        "resourceFamily": "Compute",
+        "usageType": "OnDemand"
+      },
+      "serviceRegions": ["europe-west1"],
+      "pricingInfo": [
+        {
+          "effectiveTime": "2026-08-01T00:00:00Z",
+          "pricingExpression": {
+            "usageUnitDescription": "hour",
+            "tieredRates": []
+          }
+        }
+      ]
+    }
+  ],
+  "nextPageToken": ""
+}

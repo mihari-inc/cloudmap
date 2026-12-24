@@ -1,0 +1,183 @@
+name: CI
+
+# On `main` it is `release.yml` that calls it: what CI refuses is never published.
+on:
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+env:
+  # Canonical licence allowlist — the single statement; scripts/lib/license-policy.mjs
+  # carries the same string and scripts/license-check.mjs fails when the two drift.
+  CLOUDMAP_LICENSE_ALLOWLIST: "Apache-2.0;MIT;ISC;BSD-2-Clause;BSD-3-Clause;0BSD;Unlicense;CC0-1.0;(MIT OR CC0-1.0);Python-2.0"
+
+jobs:
+  verify:
+    name: build · typecheck · test (node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ["22.13", "24"]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4.3.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: ${{ matrix.node }}
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+        env:
+          # Dev-only tools (html-validate, license-checker-rseidelsohn) declare Node >=24;
+          # .npmrc engine-strict stays on for the Node 24 leg and is relaxed on the oldest supported Node.
+          npm_config_engine_strict: ${{ matrix.node == '24' }}
+      - name: xmllint for the mxfile.xsd assertions
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq libxml2-utils
+      - run: pnpm build
+      - run: pnpm typecheck
+      - run: pnpm lint
+      - run: pnpm test:coverage
+
+  schema:
+    name: schema drift
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4.3.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "24"
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm schema
+      - run: git diff --exit-code -- packages/cloudmap/schema/ packages/cloudmap/src/registry/ || (echo "generated files are stale — run 'pnpm schema' and commit" && exit 1)
+
+  golden:
+    name: golden double render
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4.3.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "24"
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: xmllint for the mxfile.xsd assertions
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq libxml2-utils
+      - run: pnpm build
+      - run: pnpm golden:double-render
+      - name: every .drawio golden validates against the mxfile schema
+        run: xmllint --noout --schema fixtures/drawio/mxfile.xsd fixtures/golden/render/*.drawio
+
+  licenses:
+    # license-checker-rseidelsohn 5.0.1 declares engines.node >=24: Node 24 only.
+    name: licences (node 24)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4.3.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "24"
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run licenses
+
+  pack:
+    name: pack smoke (node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ["22.13", "24"]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4.3.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: ${{ matrix.node }}
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+        env:
+          npm_config_engine_strict: ${{ matrix.node == '24' }}
+      - run: pnpm build
+      - run: pnpm pack-smoke
+      - name: are the types wrong
+        run: pnpm exec attw --pack packages/cloudmap
+
+  size:
+    name: bundle budget · exports map
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4.3.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "24"
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - name: exports map matches dist/
+        run: pnpm run check:exports
+      - name: ./view + ./render within the gzip budget
+        run: pnpm run size
+      - name: browser graph — no Node builtin, no lazily-split provider type table
+        run: pnpm run check:browser-graph
+
+  # Seven jobs and not one of them opened a browser, so every claim about the Web
+  # Worker, the Blob runner and "the file never leaves your tab" rested on a unit test
+  # with a fake worker. This job is the only thing that proves any of it.
+  browser:
+    name: playground · drop test (chromium)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4.3.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "24"
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm run playground:build
+      - name: chromium only — the specs assert engine behaviour, not vendor rendering
+        run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm run playground:test
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: failure()
+        with:
+          name: playwright-report
+          path: playground/playwright-report
+          retention-days: 7
+
+  image:
+    name: agent image · build · contract
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      # Builds from this checkout, in the image's own build stage: no Node and
+      # no pnpm on the runner are involved, so the job proves the Dockerfile
+      # alone is enough.
+      - name: build the agent image
+        run: sh scripts/agent-image-build.sh cloudmap-agent:ci
+      - name: the image keeps what the chart relies on
+        run: sh scripts/agent-image-test.sh cloudmap-agent:ci
+
+  hygiene:
+    name: secrets · paths · headers
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4.3.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "24"
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: no absolute home paths or private names in tracked files
+        run: node scripts/check-forbidden-text.mjs
+      - name: SPDX header on every source file
+        run: node scripts/check-headers.mjs

@@ -1,0 +1,35 @@
+{
+  "Resources": {
+    "Vpc8378EB38": {
+      "Type": "AWS::EC2::VPC",
+      "Properties": {
+        "CidrBlock": "10.40.0.0/16",
+        "EnableDnsHostnames": true,
+        "Tags": [{ "Key": "Name", "Value": "CmNetworkStack/Vpc" }]
+      },
+      "Metadata": { "aws:cdk:path": "CmNetworkStack/Vpc/Resource" }
+    },
+    "VpcPublicSubnet1Subnet5C2D37C4": {
+      "Type": "AWS::EC2::Subnet",
+      "Properties": {
+        "VpcId": { "Ref": "Vpc8378EB38" },
+        "CidrBlock": "10.40.0.0/18",
+        "AvailabilityZone": "eu-west-1a",
+        "MapPublicIpOnLaunch": true
+      }
+    },
+    "VpcPrivateSubnet1Subnet536B997A": {
+      "Type": "AWS::EC2::Subnet",
+      "Properties": {
+        "VpcId": { "Ref": "Vpc8378EB38" },
+        "CidrBlock": "10.40.128.0/18",
+        "AvailabilityZone": "eu-west-1b",
+        "MapPublicIpOnLaunch": false
+      }
+    },
+    "VpcIGWD7BA715C": {
+      "Type": "AWS::EC2::InternetGateway",
+      "Properties": {}
+    }
+  }
+}

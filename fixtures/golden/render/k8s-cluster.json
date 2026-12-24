@@ -1,0 +1,297 @@
+{
+  "scene": {
+    "bands": [
+      {
+        "containerId": "6xcpfphwhoilobxuvepd2sbrp5",
+        "rect": {
+          "h": 162,
+          "w": 188,
+          "x": 80,
+          "y": 200
+        },
+        "zone": "eu-west-1a"
+      },
+      {
+        "containerId": "qohcc5ii7ucn3kjvfho7fhqgzi",
+        "rect": {
+          "h": 92,
+          "w": 148,
+          "x": 20,
+          "y": 438
+        },
+        "zone": "eu-west-1a"
+      }
+    ],
+    "bounds": {
+      "h": 550,
+      "w": 644,
+      "x": 0,
+      "y": 0
+    },
+    "edges": [
+      {
+        "confidence": "inferred",
+        "from": "knu3pa4u4i4qtlmkblpqcflnrb",
+        "id": "exposes|knu3pa4u4i4qtlmkblpqcflnrb|5ux6aczj2gf3d5ijf4dropvlm6",
+        "kind": "exposes",
+        "points": [
+          [
+            390,
+            138
+          ],
+          [
+            174,
+            251
+          ]
+        ],
+        "to": "5ux6aczj2gf3d5ijf4dropvlm6"
+      },
+      {
+        "confidence": "authoritative",
+        "from": "6xcpfphwhoilobxuvepd2sbrp5",
+        "id": "member_of|6xcpfphwhoilobxuvepd2sbrp5|5ux6aczj2gf3d5ijf4dropvlm6",
+        "kind": "member_of",
+        "points": [
+          [
+            174,
+            266
+          ],
+          [
+            174,
+            251
+          ]
+        ],
+        "to": "5ux6aczj2gf3d5ijf4dropvlm6"
+      },
+      {
+        "confidence": "authoritative",
+        "from": "ea62cp2achibxr65m3zfjn5ug7",
+        "id": "member_of|ea62cp2achibxr65m3zfjn5ug7|6xcpfphwhoilobxuvepd2sbrp5",
+        "kind": "member_of",
+        "points": [
+          [
+            174,
+            281
+          ],
+          [
+            174,
+            266
+          ]
+        ],
+        "to": "6xcpfphwhoilobxuvepd2sbrp5"
+      },
+      {
+        "confidence": "authoritative",
+        "from": "knu3pa4u4i4qtlmkblpqcflnrb",
+        "id": "routes_to|knu3pa4u4i4qtlmkblpqcflnrb|tepugzzm7hkxvt7ub2le3oakbx",
+        "kind": "routes_to",
+        "points": [
+          [
+            390,
+            138
+          ],
+          [
+            538,
+            138
+          ]
+        ],
+        "to": "tepugzzm7hkxvt7ub2le3oakbx"
+      },
+      {
+        "confidence": "authoritative",
+        "from": "tepugzzm7hkxvt7ub2le3oakbx",
+        "id": "routes_to|tepugzzm7hkxvt7ub2le3oakbx|ea62cp2achibxr65m3zfjn5ug7",
+        "kind": "routes_to",
+        "points": [
+          [
+            538,
+            138
+          ],
+          [
+            174,
+            281
+          ]
+        ],
+        "to": "ea62cp2achibxr65m3zfjn5ug7"
+      },
+      {
+        "confidence": "authoritative",
+        "from": "ea62cp2achibxr65m3zfjn5ug7",
+        "id": "runs_on|ea62cp2achibxr65m3zfjn5ug7|ibdd6keoqe4nudyenaeapydqg4",
+        "kind": "runs_on",
+        "points": [
+          [
+            174,
+            281
+          ],
+          [
+            94,
+            484
+          ]
+        ],
+        "to": "ibdd6keoqe4nudyenaeapydqg4"
+      }
+    ],
+    "nodes": [
+      {
+        "badges": [],
+        "depth": 2,
+        "icon": "k8s:deploy",
+        "id": "5ux6aczj2gf3d5ijf4dropvlm6",
+        "kind": "k8s_workload",
+        "label": "web",
+        "parentId": "5wde6ws5bnqphxdklgjqlu6zdk",
+        "rect": {
+          "h": 302,
+          "w": 268,
+          "x": 40,
+          "y": 100
+        },
+        "status": "ok"
+      },
+      {
+        "badges": [],
+        "depth": 1,
+        "icon": "k8s:ns",
+        "id": "5wde6ws5bnqphxdklgjqlu6zdk",
+        "kind": "k8s_namespace",
+        "label": "shop",
+        "parentId": "qohcc5ii7ucn3kjvfho7fhqgzi",
+        "rect": {
+          "h": 372,
+          "w": 604,
+          "x": 20,
+          "y": 50
+        },
+        "status": "ok"
+      },
+      {
+        "badges": [],
+        "depth": 3,
+        "icon": "k8s:rs",
+        "id": "6xcpfphwhoilobxuvepd2sbrp5",
+        "kind": "k8s_workload",
+        "label": "web-7d9f8c6b5",
+        "parentId": "5ux6aczj2gf3d5ijf4dropvlm6",
+        "rect": {
+          "h": 232,
+          "w": 228,
+          "x": 60,
+          "y": 150
+        },
+        "status": "ok"
+      },
+      {
+        "badges": [],
+        "depth": 5,
+        "icon": "lu:box",
+        "id": "e3g7yy3otcltpuk2ln26ieods3",
+        "kind": "container",
+        "label": "web",
+        "parentId": "ea62cp2achibxr65m3zfjn5ug7",
+        "rect": {
+          "h": 76,
+          "w": 132,
+          "x": 108,
+          "y": 258
+        },
+        "status": "ok"
+      },
+      {
+        "badges": [],
+        "depth": 4,
+        "icon": "k8s:pod",
+        "id": "ea62cp2achibxr65m3zfjn5ug7",
+        "kind": "k8s_pod",
+        "label": "web-7d9f8c6b5-x2k9q",
+        "parentId": "6xcpfphwhoilobxuvepd2sbrp5",
+        "rect": {
+          "h": 146,
+          "w": 172,
+          "x": 88,
+          "y": 208
+        },
+        "status": "ok"
+      },
+      {
+        "badges": [],
+        "depth": 1,
+        "icon": "k8s:node",
+        "id": "ibdd6keoqe4nudyenaeapydqg4",
+        "kind": "k8s_node",
+        "label": "ip-10-0-1-10.eu-west-1.compute.internal",
+        "parentId": "qohcc5ii7ucn3kjvfho7fhqgzi",
+        "rect": {
+          "h": 76,
+          "w": 132,
+          "x": 28,
+          "y": 446
+        },
+        "status": "ok"
+      },
+      {
+        "badges": [
+          {
+            "kind": "exposure",
+            "label": "public",
+            "severity": "degraded"
+          }
+        ],
+        "depth": 2,
+        "icon": "k8s:ing",
+        "id": "knu3pa4u4i4qtlmkblpqcflnrb",
+        "kind": "k8s_ingress",
+        "label": "web",
+        "parentId": "5wde6ws5bnqphxdklgjqlu6zdk",
+        "rect": {
+          "h": 76,
+          "w": 132,
+          "x": 324,
+          "y": 100
+        },
+        "status": "ok"
+      },
+      {
+        "badges": [],
+        "depth": 0,
+        "icon": "k8s:control-plane",
+        "id": "qohcc5ii7ucn3kjvfho7fhqgzi",
+        "kind": "container_cluster",
+        "label": "shop-eu",
+        "parentId": null,
+        "rect": {
+          "h": 550,
+          "w": 644,
+          "x": 0,
+          "y": 0
+        },
+        "status": "ok"
+      },
+      {
+        "badges": [
+          {
+            "kind": "exposure",
+            "label": "internal",
+            "severity": "degraded"
+          }
+        ],
+        "depth": 2,
+        "icon": "k8s:svc",
+        "id": "tepugzzm7hkxvt7ub2le3oakbx",
+        "kind": "k8s_service",
+        "label": "web",
+        "parentId": "5wde6ws5bnqphxdklgjqlu6zdk",
+        "rect": {
+          "h": 76,
+          "w": 132,
+          "x": 472,
+          "y": 100
+        },
+        "status": "ok"
+      }
+    ],
+    "projection": "2d"
+  },
+  "schema": "cloudmap.scene/v1",
+  "snapshot": "fixture-k8s-cluster"
+}

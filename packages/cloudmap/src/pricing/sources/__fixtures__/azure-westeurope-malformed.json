@@ -1,0 +1,20 @@
+{
+  "BillingCurrency": "EUR",
+  "Count": 1,
+  "NextPageLink": null,
+  "Items": [
+    {
+      "currencyCode": "EUR",
+      "retailPrice": "0.096",
+      "armRegionName": "westeurope",
+      "meterName": "D8s v3",
+      "skuName": "D8s v3",
+      "productName": "Virtual Machines Dsv3 Series",
+      "serviceName": "Virtual Machines",
+      "serviceFamily": "Compute",
+      "unitOfMeasure": "1 Hour",
+      "type": "Consumption",
+      "armSkuName": "Standard_D8s_v3"
+    }
+  ]
+}

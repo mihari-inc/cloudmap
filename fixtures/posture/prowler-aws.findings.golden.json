@@ -1,0 +1,102 @@
+{
+  "findings": [
+    {
+      "assetKind": "cloud",
+      "resourceKey": "opg2gf7z5ucez3b7ap4qsycusx",
+      "resolved": true,
+      "checkId": "chk-cloud-aws",
+      "fingerprintKey": "d0601cb4a873757c36fd6a8f65053d3911e5e722",
+      "category": "config",
+      "severity": "critical",
+      "title": "Ensure there are no Public Accessible RDS instances.",
+      "detail": "RDS Instance orders is set as publicly accessible.\n\nEnsure there are no Public Accessible RDS instances.\n\nA publicly reachable database is one credential away from a breach.",
+      "location": "123456789012/eu-west-1/orders",
+      "fixTime": "—",
+      "fixAvailable": true,
+      "fixVersion": null,
+      "tldr": "RDS Instance orders is set as publicly accessible.",
+      "remediation": {
+        "summary": "Do not allow public access to the RDS instance: set PubliclyAccessible to false.",
+        "snippet": "aws rds modify-db-instance --db-instance-identifier orders --no-publicly-accessible",
+        "sentinel": false
+      },
+      "eventCode": "rds_instance_no_public_access",
+      "source": "prowler"
+    },
+    {
+      "assetKind": "cloud",
+      "resourceKey": "fucoj26qbc4gz5d5qfcw2w24tf",
+      "resolved": true,
+      "checkId": "chk-cloud-aws",
+      "fingerprintKey": "31f654423979b8eb7aef0cf3817bf95ef6ba55f3",
+      "category": "network",
+      "severity": "high",
+      "title": "Ensure no security groups allow ingress from 0.0.0.0/0 to port 22.",
+      "detail": "Security group sg-0123456789abcdef0 has SSH open to 0.0.0.0/0.\n\nEnsure no security groups allow ingress from 0.0.0.0/0 to port 22.",
+      "location": "123456789012/eu-west-1/shop-web-sg",
+      "fixTime": "—",
+      "fixAvailable": true,
+      "fixVersion": null,
+      "tldr": "Security group sg-0123456789abcdef0 has SSH open to 0.0.0.0/0.",
+      "remediation": {
+        "summary": "Restrict the ingress rule to the CIDR ranges that must reach port 22.",
+        "snippet": null,
+        "sentinel": false
+      },
+      "eventCode": "ec2_securitygroup_allow_ingress_from_internet_to_port_22",
+      "source": "prowler"
+    },
+    {
+      "assetKind": "cloud",
+      "resourceKey": "dhciylseajwmzi6jlu26imjj7j",
+      "resolved": true,
+      "checkId": "chk-cloud-aws",
+      "fingerprintKey": "78ab5cd39867f448688d2fd2e12c90e798b21154",
+      "category": "tls",
+      "severity": "medium",
+      "title": "Check if Elastic Load Balancers have insecure SSL ciphers.",
+      "detail": "ELBv2 shop-web has listeners with insecure SSL protocols or ciphers.",
+      "location": "123456789012/eu-west-1/shop-web",
+      "fixTime": "—",
+      "fixAvailable": true,
+      "fixVersion": null,
+      "tldr": "ELBv2 shop-web has listeners with insecure SSL protocols or ciphers.",
+      "remediation": {
+        "summary": "Use a security policy that only negotiates TLS 1.2 or above.",
+        "snippet": null,
+        "sentinel": false
+      },
+      "eventCode": "elbv2_insecure_ssl_ciphers",
+      "source": "prowler"
+    },
+    {
+      "assetKind": "cloud",
+      "resourceKey": "arn:aws:s3:::shop-backups",
+      "resolved": false,
+      "checkId": "chk-cloud-aws",
+      "fingerprintKey": "8c16e0429ce1b874495e9f0b55a978779568e100",
+      "category": "config",
+      "severity": "high",
+      "title": "Ensure there are no S3 buckets open to the Internet.",
+      "detail": "S3 Bucket shop-backups is publicly accessible.",
+      "location": "123456789012/eu-west-1/shop-backups",
+      "fixTime": "—",
+      "fixAvailable": true,
+      "fixVersion": null,
+      "tldr": "S3 Bucket shop-backups is publicly accessible.",
+      "remediation": {
+        "summary": "Enable the bucket-level public access block.",
+        "snippet": null,
+        "sentinel": false
+      },
+      "eventCode": "s3_bucket_public_access",
+      "source": "prowler"
+    }
+  ],
+  "ranCheckIds": [
+    "chk-cloud-aws"
+  ],
+  "passed": 2,
+  "unresolved": 1,
+  "skipped": 0
+}

@@ -1,0 +1,58 @@
+{
+  "Resources": {
+    "AppSecurityGroupDD263621": {
+      "Type": "AWS::EC2::SecurityGroup",
+      "Properties": {
+        "GroupDescription": "CmAppStack/AppSecurityGroup",
+        "VpcId": "vpc-0a1b2c3d4e5f60718"
+      }
+    },
+    "AppQueue3F0E2C0D": {
+      "Type": "AWS::SQS::Queue",
+      "Properties": {
+        "QueueName": "cm-cdk-app",
+        "VisibilityTimeout": 300
+      }
+    },
+    "AppFunctionF1E2D3C4": {
+      "Type": "AWS::Lambda::Function",
+      "DependsOn": ["AppQueue3F0E2C0D"],
+      "Properties": {
+        "Runtime": "nodejs22.x",
+        "Handler": "index.handler",
+        "MemorySize": 512,
+        "Timeout": 30,
+        "Role": { "Fn::GetAtt": ["AppFunctionRole9A8B7C6D", "Arn"] },
+        "Environment": {
+          "Variables": {
+            "QUEUE_URL": { "Ref": "AppQueue3F0E2C0D" },
+            "API_TOKEN": "hunter2"
+          }
+        }
+      }
+    },
+    "AppFunctionRole9A8B7C6D": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "RoleName": "cm-cdk-app-fn",
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": "sts:AssumeRole",
+              "Principal": { "Service": "lambda.amazonaws.com" }
+            }
+          ]
+        }
+      }
+    },
+    "AppTable7A2B3C4D": {
+      "Type": "AWS::DynamoDB::Table",
+      "Properties": {
+        "TableName": "cm-cdk-app",
+        "BillingMode": "PAY_PER_REQUEST"
+      }
+    }
+  }
+}

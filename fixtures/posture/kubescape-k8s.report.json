@@ -1,0 +1,64 @@
+{
+  "generationTime": "2026-09-15T08:00:00Z",
+  "summaryDetails": {
+    "controls": {
+      "C-0016": { "name": "Allow privilege escalation", "status": "failed", "scoreFactor": 4 },
+      "C-0017": { "name": "Immutable container filesystem", "status": "failed", "scoreFactor": 3 },
+      "C-0034": { "name": "Automatic mapping of service account", "status": "passed", "scoreFactor": 6 }
+    }
+  },
+  "resources": [
+    {
+      "resourceID": "apps/v1/shop/Deployment/web",
+      "object": {
+        "apiVersion": "apps/v1",
+        "kind": "Deployment",
+        "metadata": { "name": "web", "namespace": "shop", "uid": "1b2c3d4e-5f60-4718-9a2b-3c4d5e6f7a8b" }
+      }
+    },
+    {
+      "resourceID": "/v1/shop/Service/web",
+      "object": {
+        "apiVersion": "v1",
+        "kind": "Service",
+        "metadata": { "name": "web", "namespace": "shop", "uid": "4d5e6f7a-8b9c-4d0e-9f1a-2b3c4d5e6f7a" }
+      }
+    }
+  ],
+  "results": [
+    {
+      "resourceID": "apps/v1/shop/Deployment/web",
+      "controls": [
+        {
+          "controlID": "C-0016",
+          "name": "Allow privilege escalation",
+          "status": { "status": "failed" },
+          "rules": [
+            {
+              "name": "rule-allow-privilege-escalation",
+              "status": "failed",
+              "paths": [{ "failedPath": "spec.template.spec.containers[0].securityContext.allowPrivilegeEscalation" }]
+            }
+          ]
+        },
+        {
+          "controlID": "C-0034",
+          "name": "Automatic mapping of service account",
+          "status": { "status": "passed" },
+          "rules": []
+        }
+      ]
+    },
+    {
+      "resourceID": "/v1/shop/Service/web",
+      "controls": [
+        {
+          "controlID": "C-0017",
+          "name": "Immutable container filesystem",
+          "status": { "status": "failed" },
+          "rules": [{ "name": "rule-immutable-container-filesystem", "status": "failed", "paths": [] }]
+        }
+      ]
+    }
+  ]
+}

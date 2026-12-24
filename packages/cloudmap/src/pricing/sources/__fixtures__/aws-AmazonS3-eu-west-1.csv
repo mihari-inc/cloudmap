@@ -1,0 +1,8 @@
+"FormatVersion","v1.0"
+"Disclaimer","This pricing list is for informational purposes only."
+"Publication Date","2026-08-14T00:00:00Z"
+"Version","20260814000000"
+"OfferCode","AmazonS3"
+"SKU","OfferTermCode","RateCode","TermType","PriceDescription","EffectiveDate","StartingRange","EndingRange","Unit","PricePerUnit","Currency","serviceCode","Location","Region Code","Product Family","usageType","operation","Instance Type","Operating System","Tenancy","Pre Installed S/W","CapacityStatus","Volume API Name","Storage Class","Group","Transfer Type","Database Engine","Deployment Option","Volume Type"
+"S3STDEUW1","JRTCKXETXF","S3STDEUW1.JRTCKXETXF.6YS6EN2CT7","OnDemand","$0.0245 per GB-Month of Standard storage, EU (Ireland)","2026-08-14","0","51200","GB-Mo","0.0245000000","USD","AmazonS3","EU (Ireland)","eu-west-1","Storage","EUW1-TimedStorage-ByteHrs","PutObject","","","","","","","General Purpose","","","","",""
+"S3TIER1EUW1","JRTCKXETXF","S3TIER1EUW1.JRTCKXETXF.6YS6EN2CT7","OnDemand","$0.0000054 per PUT, COPY, POST or LIST request, EU (Ireland)","2026-08-14","0","Inf","Requests","0.0000054000","USD","AmazonS3","EU (Ireland)","eu-west-1","API Request","EUW1-Requests-Tier1","PutObject","","","","","","","","S3-API-Tier1","","","",""

@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/mihari-inc/cloudmap/blob/main/SECURITY.md
+    about: Please report vulnerabilities privately to security@mihari.io — not in a public issue.

@@ -1,0 +1,663 @@
+{
+  "schema": "cloudmap.snapshot/v1",
+  "id": "67bef2837fcbaae0266c623f18c996366d6033d606d11bef4a32e4a26d212509",
+  "takenAt": "2026-09-01T08:00:00.000Z",
+  "kind": "live",
+  "scopes": [
+    {
+      "provider": "aws",
+      "externalId": "123456789012",
+      "name": "prod",
+      "platform": "aws",
+      "region": "eu-west-1"
+    }
+  ],
+  "coverage": [
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "service": "ec2",
+      "status": "ok",
+      "rows": 7
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "service": "elbv2",
+      "status": "ok",
+      "rows": 2
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "service": "rds",
+      "status": "ok",
+      "rows": 1
+    },
+    {
+      "provider": "aws",
+      "service": "iam",
+      "status": "denied",
+      "error": "AccessDenied: iam:ListRoles"
+    }
+  ],
+  "resources": [
+    {
+      "id": "dejxrblawkadfi6xu7wtshlay5",
+      "urn": "cm:aws:123456789012:global:AWS::Organizations::Account:123456789012",
+      "nativeId": "arn:aws:organizations::123456789012:account/o-exampleorgid/123456789012",
+      "akas": [],
+      "provider": "aws",
+      "type": "AWS::Organizations::Account",
+      "kind": "account",
+      "category": "management",
+      "service": "organizations",
+      "name": "prod",
+      "scope": {
+        "provider": "aws",
+        "account": "123456789012"
+      },
+      "parentId": null,
+      "state": "available",
+      "tags": {
+        "env": "prod"
+      },
+      "exposure": "none",
+      "raw": {
+        "Id": "123456789012",
+        "Status": "ACTIVE"
+      },
+      "rawHash": "0f3bd334c07fb83315758049528932f9d801ddbbb0aaece3d3baf2cd64efd353",
+      "provenance": {
+        "source": "aws-sdk",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "ws7vg37hjumjrvuyphrbo3p6q2",
+      "urn": "cm:aws:123456789012:eu-west-1:cm::Region:eu-west-1",
+      "nativeId": "eu-west-1",
+      "akas": [],
+      "provider": "aws",
+      "type": "cm::Region",
+      "kind": "region",
+      "category": "management",
+      "service": "cm",
+      "name": "eu-west-1",
+      "scope": {
+        "provider": "aws",
+        "account": "123456789012",
+        "region": "eu-west-1"
+      },
+      "parentId": "dejxrblawkadfi6xu7wtshlay5",
+      "state": "available",
+      "tags": {},
+      "exposure": "none",
+      "raw": {
+        "RegionName": "eu-west-1"
+      },
+      "rawHash": "6ae6f3a2efe95d686b2e1f82bb430cb8ad04af34663ac09ea1ca9962639e916a",
+      "provenance": {
+        "source": "aws-sdk",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "35msqswk5amtursscnaoudux23",
+      "urn": "cm:aws:123456789012:eu-west-1:AWS::EC2::VPC:vpc-0a1b2c3d4e5f60718",
+      "nativeId": "arn:aws:ec2:eu-west-1:123456789012:vpc/vpc-0a1b2c3d4e5f60718",
+      "akas": [
+        "vpc-0a1b2c3d4e5f60718"
+      ],
+      "provider": "aws",
+      "type": "AWS::EC2::VPC",
+      "kind": "network",
+      "category": "networking",
+      "service": "ec2",
+      "name": "prod-vpc",
+      "scope": {
+        "provider": "aws",
+        "account": "123456789012",
+        "region": "eu-west-1"
+      },
+      "parentId": "ws7vg37hjumjrvuyphrbo3p6q2",
+      "state": "available",
+      "tags": {
+        "Name": "prod-vpc",
+        "env": "prod"
+      },
+      "exposure": "none",
+      "raw": {
+        "CidrBlock": "10.0.0.0/16",
+        "IsDefault": false
+      },
+      "rawHash": "19dc1aa6ddb150f51f1e0457488ed9e94d33d9405c822cfd949b85ee838f93f0",
+      "provenance": {
+        "source": "aws-sdk",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "v54nu3hyv4yowdx75e6iggqb42",
+      "urn": "cm:aws:123456789012:eu-west-1:AWS::EC2::Subnet:subnet-0aaa1111bbbb2222c",
+      "nativeId": "arn:aws:ec2:eu-west-1:123456789012:subnet/subnet-0aaa1111bbbb2222c",
+      "akas": [
+        "subnet-0aaa1111bbbb2222c"
+      ],
+      "provider": "aws",
+      "type": "AWS::EC2::Subnet",
+      "kind": "subnet",
+      "category": "networking",
+      "service": "ec2",
+      "name": "prod-public-a",
+      "scope": {
+        "provider": "aws",
+        "account": "123456789012",
+        "region": "eu-west-1",
+        "zone": "eu-west-1a"
+      },
+      "parentId": "35msqswk5amtursscnaoudux23",
+      "placement": {
+        "networkId": "35msqswk5amtursscnaoudux23",
+        "zone": "eu-west-1a"
+      },
+      "state": "available",
+      "tags": {
+        "Name": "prod-public-a",
+        "env": "prod"
+      },
+      "exposure": "none",
+      "raw": {
+        "CidrBlock": "10.0.1.0/24",
+        "MapPublicIpOnLaunch": true
+      },
+      "rawHash": "597579d4e7fd1730fcbef4d89d66a53a76ccbd23fa14057f6937ca067c790a35",
+      "provenance": {
+        "source": "aws-sdk",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "o6offkrvuyj367jmujefsfdizp",
+      "urn": "cm:aws:123456789012:eu-west-1:AWS::EC2::Subnet:subnet-0bbb3333cccc4444d",
+      "nativeId": "arn:aws:ec2:eu-west-1:123456789012:subnet/subnet-0bbb3333cccc4444d",
+      "akas": [
+        "subnet-0bbb3333cccc4444d"
+      ],
+      "provider": "aws",
+      "type": "AWS::EC2::Subnet",
+      "kind": "subnet",
+      "category": "networking",
+      "service": "ec2",
+      "name": "prod-private-b",
+      "scope": {
+        "provider": "aws",
+        "account": "123456789012",
+        "region": "eu-west-1",
+        "zone": "eu-west-1b"
+      },
+      "parentId": "35msqswk5amtursscnaoudux23",
+      "placement": {
+        "networkId": "35msqswk5amtursscnaoudux23",
+        "zone": "eu-west-1b"
+      },
+      "state": "available",
+      "tags": {
+        "Name": "prod-private-b",
+        "env": "prod"
+      },
+      "exposure": "none",
+      "raw": {
+        "CidrBlock": "10.0.2.0/24",
+        "MapPublicIpOnLaunch": false
+      },
+      "rawHash": "1a55b3d65cdafafdeeeb281a7a1ac69e3cbac5709c4ebfb8090a9f080429480a",
+      "provenance": {
+        "source": "aws-sdk",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "fucoj26qbc4gz5d5qfcw2w24tf",
+      "urn": "cm:aws:123456789012:eu-west-1:AWS::EC2::SecurityGroup:sg-0123456789abcdef0",
+      "nativeId": "arn:aws:ec2:eu-west-1:123456789012:security-group/sg-0123456789abcdef0",
+      "akas": [
+        "sg-0123456789abcdef0"
+      ],
+      "provider": "aws",
+      "type": "AWS::EC2::SecurityGroup",
+      "kind": "security_group",
+      "category": "security",
+      "service": "ec2",
+      "name": "web-sg",
+      "scope": {
+        "provider": "aws",
+        "account": "123456789012",
+        "region": "eu-west-1"
+      },
+      "parentId": "35msqswk5amtursscnaoudux23",
+      "placement": {
+        "networkId": "35msqswk5amtursscnaoudux23"
+      },
+      "state": "available",
+      "tags": {
+        "env": "prod"
+      },
+      "exposure": "none",
+      "raw": {
+        "GroupName": "web-sg",
+        "IpPermissions": [
+          {
+            "FromPort": 443,
+            "ToPort": 443,
+            "IpProtocol": "tcp",
+            "IpRanges": [
+              {
+                "CidrIp": "0.0.0.0/0"
+              }
+            ]
+          }
+        ]
+      },
+      "rawHash": "c367686397121fcee1339b8334f3aa36f36a44c00fe53b89f0e94d2a492a076a",
+      "provenance": {
+        "source": "aws-sdk",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "6ypuex6yd2m3vbyu73g3nnxfh5",
+      "urn": "cm:aws:123456789012:eu-west-1:AWS::EC2::Instance:i-0abc123def456789a",
+      "nativeId": "arn:aws:ec2:eu-west-1:123456789012:instance/i-0abc123def456789a",
+      "akas": [
+        "i-0abc123def456789a",
+        "eni-0f1e2d3c4b5a69788",
+        "10.0.1.10",
+        "ec2-52-18-1-10.eu-west-1.compute.amazonaws.com"
+      ],
+      "provider": "aws",
+      "type": "AWS::EC2::Instance",
+      "kind": "instance",
+      "category": "compute",
+      "service": "ec2",
+      "name": "web-1",
+      "scope": {
+        "provider": "aws",
+        "account": "123456789012",
+        "region": "eu-west-1",
+        "zone": "eu-west-1a"
+      },
+      "parentId": "v54nu3hyv4yowdx75e6iggqb42",
+      "placement": {
+        "networkId": "35msqswk5amtursscnaoudux23",
+        "subnetId": "v54nu3hyv4yowdx75e6iggqb42",
+        "zone": "eu-west-1a"
+      },
+      "state": "running",
+      "stateRaw": "running",
+      "tags": {
+        "Name": "web-1",
+        "env": "prod",
+        "service": "shop-web"
+      },
+      "createdAt": "2026-05-10T09:30:00.000Z",
+      "network": {
+        "privateIps": [
+          "10.0.1.10"
+        ],
+        "publicIps": [
+          "52.18.1.10"
+        ],
+        "dnsNames": [
+          "ec2-52-18-1-10.eu-west-1.compute.amazonaws.com"
+        ],
+        "ports": [
+          443,
+          8080
+        ]
+      },
+      "exposure": "public",
+      "size": {
+        "cpu": 2,
+        "memoryMb": 4096
+      },
+      "cost": {
+        "hints": {
+          "instanceType": "t3.medium",
+          "tenancy": "default"
+        }
+      },
+      "raw": {
+        "InstanceType": "t3.medium",
+        "ImageId": "ami-0abcdef1234567890",
+        "Architecture": "x86_64",
+        "Platform": "linux"
+      },
+      "rawHash": "066b3e1caabc935570513049fffcb4699a31272e6187e2b2ff387d191b0c693e",
+      "provenance": {
+        "source": "aws-sdk",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "t76kzzbzrmwap2m6bf4bcykd5z",
+      "urn": "cm:aws:123456789012:eu-west-1:AWS::EC2::Instance:i-0fed987cba654321b",
+      "nativeId": "arn:aws:ec2:eu-west-1:123456789012:instance/i-0fed987cba654321b",
+      "akas": [
+        "i-0fed987cba654321b",
+        "eni-0a9b8c7d6e5f41230",
+        "10.0.2.20"
+      ],
+      "provider": "aws",
+      "type": "AWS::EC2::Instance",
+      "kind": "instance",
+      "category": "compute",
+      "service": "ec2",
+      "name": "web-2",
+      "scope": {
+        "provider": "aws",
+        "account": "123456789012",
+        "region": "eu-west-1",
+        "zone": "eu-west-1b"
+      },
+      "parentId": "o6offkrvuyj367jmujefsfdizp",
+      "placement": {
+        "networkId": "35msqswk5amtursscnaoudux23",
+        "subnetId": "o6offkrvuyj367jmujefsfdizp",
+        "zone": "eu-west-1b"
+      },
+      "state": "running",
+      "stateRaw": "running",
+      "tags": {
+        "Name": "web-2",
+        "env": "prod",
+        "service": "shop-web"
+      },
+      "createdAt": "2026-05-10T09:31:00.000Z",
+      "network": {
+        "privateIps": [
+          "10.0.2.20"
+        ],
+        "publicIps": [],
+        "dnsNames": [],
+        "ports": [
+          8080
+        ]
+      },
+      "exposure": "internal",
+      "size": {
+        "cpu": 2,
+        "memoryMb": 4096
+      },
+      "cost": {
+        "hints": {
+          "instanceType": "t3.medium",
+          "tenancy": "default"
+        }
+      },
+      "raw": {
+        "InstanceType": "t3.medium",
+        "ImageId": "ami-0abcdef1234567890",
+        "Architecture": "x86_64",
+        "Platform": "linux"
+      },
+      "rawHash": "066b3e1caabc935570513049fffcb4699a31272e6187e2b2ff387d191b0c693e",
+      "provenance": {
+        "source": "aws-sdk",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "dhciylseajwmzi6jlu26imjj7j",
+      "urn": "cm:aws:123456789012:eu-west-1:AWS::ElasticLoadBalancingV2::LoadBalancer:app/shop-web/50dc6c495c0c9188",
+      "nativeId": "arn:aws:elasticloadbalancing:eu-west-1:123456789012:loadbalancer/app/shop-web/50dc6c495c0c9188",
+      "akas": [
+        "shop-web-1234567890.eu-west-1.elb.amazonaws.com"
+      ],
+      "provider": "aws",
+      "type": "AWS::ElasticLoadBalancingV2::LoadBalancer",
+      "kind": "load_balancer",
+      "category": "networking",
+      "service": "elbv2",
+      "name": "shop-web",
+      "scope": {
+        "provider": "aws",
+        "account": "123456789012",
+        "region": "eu-west-1"
+      },
+      "parentId": "v54nu3hyv4yowdx75e6iggqb42",
+      "placement": {
+        "networkId": "35msqswk5amtursscnaoudux23",
+        "subnetId": "v54nu3hyv4yowdx75e6iggqb42"
+      },
+      "state": "available",
+      "stateRaw": "active",
+      "tags": {
+        "env": "prod",
+        "service": "shop-web"
+      },
+      "network": {
+        "privateIps": [],
+        "publicIps": [],
+        "dnsNames": [
+          "shop-web-1234567890.eu-west-1.elb.amazonaws.com"
+        ],
+        "ports": [
+          443
+        ]
+      },
+      "exposure": "public",
+      "raw": {
+        "Type": "application",
+        "Scheme": "internet-facing",
+        "IpAddressType": "ipv4"
+      },
+      "rawHash": "7e770bd60b706e3f7ad04db2858131e05d89b1ddda10711d63789c5e716e9476",
+      "provenance": {
+        "source": "aws-sdk",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "dx6pu7xgem5zbkhkvyb2rg73us",
+      "urn": "cm:aws:123456789012:eu-west-1:AWS::ElasticLoadBalancingV2::TargetGroup:shop-web/73e2d6bc24d8a067",
+      "nativeId": "arn:aws:elasticloadbalancing:eu-west-1:123456789012:targetgroup/shop-web/73e2d6bc24d8a067",
+      "akas": [],
+      "provider": "aws",
+      "type": "AWS::ElasticLoadBalancingV2::TargetGroup",
+      "kind": "target_group",
+      "category": "networking",
+      "service": "elbv2",
+      "name": "shop-web",
+      "scope": {
+        "provider": "aws",
+        "account": "123456789012",
+        "region": "eu-west-1"
+      },
+      "parentId": "35msqswk5amtursscnaoudux23",
+      "placement": {
+        "networkId": "35msqswk5amtursscnaoudux23"
+      },
+      "state": "available",
+      "tags": {
+        "env": "prod"
+      },
+      "exposure": "none",
+      "raw": {
+        "Protocol": "HTTP",
+        "Port": 8080,
+        "TargetType": "instance",
+        "HealthCheckPath": "/healthz"
+      },
+      "rawHash": "ab5b242884ef9974fb3deb2bb1c6d2e1aeff2a68385ad3afa781ba95c8b0a952",
+      "provenance": {
+        "source": "aws-sdk",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "opg2gf7z5ucez3b7ap4qsycusx",
+      "urn": "cm:aws:123456789012:eu-west-1:AWS::RDS::DBInstance:orders",
+      "nativeId": "arn:aws:rds:eu-west-1:123456789012:db:orders",
+      "akas": [
+        "orders.c9akciq32rzv.eu-west-1.rds.amazonaws.com"
+      ],
+      "provider": "aws",
+      "type": "AWS::RDS::DBInstance",
+      "kind": "database",
+      "category": "database",
+      "service": "rds",
+      "name": "orders",
+      "scope": {
+        "provider": "aws",
+        "account": "123456789012",
+        "region": "eu-west-1",
+        "zone": "eu-west-1b"
+      },
+      "parentId": "o6offkrvuyj367jmujefsfdizp",
+      "placement": {
+        "networkId": "35msqswk5amtursscnaoudux23",
+        "subnetId": "o6offkrvuyj367jmujefsfdizp",
+        "zone": "eu-west-1b"
+      },
+      "state": "available",
+      "stateRaw": "available",
+      "tags": {
+        "env": "prod",
+        "service": "orders"
+      },
+      "network": {
+        "privateIps": [],
+        "publicIps": [],
+        "dnsNames": [
+          "orders.c9akciq32rzv.eu-west-1.rds.amazonaws.com"
+        ],
+        "ports": [
+          5432
+        ]
+      },
+      "exposure": "internal",
+      "size": {
+        "cpu": 2,
+        "memoryMb": 8192,
+        "storageGb": 100
+      },
+      "cost": {
+        "hints": {
+          "instanceClass": "db.m6g.large",
+          "engine": "postgres",
+          "multiAz": "false"
+        }
+      },
+      "raw": {
+        "Engine": "postgres",
+        "EngineVersion": "16.3",
+        "DBInstanceClass": "db.m6g.large",
+        "AllocatedStorage": 100,
+        "MultiAZ": false,
+        "PubliclyAccessible": false
+      },
+      "rawHash": "f28321e3d4cf14b4e69e8766ebdcff4fcbde721651ca92170b8f562159f91e9b",
+      "provenance": {
+        "source": "aws-sdk",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "key": "routes_to|dhciylseajwmzi6jlu26imjj7j|dx6pu7xgem5zbkhkvyb2rg73us",
+      "type": "routes_to",
+      "from": "dhciylseajwmzi6jlu26imjj7j",
+      "to": "dx6pu7xgem5zbkhkvyb2rg73us",
+      "confidence": "authoritative",
+      "source": "aws-sdk",
+      "attrs": {
+        "port": 443,
+        "protocol": "HTTPS"
+      }
+    },
+    {
+      "key": "routes_to|dx6pu7xgem5zbkhkvyb2rg73us|6ypuex6yd2m3vbyu73g3nnxfh5",
+      "type": "routes_to",
+      "from": "dx6pu7xgem5zbkhkvyb2rg73us",
+      "to": "6ypuex6yd2m3vbyu73g3nnxfh5",
+      "confidence": "authoritative",
+      "source": "aws-sdk",
+      "attrs": {
+        "port": 8080,
+        "protocol": "HTTP"
+      }
+    },
+    {
+      "key": "routes_to|dx6pu7xgem5zbkhkvyb2rg73us|t76kzzbzrmwap2m6bf4bcykd5z",
+      "type": "routes_to",
+      "from": "dx6pu7xgem5zbkhkvyb2rg73us",
+      "to": "t76kzzbzrmwap2m6bf4bcykd5z",
+      "confidence": "authoritative",
+      "source": "aws-sdk",
+      "attrs": {
+        "port": 8080,
+        "protocol": "HTTP"
+      }
+    },
+    {
+      "key": "member_of|dhciylseajwmzi6jlu26imjj7j|o6offkrvuyj367jmujefsfdizp",
+      "type": "member_of",
+      "from": "dhciylseajwmzi6jlu26imjj7j",
+      "to": "o6offkrvuyj367jmujefsfdizp",
+      "confidence": "authoritative",
+      "source": "aws-sdk"
+    },
+    {
+      "key": "secured_by|6ypuex6yd2m3vbyu73g3nnxfh5|fucoj26qbc4gz5d5qfcw2w24tf",
+      "type": "secured_by",
+      "from": "6ypuex6yd2m3vbyu73g3nnxfh5",
+      "to": "fucoj26qbc4gz5d5qfcw2w24tf",
+      "confidence": "authoritative",
+      "source": "aws-sdk"
+    },
+    {
+      "key": "secured_by|t76kzzbzrmwap2m6bf4bcykd5z|fucoj26qbc4gz5d5qfcw2w24tf",
+      "type": "secured_by",
+      "from": "t76kzzbzrmwap2m6bf4bcykd5z",
+      "to": "fucoj26qbc4gz5d5qfcw2w24tf",
+      "confidence": "authoritative",
+      "source": "aws-sdk"
+    },
+    {
+      "key": "secured_by|dhciylseajwmzi6jlu26imjj7j|fucoj26qbc4gz5d5qfcw2w24tf",
+      "type": "secured_by",
+      "from": "dhciylseajwmzi6jlu26imjj7j",
+      "to": "fucoj26qbc4gz5d5qfcw2w24tf",
+      "confidence": "authoritative",
+      "source": "aws-sdk"
+    },
+    {
+      "key": "depends_on|6ypuex6yd2m3vbyu73g3nnxfh5|opg2gf7z5ucez3b7ap4qsycusx",
+      "type": "depends_on",
+      "from": "6ypuex6yd2m3vbyu73g3nnxfh5",
+      "to": "opg2gf7z5ucez3b7ap4qsycusx",
+      "confidence": "inferred",
+      "source": "aws-sdk",
+      "attrs": {
+        "rule": "env-var-name-matches-endpoint"
+      }
+    }
+  ],
+  "stats": {
+    "resources": 11,
+    "relationships": 8,
+    "byKind": {
+      "account": 1,
+      "database": 1,
+      "instance": 2,
+      "load_balancer": 1,
+      "network": 1,
+      "region": 1,
+      "security_group": 1,
+      "subnet": 2,
+      "target_group": 1
+    }
+  }
+}

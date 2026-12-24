@@ -1,0 +1,49 @@
+# aws-small
+# snapshot: fixture-aws-small
+direction: right
+dejxrblawkadfi6xu7wtshlay5: {
+  label: "prod"
+  ws7vg37hjumjrvuyphrbo3p6q2: {
+    label: "eu-west-1"
+    35msqswk5amtursscnaoudux23: {
+      label: "prod-vpc"
+      dx6pu7xgem5zbkhkvyb2rg73us: {
+        label: "shop-web"
+        shape: hexagon
+      }
+      fucoj26qbc4gz5d5qfcw2w24tf: {
+        label: "web-sg"
+      }
+      o6offkrvuyj367jmujefsfdizp: {
+        label: "prod-private-b"
+        opg2gf7z5ucez3b7ap4qsycusx: {
+          label: "orders"
+          shape: cylinder
+        }
+        t76kzzbzrmwap2m6bf4bcykd5z: {
+          label: "web-2"
+        }
+      }
+      v54nu3hyv4yowdx75e6iggqb42: {
+        label: "prod-public-a"
+        6ypuex6yd2m3vbyu73g3nnxfh5: {
+          label: "web-1"
+        }
+        dhciylseajwmzi6jlu26imjj7j: {
+          label: "shop-web"
+          shape: hexagon
+        }
+      }
+    }
+  }
+}
+dejxrblawkadfi6xu7wtshlay5.ws7vg37hjumjrvuyphrbo3p6q2.35msqswk5amtursscnaoudux23.v54nu3hyv4yowdx75e6iggqb42.6ypuex6yd2m3vbyu73g3nnxfh5 -> dejxrblawkadfi6xu7wtshlay5.ws7vg37hjumjrvuyphrbo3p6q2.35msqswk5amtursscnaoudux23.o6offkrvuyj367jmujefsfdizp.opg2gf7z5ucez3b7ap4qsycusx: "depends_on" {
+  style.stroke-dash: 3
+}
+dejxrblawkadfi6xu7wtshlay5.ws7vg37hjumjrvuyphrbo3p6q2.35msqswk5amtursscnaoudux23.v54nu3hyv4yowdx75e6iggqb42.dhciylseajwmzi6jlu26imjj7j -> dejxrblawkadfi6xu7wtshlay5.ws7vg37hjumjrvuyphrbo3p6q2.35msqswk5amtursscnaoudux23.o6offkrvuyj367jmujefsfdizp: "member_of"
+dejxrblawkadfi6xu7wtshlay5.ws7vg37hjumjrvuyphrbo3p6q2.35msqswk5amtursscnaoudux23.v54nu3hyv4yowdx75e6iggqb42.dhciylseajwmzi6jlu26imjj7j -> dejxrblawkadfi6xu7wtshlay5.ws7vg37hjumjrvuyphrbo3p6q2.35msqswk5amtursscnaoudux23.dx6pu7xgem5zbkhkvyb2rg73us: "routes_to"
+dejxrblawkadfi6xu7wtshlay5.ws7vg37hjumjrvuyphrbo3p6q2.35msqswk5amtursscnaoudux23.dx6pu7xgem5zbkhkvyb2rg73us -> dejxrblawkadfi6xu7wtshlay5.ws7vg37hjumjrvuyphrbo3p6q2.35msqswk5amtursscnaoudux23.v54nu3hyv4yowdx75e6iggqb42.6ypuex6yd2m3vbyu73g3nnxfh5: "routes_to"
+dejxrblawkadfi6xu7wtshlay5.ws7vg37hjumjrvuyphrbo3p6q2.35msqswk5amtursscnaoudux23.dx6pu7xgem5zbkhkvyb2rg73us -> dejxrblawkadfi6xu7wtshlay5.ws7vg37hjumjrvuyphrbo3p6q2.35msqswk5amtursscnaoudux23.o6offkrvuyj367jmujefsfdizp.t76kzzbzrmwap2m6bf4bcykd5z: "routes_to"
+dejxrblawkadfi6xu7wtshlay5.ws7vg37hjumjrvuyphrbo3p6q2.35msqswk5amtursscnaoudux23.v54nu3hyv4yowdx75e6iggqb42.6ypuex6yd2m3vbyu73g3nnxfh5 -> dejxrblawkadfi6xu7wtshlay5.ws7vg37hjumjrvuyphrbo3p6q2.35msqswk5amtursscnaoudux23.fucoj26qbc4gz5d5qfcw2w24tf: "secured_by"
+dejxrblawkadfi6xu7wtshlay5.ws7vg37hjumjrvuyphrbo3p6q2.35msqswk5amtursscnaoudux23.v54nu3hyv4yowdx75e6iggqb42.dhciylseajwmzi6jlu26imjj7j -> dejxrblawkadfi6xu7wtshlay5.ws7vg37hjumjrvuyphrbo3p6q2.35msqswk5amtursscnaoudux23.fucoj26qbc4gz5d5qfcw2w24tf: "secured_by"
+dejxrblawkadfi6xu7wtshlay5.ws7vg37hjumjrvuyphrbo3p6q2.35msqswk5amtursscnaoudux23.o6offkrvuyj367jmujefsfdizp.t76kzzbzrmwap2m6bf4bcykd5z -> dejxrblawkadfi6xu7wtshlay5.ws7vg37hjumjrvuyphrbo3p6q2.35msqswk5amtursscnaoudux23.fucoj26qbc4gz5d5qfcw2w24tf: "secured_by"

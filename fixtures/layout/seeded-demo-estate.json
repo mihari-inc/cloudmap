@@ -1,0 +1,5908 @@
+{
+  "schema": "cloudmap.snapshot/v1",
+  "id": "be7b3ecafe672a9953e47a184b5c38bba4624b106adbacb1f256e92dbae25374",
+  "takenAt": "2026-09-01T08:00:00.000Z",
+  "kind": "declared",
+  "ref": "terraform@1.9.8",
+  "scopes": [
+    {
+      "provider": "aws",
+      "externalId": "000000000000"
+    }
+  ],
+  "coverage": [],
+  "resources": [
+    {
+      "id": "26rxeclgj26tmdmr4wfetzbcc6",
+      "urn": "cm:aws:000000000000:eu-west-1:AWS::ElasticLoadBalancingV2::TargetGroup:arn%3Aaws%3Aelasticloadbalancing%3Aeu-west-1%3A000000000000%3Atargetgroup/payments/0000000114e114f5",
+      "nativeId": "arn:aws:elasticloadbalancing:eu-west-1:000000000000:targetgroup/payments/0000000114e114f5",
+      "akas": [
+        "tf:aws_lb_target_group.payments"
+      ],
+      "provider": "aws",
+      "type": "AWS::ElasticLoadBalancingV2::TargetGroup",
+      "kind": "target_group",
+      "category": "networking",
+      "service": "elbv2",
+      "name": "payments",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "eu-west-1"
+      },
+      "parentId": "w6iiypxgj3425w6bomeq5rjrsy",
+      "placement": {
+        "networkId": "w6iiypxgj3425w6bomeq5rjrsy"
+      },
+      "state": "unknown",
+      "tags": {
+        "Name": "payments",
+        "env": "production",
+        "owner": "platform",
+        "service": "payments"
+      },
+      "network": {
+        "privateIps": [],
+        "publicIps": [],
+        "dnsNames": [],
+        "ports": [
+          8080
+        ]
+      },
+      "exposure": "unknown",
+      "raw": {
+        "port": 8080,
+        "protocol": "HTTP",
+        "target_type": "instance",
+        "vpc_id": "vpc-0000000009e3779b1"
+      },
+      "rawHash": "cc4ca7e50dcf451c4d910dbbef61e8a96ae90aee659a3a0fa9117463929eff26",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "2eg6i3jnblbgkqgy3iwwuzv4le",
+      "urn": "cm:aws:000000000000:global:AWS::S3::Bucket:arn%3Aaws%3As3%3A%3A%3Aacme-prod-logs",
+      "nativeId": "arn:aws:s3:::acme-prod-logs",
+      "akas": [
+        "tf:aws_s3_bucket.logs",
+        "acme-prod-logs"
+      ],
+      "provider": "aws",
+      "type": "AWS::S3::Bucket",
+      "kind": "bucket",
+      "category": "storage",
+      "service": "s3",
+      "name": "logs",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000"
+      },
+      "parentId": null,
+      "state": "unknown",
+      "tags": {
+        "Name": "acme-prod-logs",
+        "env": "production",
+        "owner": "platform"
+      },
+      "exposure": "unknown",
+      "raw": {
+        "arn": "arn:aws:s3:::acme-prod-logs",
+        "bucket": "acme-prod-logs",
+        "region": "eu-west-1"
+      },
+      "rawHash": "88f260c607de3241038cce39d624525152736ff254fffc1552a253775b9fe72a",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "2z6owtsthwpfuawqzwk76ivq3o",
+      "urn": "cm:aws:000000000000:eu-west-1:AWS::AutoScaling::AutoScalingGroup:arn%3Aaws%3Aautoscaling%3Aeu-west-1%3A000000000000%3AautoScalingGroup%3A00000001bcfc0641d%3AautoScalingGroupName/payments-asg",
+      "nativeId": "arn:aws:autoscaling:eu-west-1:000000000000:autoScalingGroup:00000001bcfc0641d:autoScalingGroupName/payments-asg",
+      "akas": [
+        "tf:aws_autoscaling_group.payments",
+        "payments-asg"
+      ],
+      "provider": "aws",
+      "type": "AWS::AutoScaling::AutoScalingGroup",
+      "kind": "instance_group",
+      "category": "compute",
+      "service": "autoscaling",
+      "name": "payments",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "eu-west-1"
+      },
+      "parentId": null,
+      "state": "unknown",
+      "tags": {},
+      "exposure": "unknown",
+      "raw": {
+        "min_size": 2,
+        "max_size": 6,
+        "desired_capacity": 2,
+        "health_check_type": "ELB",
+        "vpc_zone_identifier": [
+          "subnet-00000000278dde6c4",
+          "subnet-000000003b54cda26",
+          "subnet-000000004f1bbcd88"
+        ],
+        "target_group_arns": [
+          "arn:aws:elasticloadbalancing:eu-west-1:000000000000:targetgroup/payments/0000000114e114f5"
+        ],
+        "availability_zones": [
+          "eu-west-1a",
+          "eu-west-1b",
+          "eu-west-1c"
+        ]
+      },
+      "rawHash": "76737a2486c27120a14913aa1c49f3739c1a53958c61814be9cb067b4512d60d",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "2z6xzvdimaozdftvqhiaxucndw",
+      "urn": "cm:aws:000000000000:global:AWS::IAM::User:arn%3Aaws%3Aiam%3A%3A000000000000%3Auser/acme-prod-deploy",
+      "nativeId": "arn:aws:iam::000000000000:user/acme-prod-deploy",
+      "akas": [
+        "tf:aws_iam_user.deploy",
+        "acme-prod-deploy"
+      ],
+      "provider": "aws",
+      "type": "AWS::IAM::User",
+      "kind": "iam_user",
+      "category": "access_control",
+      "service": "iam",
+      "name": "deploy",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000"
+      },
+      "parentId": null,
+      "state": "unknown",
+      "tags": {
+        "Name": "acme-prod-deploy",
+        "env": "production",
+        "owner": "platform"
+      },
+      "exposure": "unknown",
+      "raw": {
+        "arn": "arn:aws:iam::000000000000:user/acme-prod-deploy",
+        "path": "/"
+      },
+      "rawHash": "23b483a8841b0312e5613131a8d4f4b1c70089fb536c72f75e8b32cf9831aab5",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "3gir5fnknrs7glqyrf7egjjjhi",
+      "urn": "cm:aws:000000000000:global:AWS::S3::Bucket:arn%3Aaws%3As3%3A%3A%3Aacme-prod-search-index",
+      "nativeId": "arn:aws:s3:::acme-prod-search-index",
+      "akas": [
+        "tf:aws_s3_bucket.search_index",
+        "acme-prod-search-index"
+      ],
+      "provider": "aws",
+      "type": "AWS::S3::Bucket",
+      "kind": "bucket",
+      "category": "storage",
+      "service": "s3",
+      "name": "search_index",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000"
+      },
+      "parentId": null,
+      "state": "unknown",
+      "tags": {
+        "Name": "acme-prod-search-index",
+        "env": "production",
+        "owner": "platform"
+      },
+      "exposure": "unknown",
+      "raw": {
+        "arn": "arn:aws:s3:::acme-prod-search-index",
+        "bucket": "acme-prod-search-index",
+        "region": "eu-west-1"
+      },
+      "rawHash": "a6a16271e0a9837fa4dbda8834fb347aa18ccd8d811c508d423797aa33ee71b2",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "3iwqibbojxsqbokei6tmksamo6",
+      "urn": "cm:aws:000000000000:eu-west-1:AWS::Lambda::Function:arn%3Aaws%3Alambda%3Aeu-west-1%3A000000000000%3Afunction%3Asearch-indexer",
+      "nativeId": "arn:aws:lambda:eu-west-1:000000000000:function:search-indexer",
+      "akas": [
+        "tf:aws_lambda_function.search_indexer",
+        "search-indexer"
+      ],
+      "provider": "aws",
+      "type": "AWS::Lambda::Function",
+      "kind": "function",
+      "category": "compute",
+      "service": "lambda",
+      "name": "search_indexer",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "eu-west-1"
+      },
+      "parentId": null,
+      "state": "unknown",
+      "tags": {
+        "Name": "search-indexer",
+        "env": "production",
+        "owner": "platform",
+        "service": "search"
+      },
+      "exposure": "unknown",
+      "raw": {
+        "function_name": "search-indexer",
+        "runtime": "nodejs22.x",
+        "handler": "index.handler",
+        "memory_size": 512,
+        "timeout": 30,
+        "architectures": [
+          "arm64"
+        ],
+        "role": "arn:aws:iam::000000000000:role/search-indexer"
+      },
+      "rawHash": "0175a88c543ac4bfa0164f5a2ad8dcbdb03e8c88038739b3d31046aa33b544e3",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "4fo5wybbkfvfaw66bbmjgoe4kv",
+      "urn": "cm:aws:000000000000:eu-west-1:AWS::EC2::Subnet:arn%3Aaws%3Aec2%3Aeu-west-1%3A000000000000%3Asubnet/subnet-00000000278dde6c4",
+      "nativeId": "arn:aws:ec2:eu-west-1:000000000000:subnet/subnet-00000000278dde6c4",
+      "akas": [
+        "tf:aws_subnet.private[0]",
+        "subnet-00000000278dde6c4"
+      ],
+      "provider": "aws",
+      "type": "AWS::EC2::Subnet",
+      "kind": "subnet",
+      "category": "networking",
+      "service": "ec2",
+      "name": "private[0]",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "eu-west-1",
+        "zone": "eu-west-1a"
+      },
+      "parentId": "w6iiypxgj3425w6bomeq5rjrsy",
+      "placement": {
+        "networkId": "w6iiypxgj3425w6bomeq5rjrsy",
+        "zone": "eu-west-1a"
+      },
+      "state": "unknown",
+      "tags": {
+        "Name": "private-a",
+        "env": "production",
+        "owner": "platform",
+        "tier": "private"
+      },
+      "exposure": "unknown",
+      "raw": {
+        "availability_zone": "eu-west-1a",
+        "cidr_block": "10.0.10.0/24",
+        "map_public_ip_on_launch": false,
+        "owner_id": "000000000000",
+        "vpc_id": "vpc-0000000009e3779b1"
+      },
+      "rawHash": "711d63bfb425ac8179ebf61f4dca9f4853eed1c32537665dcbd7ff1c4bad8c26",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "4jm4dcpvayzlmrv4bqdmdw663x",
+      "urn": "cm:aws:000000000000:eu-west-1:AWS::Lambda::Function:arn%3Aaws%3Alambda%3Aeu-west-1%3A000000000000%3Afunction%3Apayments-webhook",
+      "nativeId": "arn:aws:lambda:eu-west-1:000000000000:function:payments-webhook",
+      "akas": [
+        "tf:aws_lambda_function.payments_webhook",
+        "payments-webhook"
+      ],
+      "provider": "aws",
+      "type": "AWS::Lambda::Function",
+      "kind": "function",
+      "category": "compute",
+      "service": "lambda",
+      "name": "payments_webhook",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "eu-west-1"
+      },
+      "parentId": null,
+      "state": "unknown",
+      "tags": {
+        "Name": "payments-webhook",
+        "env": "production",
+        "owner": "platform",
+        "service": "payments"
+      },
+      "exposure": "unknown",
+      "raw": {
+        "function_name": "payments-webhook",
+        "runtime": "nodejs22.x",
+        "handler": "index.handler",
+        "memory_size": 512,
+        "timeout": 30,
+        "architectures": [
+          "arm64"
+        ],
+        "role": "arn:aws:iam::000000000000:role/payments-webhook"
+      },
+      "rawHash": "4ccbfacaab561824e40e16299e9840a5453fc92503e53ee15b03c974e2b53683",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "4n3lag3krqxn2lj6pnrfqudl3n",
+      "urn": "cm:aws:000000000000:us-east-1:AWS::EC2::Subnet:arn%3Aaws%3Aec2%3Aus-east-1%3A000000000000%3Asubnet/subnet-00000002f96af9a3d",
+      "nativeId": "arn:aws:ec2:us-east-1:000000000000:subnet/subnet-00000002f96af9a3d",
+      "akas": [
+        "tf:module.dr.aws_subnet.dr[1]",
+        "subnet-00000002f96af9a3d"
+      ],
+      "provider": "aws",
+      "type": "AWS::EC2::Subnet",
+      "kind": "subnet",
+      "category": "networking",
+      "service": "ec2",
+      "name": "dr[1]",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "us-east-1",
+        "zone": "us-east-1b"
+      },
+      "parentId": "zgfskr7ld4aqhi5d3mjfdqdghs",
+      "placement": {
+        "networkId": "zgfskr7ld4aqhi5d3mjfdqdghs",
+        "zone": "us-east-1b"
+      },
+      "state": "unknown",
+      "tags": {
+        "Name": "dr-b",
+        "env": "production",
+        "owner": "platform",
+        "tier": "private"
+      },
+      "exposure": "unknown",
+      "raw": {
+        "availability_zone": "us-east-1b",
+        "cidr_block": "10.90.1.0/24",
+        "map_public_ip_on_launch": false,
+        "owner_id": "000000000000",
+        "vpc_id": "vpc-00000002e5a40a6db"
+      },
+      "rawHash": "e51b0eb1599bd955e5d4ace375fdc4aaaca8391c17bd239bec0e0e4f363b65ae",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "4sryeb2kmwpcfeyn3lzyaioa36",
+      "urn": "cm:aws:000000000000:eu-west-1:AWS::EC2::SecurityGroup:arn%3Aaws%3Aec2%3Aeu-west-1%3A000000000000%3Asecurity-group/sg-00000000bbe1e0823",
+      "nativeId": "arn:aws:ec2:eu-west-1:000000000000:security-group/sg-00000000bbe1e0823",
+      "akas": [
+        "tf:aws_security_group.lambda",
+        "sg-00000000bbe1e0823"
+      ],
+      "provider": "aws",
+      "type": "AWS::EC2::SecurityGroup",
+      "kind": "security_group",
+      "category": "security",
+      "service": "ec2",
+      "name": "lambda",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "eu-west-1"
+      },
+      "parentId": "w6iiypxgj3425w6bomeq5rjrsy",
+      "placement": {
+        "networkId": "w6iiypxgj3425w6bomeq5rjrsy"
+      },
+      "state": "unknown",
+      "tags": {
+        "Name": "acme-prod-lambda",
+        "env": "production",
+        "owner": "platform"
+      },
+      "exposure": "unknown",
+      "raw": {
+        "description": "Lambda VPC access",
+        "vpc_id": "vpc-0000000009e3779b1",
+        "owner_id": "000000000000",
+        "ingress": [],
+        "egress": [
+          {
+            "from_port": 0,
+            "to_port": 0,
+            "protocol": "-1",
+            "cidr_blocks": [
+              "0.0.0.0/0"
+            ],
+            "security_groups": [],
+            "description": ""
+          }
+        ]
+      },
+      "rawHash": "2ae16326dbd0059a7f1dcd4a2f30355f1923ad4443568d06fad68ac82dafa302",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "54jeq7svtgvfbj4ialdzwa3e4f",
+      "urn": "cm:aws:000000000000:eu-west-1:AWS::EC2::Instance:arn%3Aaws%3Aec2%3Aeu-west-1%3A000000000000%3Ainstance/i-00000002aa4f3ccb5",
+      "nativeId": "arn:aws:ec2:eu-west-1:000000000000:instance/i-00000002aa4f3ccb5",
+      "akas": [
+        "tf:aws_instance.eks_node[3]",
+        "i-00000002aa4f3ccb5"
+      ],
+      "provider": "aws",
+      "type": "AWS::EC2::Instance",
+      "kind": "instance",
+      "category": "compute",
+      "service": "ec2",
+      "name": "eks_node[3]",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "eu-west-1",
+        "zone": "eu-west-1a"
+      },
+      "parentId": "4fo5wybbkfvfaw66bbmjgoe4kv",
+      "placement": {
+        "subnetId": "4fo5wybbkfvfaw66bbmjgoe4kv",
+        "zone": "eu-west-1a"
+      },
+      "state": "unknown",
+      "tags": {
+        "Name": "acme-prod-node-3",
+        "env": "production",
+        "owner": "platform",
+        "role": "kubernetes-node",
+        "kubernetes.io/cluster/acme-prod": "owned"
+      },
+      "network": {
+        "privateIps": [
+          "10.0.10.83"
+        ],
+        "publicIps": [],
+        "dnsNames": []
+      },
+      "exposure": "unknown",
+      "raw": {
+        "instance_type": "t3.large",
+        "ami": "ami-0eks1234567890abc",
+        "availability_zone": "eu-west-1a",
+        "subnet_id": "subnet-00000000278dde6c4",
+        "vpc_security_group_ids": [
+          "sg-00000000c5c5581d4"
+        ],
+        "monitoring": true
+      },
+      "rawHash": "adf44379e03784459dfb10c3e5bf43cad896db5c104cf6acd7b8ab9b6ac76736",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "56xwt72zfs34p4n2viqu3njff2",
+      "urn": "cm:aws:000000000000:eu-west-1:AWS::ElastiCache::ReplicationGroup:arn%3Aaws%3Aelasticache%3Aeu-west-1%3A000000000000%3Areplicationgroup%3Aacme-prod-sessions",
+      "nativeId": "arn:aws:elasticache:eu-west-1:000000000000:replicationgroup:acme-prod-sessions",
+      "akas": [
+        "tf:aws_elasticache_replication_group.sessions",
+        "acme-prod-sessions"
+      ],
+      "provider": "aws",
+      "type": "AWS::ElastiCache::ReplicationGroup",
+      "kind": "cache",
+      "category": "database",
+      "service": "elasticache",
+      "name": "sessions",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "eu-west-1"
+      },
+      "parentId": null,
+      "state": "unknown",
+      "tags": {
+        "Name": "acme-prod-sessions",
+        "env": "production",
+        "owner": "platform",
+        "service": "checkout"
+      },
+      "exposure": "unknown",
+      "raw": {
+        "arn": "arn:aws:elasticache:eu-west-1:000000000000:replicationgroup:acme-prod-sessions",
+        "replication_group_id": "acme-prod-sessions",
+        "transit_encryption_enabled": true
+      },
+      "rawHash": "fc9e0a424c271dfd34d02a766b43da6d9d0b987e5ceaedb171df9258a8b60b87",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "5bxsccjfg7jci6u36cy3b5rf6v",
+      "urn": "cm:aws:000000000000:eu-west-1:AWS::EC2::Instance:arn%3Aaws%3Aec2%3Aeu-west-1%3A000000000000%3Ainstance/i-00000001daa66d130",
+      "nativeId": "arn:aws:ec2:eu-west-1:000000000000:instance/i-00000001daa66d130",
+      "akas": [
+        "tf:aws_instance.payments[1]",
+        "i-00000001daa66d130"
+      ],
+      "provider": "aws",
+      "type": "AWS::EC2::Instance",
+      "kind": "instance",
+      "category": "compute",
+      "service": "ec2",
+      "name": "payments[1]",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "eu-west-1",
+        "zone": "eu-west-1a"
+      },
+      "parentId": "4fo5wybbkfvfaw66bbmjgoe4kv",
+      "placement": {
+        "subnetId": "4fo5wybbkfvfaw66bbmjgoe4kv",
+        "zone": "eu-west-1a"
+      },
+      "state": "unknown",
+      "tags": {
+        "Name": "payments-1",
+        "env": "production",
+        "owner": "platform",
+        "service": "payments",
+        "role": "workload"
+      },
+      "network": {
+        "privateIps": [
+          "10.0.10.25"
+        ],
+        "publicIps": [],
+        "dnsNames": [
+          "ip-10-0-10-25.eu-west-1.compute.internal"
+        ]
+      },
+      "exposure": "unknown",
+      "raw": {
+        "instance_type": "t3.medium",
+        "ami": "ami-0abcdef1234567890",
+        "availability_zone": "eu-west-1a",
+        "subnet_id": "subnet-00000000278dde6c4",
+        "vpc_security_group_ids": [
+          "sg-000000009e3779b10"
+        ],
+        "monitoring": true,
+        "ebs_optimized": true
+      },
+      "rawHash": "f155a725d436d4e9f4ae49959d4e4870133d770852984263ae4efa0a051c1122",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "5h36vhfqu6molq4lwimzzhc2j6",
+      "urn": "cm:aws:000000000000:eu-west-1:AWS::EC2::LaunchTemplate:arn%3Aaws%3Aec2%3Aeu-west-1%3A000000000000%3Alaunch-template/lt-0000000215fb3ab56",
+      "nativeId": "arn:aws:ec2:eu-west-1:000000000000:launch-template/lt-0000000215fb3ab56",
+      "akas": [
+        "tf:aws_launch_template.notifications",
+        "lt-0000000215fb3ab56"
+      ],
+      "provider": "aws",
+      "type": "AWS::EC2::LaunchTemplate",
+      "kind": "unknown",
+      "category": "compute",
+      "service": "ec2",
+      "name": "notifications",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "eu-west-1"
+      },
+      "parentId": null,
+      "state": "unknown",
+      "tags": {
+        "Name": "notifications-lt",
+        "env": "production",
+        "owner": "platform",
+        "service": "notifications"
+      },
+      "exposure": "unknown",
+      "raw": {},
+      "rawHash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "5pdey3k64v3c7vawrasja7h4os",
+      "urn": "cm:aws:000000000000:global:AWS::Route53::RecordSet:tf%3Aaws_route53_record.api",
+      "nativeId": "tf:aws_route53_record.api",
+      "akas": [
+        "Z0123456789ABCDEFGHIJ_api_A"
+      ],
+      "provider": "aws",
+      "type": "AWS::Route53::RecordSet",
+      "kind": "dns_record",
+      "category": "dns",
+      "service": "route53",
+      "name": "api",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000"
+      },
+      "parentId": null,
+      "state": "unknown",
+      "tags": {},
+      "exposure": "unknown",
+      "raw": {
+        "name": "api.acme-cloud.example",
+        "type": "A",
+        "ttl": 60
+      },
+      "rawHash": "ab6efc8f8665deb75dd5c90afeec6e812e7677f0b51656a1073cf673c4f2fbb2",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "5peugjrz3apesghbge6eoegqeu",
+      "urn": "cm:aws:000000000000:eu-west-1:AWS::Lambda::Function:arn%3Aaws%3Alambda%3Aeu-west-1%3A000000000000%3Afunction%3Acheckout-receipt",
+      "nativeId": "arn:aws:lambda:eu-west-1:000000000000:function:checkout-receipt",
+      "akas": [
+        "tf:aws_lambda_function.checkout_receipt",
+        "checkout-receipt"
+      ],
+      "provider": "aws",
+      "type": "AWS::Lambda::Function",
+      "kind": "function",
+      "category": "compute",
+      "service": "lambda",
+      "name": "checkout_receipt",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "eu-west-1"
+      },
+      "parentId": null,
+      "state": "unknown",
+      "tags": {
+        "Name": "checkout-receipt",
+        "env": "production",
+        "owner": "platform",
+        "service": "checkout"
+      },
+      "exposure": "unknown",
+      "raw": {
+        "function_name": "checkout-receipt",
+        "runtime": "nodejs22.x",
+        "handler": "index.handler",
+        "memory_size": 512,
+        "timeout": 30,
+        "architectures": [
+          "arm64"
+        ],
+        "role": "arn:aws:iam::000000000000:role/checkout-receipt"
+      },
+      "rawHash": "7597f2de95416be85d9b6fab720864e1cd485de59e258efb4bf66c00bd484883",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "67t4kzfxfmavcuffspu527ruv5",
+      "urn": "cm:aws:000000000000:eu-west-1:AWS::EC2::Volume:arn%3Aaws%3Aec2%3Aeu-west-1%3A000000000000%3Avolume/vol-00000002c7f9a39c8",
+      "nativeId": "arn:aws:ec2:eu-west-1:000000000000:volume/vol-00000002c7f9a39c8",
+      "akas": [
+        "tf:aws_ebs_volume.data[0]",
+        "vol-00000002c7f9a39c8"
+      ],
+      "provider": "aws",
+      "type": "AWS::EC2::Volume",
+      "kind": "volume",
+      "category": "storage",
+      "service": "ec2",
+      "name": "data[0]",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "eu-west-1",
+        "zone": "eu-west-1a"
+      },
+      "parentId": null,
+      "placement": {
+        "zone": "eu-west-1a"
+      },
+      "state": "unknown",
+      "tags": {
+        "Name": "acme-prod-data-0",
+        "env": "production",
+        "owner": "platform",
+        "service": "payments"
+      },
+      "exposure": "unknown",
+      "raw": {
+        "availability_zone": "eu-west-1a",
+        "size": 200,
+        "iops": 3000,
+        "encrypted": true
+      },
+      "rawHash": "202af56663d85b6ff550e06a01c5c3591c03d6a58b22292b5e0850979e15e2cc",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "6aip4x3looo3cujsjzmt4wnjmf",
+      "urn": "cm:aws:000000000000:eu-west-1:AWS::EC2::Subnet:arn%3Aaws%3Aec2%3Aeu-west-1%3A000000000000%3Asubnet/subnet-000000004538453d7",
+      "nativeId": "arn:aws:ec2:eu-west-1:000000000000:subnet/subnet-000000004538453d7",
+      "akas": [
+        "tf:aws_subnet.public[2]",
+        "subnet-000000004538453d7"
+      ],
+      "provider": "aws",
+      "type": "AWS::EC2::Subnet",
+      "kind": "subnet",
+      "category": "networking",
+      "service": "ec2",
+      "name": "public[2]",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "eu-west-1",
+        "zone": "eu-west-1c"
+      },
+      "parentId": "w6iiypxgj3425w6bomeq5rjrsy",
+      "placement": {
+        "networkId": "w6iiypxgj3425w6bomeq5rjrsy",
+        "zone": "eu-west-1c"
+      },
+      "state": "unknown",
+      "tags": {
+        "Name": "public-c",
+        "env": "production",
+        "owner": "platform",
+        "tier": "public"
+      },
+      "exposure": "unknown",
+      "raw": {
+        "availability_zone": "eu-west-1c",
+        "cidr_block": "10.0.2.0/24",
+        "map_public_ip_on_launch": true,
+        "owner_id": "000000000000",
+        "vpc_id": "vpc-0000000009e3779b1"
+      },
+      "rawHash": "e8824a6c726fd2d51aff587672511942613758dd67f6146e0d28000b768ca477",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "6fjjgonjleh46x5eat6q53urdb",
+      "urn": "cm:aws:000000000000:eu-west-1:AWS::EC2::LaunchTemplate:arn%3Aaws%3Aec2%3Aeu-west-1%3A000000000000%3Alaunch-template/lt-00000001e489e4ae1",
+      "nativeId": "arn:aws:ec2:eu-west-1:000000000000:launch-template/lt-00000001e489e4ae1",
+      "akas": [
+        "tf:aws_launch_template.search",
+        "lt-00000001e489e4ae1"
+      ],
+      "provider": "aws",
+      "type": "AWS::EC2::LaunchTemplate",
+      "kind": "unknown",
+      "category": "compute",
+      "service": "ec2",
+      "name": "search",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "eu-west-1"
+      },
+      "parentId": null,
+      "state": "unknown",
+      "tags": {
+        "Name": "search-lt",
+        "env": "production",
+        "owner": "platform",
+        "service": "search"
+      },
+      "exposure": "unknown",
+      "raw": {},
+      "rawHash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "6hewkw4q7dpapz2ssxgzejg5cn",
+      "urn": "cm:aws:000000000000:eu-west-1:AWS::ElasticLoadBalancingV2::LoadBalancer:arn%3Aaws%3Aelasticloadbalancing%3Aeu-west-1%3A000000000000%3Aloadbalancer/app/acme-prod/00000000f736ae24",
+      "nativeId": "arn:aws:elasticloadbalancing:eu-west-1:000000000000:loadbalancer/app/acme-prod/00000000f736ae24",
+      "akas": [
+        "tf:aws_lb.public",
+        "acme-prod-1234567890.eu-west-1.elb.amazonaws.com"
+      ],
+      "provider": "aws",
+      "type": "AWS::ElasticLoadBalancingV2::LoadBalancer",
+      "kind": "load_balancer",
+      "category": "networking",
+      "service": "elbv2",
+      "name": "public",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "eu-west-1"
+      },
+      "parentId": "w6iiypxgj3425w6bomeq5rjrsy",
+      "placement": {
+        "networkId": "w6iiypxgj3425w6bomeq5rjrsy"
+      },
+      "state": "unknown",
+      "tags": {
+        "Name": "acme-prod",
+        "env": "production",
+        "owner": "platform"
+      },
+      "network": {
+        "privateIps": [],
+        "publicIps": [],
+        "dnsNames": [
+          "acme-prod-1234567890.eu-west-1.elb.amazonaws.com"
+        ]
+      },
+      "exposure": "public",
+      "raw": {
+        "dns_name": "acme-prod-1234567890.eu-west-1.elb.amazonaws.com",
+        "vpc_id": "vpc-0000000009e3779b1",
+        "security_groups": [
+          "sg-0000000094540215f"
+        ],
+        "ip_address_type": "ipv4"
+      },
+      "rawHash": "5be8c1fba327cb606439f2463668ca433336c5b85a41423680c6a3695e0b5d70",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "6jddbpamesin2bzymkqbyg7was",
+      "urn": "cm:aws:000000000000:eu-west-1:AWS::EC2::Subnet:arn%3Aaws%3Aec2%3Aeu-west-1%3A000000000000%3Asubnet/subnet-000000004f1bbcd88",
+      "nativeId": "arn:aws:ec2:eu-west-1:000000000000:subnet/subnet-000000004f1bbcd88",
+      "akas": [
+        "tf:aws_subnet.private[2]",
+        "subnet-000000004f1bbcd88"
+      ],
+      "provider": "aws",
+      "type": "AWS::EC2::Subnet",
+      "kind": "subnet",
+      "category": "networking",
+      "service": "ec2",
+      "name": "private[2]",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "eu-west-1",
+        "zone": "eu-west-1c"
+      },
+      "parentId": "w6iiypxgj3425w6bomeq5rjrsy",
+      "placement": {
+        "networkId": "w6iiypxgj3425w6bomeq5rjrsy",
+        "zone": "eu-west-1c"
+      },
+      "state": "unknown",
+      "tags": {
+        "Name": "private-c",
+        "env": "production",
+        "owner": "platform",
+        "tier": "private"
+      },
+      "exposure": "unknown",
+      "raw": {
+        "availability_zone": "eu-west-1c",
+        "cidr_block": "10.0.12.0/24",
+        "map_public_ip_on_launch": false,
+        "owner_id": "000000000000",
+        "vpc_id": "vpc-0000000009e3779b1"
+      },
+      "rawHash": "5edd546dbb068d37844ed8cf91f542e15197605af7edae3b1057afec5d86a88d",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "75tt55uyhnn7pfu2xvx4l3ly24",
+      "urn": "cm:aws:000000000000:eu-west-1:AWS::ElasticLoadBalancingV2::TargetGroup:arn%3Aaws%3Aelasticloadbalancing%3Aeu-west-1%3A000000000000%3Atargetgroup/web/00000001328b7bc6",
+      "nativeId": "arn:aws:elasticloadbalancing:eu-west-1:000000000000:targetgroup/web/00000001328b7bc6",
+      "akas": [
+        "tf:aws_lb_target_group.web"
+      ],
+      "provider": "aws",
+      "type": "AWS::ElasticLoadBalancingV2::TargetGroup",
+      "kind": "target_group",
+      "category": "networking",
+      "service": "elbv2",
+      "name": "web",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "eu-west-1"
+      },
+      "parentId": "w6iiypxgj3425w6bomeq5rjrsy",
+      "placement": {
+        "networkId": "w6iiypxgj3425w6bomeq5rjrsy"
+      },
+      "state": "unknown",
+      "tags": {
+        "Name": "web",
+        "env": "production",
+        "owner": "platform",
+        "service": "web"
+      },
+      "network": {
+        "privateIps": [],
+        "publicIps": [],
+        "dnsNames": [],
+        "ports": [
+          8080
+        ]
+      },
+      "exposure": "unknown",
+      "raw": {
+        "port": 8080,
+        "protocol": "HTTP",
+        "target_type": "instance",
+        "vpc_id": "vpc-0000000009e3779b1"
+      },
+      "rawHash": "cc4ca7e50dcf451c4d910dbbef61e8a96ae90aee659a3a0fa9117463929eff26",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "7cxm6acsjafbyvgfzg2zshi4os",
+      "urn": "cm:aws:000000000000:global:AWS::Route53::RecordSet:tf%3Aaws_route53_record.checkout",
+      "nativeId": "tf:aws_route53_record.checkout",
+      "akas": [
+        "Z0123456789ABCDEFGHIJ_checkout_CNAME"
+      ],
+      "provider": "aws",
+      "type": "AWS::Route53::RecordSet",
+      "kind": "dns_record",
+      "category": "dns",
+      "service": "route53",
+      "name": "checkout",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000"
+      },
+      "parentId": null,
+      "state": "unknown",
+      "tags": {},
+      "exposure": "unknown",
+      "raw": {
+        "name": "checkout.acme-cloud.example",
+        "type": "CNAME",
+        "ttl": 60
+      },
+      "rawHash": "a34362ecb4df6bbf58fa96ee439dc009729794c19954d4330e781a4bc02a6084",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "7dvpwnrq3qrrjkiphp6b2uga67",
+      "urn": "cm:aws:000000000000:eu-west-1:AWS::SQS::Queue:arn%3Aaws%3Asqs%3Aeu-west-1%3A000000000000%3Acheckout-receipts",
+      "nativeId": "arn:aws:sqs:eu-west-1:000000000000:checkout-receipts",
+      "akas": [
+        "tf:aws_sqs_queue.checkout_receipts",
+        "https://sqs.eu-west-1.amazonaws.com/000000000000/checkout-receipts"
+      ],
+      "provider": "aws",
+      "type": "AWS::SQS::Queue",
+      "kind": "queue",
+      "category": "messaging",
+      "service": "sqs",
+      "name": "checkout_receipts",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "eu-west-1"
+      },
+      "parentId": null,
+      "state": "unknown",
+      "tags": {
+        "Name": "checkout-receipts",
+        "env": "production",
+        "owner": "platform",
+        "service": "checkout"
+      },
+      "exposure": "unknown",
+      "raw": {
+        "fifo_queue": false,
+        "sqs_managed_sse_enabled": true
+      },
+      "rawHash": "1179e1b94ebe6e542986151c56d388a5061eb1a6b01c64ace00a302f6e774928",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "7jsuvr3moihijezmjsrywflfck",
+      "urn": "cm:aws:000000000000:eu-west-1:AWS::Lambda::Function:arn%3Aaws%3Alambda%3Aeu-west-1%3A000000000000%3Afunction%3Anotifications-dispatch",
+      "nativeId": "arn:aws:lambda:eu-west-1:000000000000:function:notifications-dispatch",
+      "akas": [
+        "tf:aws_lambda_function.notifications_dispatch",
+        "notifications-dispatch"
+      ],
+      "provider": "aws",
+      "type": "AWS::Lambda::Function",
+      "kind": "function",
+      "category": "compute",
+      "service": "lambda",
+      "name": "notifications_dispatch",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "eu-west-1"
+      },
+      "parentId": null,
+      "state": "unknown",
+      "tags": {
+        "Name": "notifications-dispatch",
+        "env": "production",
+        "owner": "platform",
+        "service": "notifications"
+      },
+      "exposure": "unknown",
+      "raw": {
+        "function_name": "notifications-dispatch",
+        "runtime": "nodejs22.x",
+        "handler": "index.handler",
+        "memory_size": 512,
+        "timeout": 30,
+        "architectures": [
+          "arm64"
+        ],
+        "role": "arn:aws:iam::000000000000:role/notifications-dispatch"
+      },
+      "rawHash": "bb99b5f6988d19cb70931f7d8fdd5725c5a025064fd3249c5a4c59ebd10eab2c",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "7sbe6a3xpbdmpghhvuc7k7enwc",
+      "urn": "cm:aws:000000000000:global:AWS::Route53::RecordSet:tf%3Aaws_route53_record.search",
+      "nativeId": "tf:aws_route53_record.search",
+      "akas": [
+        "Z0123456789ABCDEFGHIJ_search_CNAME"
+      ],
+      "provider": "aws",
+      "type": "AWS::Route53::RecordSet",
+      "kind": "dns_record",
+      "category": "dns",
+      "service": "route53",
+      "name": "search",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000"
+      },
+      "parentId": null,
+      "state": "unknown",
+      "tags": {},
+      "exposure": "unknown",
+      "raw": {
+        "name": "search.acme-cloud.example",
+        "type": "CNAME",
+        "ttl": 60
+      },
+      "rawHash": "b44ac9e96f31ec942ba84244758db8feda8e1679d5de5766f2c0784ad16ab8b9",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "afgiuoc2ymci5g4pas2aztq7vx",
+      "urn": "cm:aws:000000000000:us-east-1:AWS::EC2::SecurityGroup:arn%3Aaws%3Aec2%3Aus-east-1%3A000000000000%3Asecurity-group/sg-00000003034e713ee",
+      "nativeId": "arn:aws:ec2:us-east-1:000000000000:security-group/sg-00000003034e713ee",
+      "akas": [
+        "tf:module.dr.aws_security_group.dr",
+        "sg-00000003034e713ee"
+      ],
+      "provider": "aws",
+      "type": "AWS::EC2::SecurityGroup",
+      "kind": "security_group",
+      "category": "security",
+      "service": "ec2",
+      "name": "dr",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "us-east-1"
+      },
+      "parentId": "zgfskr7ld4aqhi5d3mjfdqdghs",
+      "placement": {
+        "networkId": "zgfskr7ld4aqhi5d3mjfdqdghs"
+      },
+      "state": "unknown",
+      "tags": {
+        "Name": "acme-dr",
+        "env": "production",
+        "owner": "platform"
+      },
+      "exposure": "unknown",
+      "raw": {
+        "description": "Warm standby",
+        "vpc_id": "vpc-00000002e5a40a6db",
+        "owner_id": "000000000000",
+        "ingress": [],
+        "egress": []
+      },
+      "rawHash": "1c439b8b7602e4f94408b4522ac16614406fa22a304dc91798d98e2e8da08622",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "ajjeuhio6ag4b5owvhxikefpio",
+      "urn": "cm:aws:000000000000:eu-west-1:AWS::EC2::Instance:arn%3Aaws%3Aec2%3Aeu-west-1%3A000000000000%3Ainstance/i-0000000296884d953",
+      "nativeId": "arn:aws:ec2:eu-west-1:000000000000:instance/i-0000000296884d953",
+      "akas": [
+        "tf:aws_instance.eks_node[1]",
+        "i-0000000296884d953"
+      ],
+      "provider": "aws",
+      "type": "AWS::EC2::Instance",
+      "kind": "instance",
+      "category": "compute",
+      "service": "ec2",
+      "name": "eks_node[1]",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "eu-west-1",
+        "zone": "eu-west-1b"
+      },
+      "parentId": "fyl7hdzzel5imyelxzhjm2kz5i",
+      "placement": {
+        "subnetId": "fyl7hdzzel5imyelxzhjm2kz5i",
+        "zone": "eu-west-1b"
+      },
+      "state": "unknown",
+      "tags": {
+        "Name": "acme-prod-node-1",
+        "env": "production",
+        "owner": "platform",
+        "role": "kubernetes-node",
+        "kubernetes.io/cluster/acme-prod": "owned"
+      },
+      "network": {
+        "privateIps": [
+          "10.0.11.81"
+        ],
+        "publicIps": [],
+        "dnsNames": []
+      },
+      "exposure": "unknown",
+      "raw": {
+        "instance_type": "m6i.large",
+        "ami": "ami-0eks1234567890abc",
+        "availability_zone": "eu-west-1b",
+        "subnet_id": "subnet-000000003b54cda26",
+        "vpc_security_group_ids": [
+          "sg-00000000c5c5581d4"
+        ],
+        "monitoring": true
+      },
+      "rawHash": "e3786ba802131217138c3210d9079dfea2c6ffffd5692e857aeb7add1cdcbf63",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "amfrekq3tpoctzmcagdk3sqlnz",
+      "urn": "cm:aws:000000000000:eu-west-1:AWS::EC2::LaunchTemplate:arn%3Aaws%3Aec2%3Aeu-west-1%3A000000000000%3Alaunch-template/lt-00000002476c90bcb",
+      "nativeId": "arn:aws:ec2:eu-west-1:000000000000:launch-template/lt-00000002476c90bcb",
+      "akas": [
+        "tf:aws_launch_template.web",
+        "lt-00000002476c90bcb"
+      ],
+      "provider": "aws",
+      "type": "AWS::EC2::LaunchTemplate",
+      "kind": "unknown",
+      "category": "compute",
+      "service": "ec2",
+      "name": "web",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "eu-west-1"
+      },
+      "parentId": null,
+      "state": "unknown",
+      "tags": {
+        "Name": "web-lt",
+        "env": "production",
+        "owner": "platform",
+        "service": "web"
+      },
+      "exposure": "unknown",
+      "raw": {},
+      "rawHash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "ateupfojzvikcchrw5ur4z4szl",
+      "urn": "cm:aws:000000000000:eu-west-1:AWS::AutoScaling::AutoScalingGroup:arn%3Aaws%3Aautoscaling%3Aeu-west-1%3A000000000000%3AautoScalingGroup%3A000000018b8ab03a8%3AautoScalingGroupName/checkout-asg",
+      "nativeId": "arn:aws:autoscaling:eu-west-1:000000000000:autoScalingGroup:000000018b8ab03a8:autoScalingGroupName/checkout-asg",
+      "akas": [
+        "tf:aws_autoscaling_group.checkout",
+        "checkout-asg"
+      ],
+      "provider": "aws",
+      "type": "AWS::AutoScaling::AutoScalingGroup",
+      "kind": "instance_group",
+      "category": "compute",
+      "service": "autoscaling",
+      "name": "checkout",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "eu-west-1"
+      },
+      "parentId": null,
+      "state": "unknown",
+      "tags": {},
+      "exposure": "unknown",
+      "raw": {
+        "min_size": 2,
+        "max_size": 6,
+        "desired_capacity": 2,
+        "health_check_type": "ELB",
+        "vpc_zone_identifier": [
+          "subnet-00000000278dde6c4",
+          "subnet-000000003b54cda26",
+          "subnet-000000004f1bbcd88"
+        ],
+        "target_group_arns": [
+          "arn:aws:elasticloadbalancing:eu-west-1:000000000000:targetgroup/checkout/000000010afd9d5a"
+        ],
+        "availability_zones": [
+          "eu-west-1a",
+          "eu-west-1b",
+          "eu-west-1c"
+        ]
+      },
+      "rawHash": "7bdf5251a25e3ac9613c4485929550b3623256ff987dfa561a487df4fb2008e8",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "b2s2zhhuccdg7boklyacflnoaz",
+      "urn": "cm:aws:000000000000:eu-west-1:AWS::EC2::Instance:arn%3Aaws%3Aec2%3Aeu-west-1%3A000000000000%3Ainstance/i-000000023d891921a",
+      "nativeId": "arn:aws:ec2:eu-west-1:000000000000:instance/i-000000023d891921a",
+      "akas": [
+        "tf:aws_instance.notifications[1]",
+        "i-000000023d891921a"
+      ],
+      "provider": "aws",
+      "type": "AWS::EC2::Instance",
+      "kind": "instance",
+      "category": "compute",
+      "service": "ec2",
+      "name": "notifications[1]",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "eu-west-1",
+        "zone": "eu-west-1c"
+      },
+      "parentId": "6jddbpamesin2bzymkqbyg7was",
+      "placement": {
+        "subnetId": "6jddbpamesin2bzymkqbyg7was",
+        "zone": "eu-west-1c"
+      },
+      "state": "unknown",
+      "tags": {
+        "Name": "notifications-1",
+        "env": "production",
+        "owner": "platform",
+        "service": "notifications",
+        "role": "workload"
+      },
+      "network": {
+        "privateIps": [
+          "10.0.12.29"
+        ],
+        "publicIps": [],
+        "dnsNames": [
+          "ip-10-0-12-29.eu-west-1.compute.internal"
+        ]
+      },
+      "exposure": "unknown",
+      "raw": {
+        "instance_type": "t3.medium",
+        "ami": "ami-0abcdef1234567890",
+        "availability_zone": "eu-west-1c",
+        "subnet_id": "subnet-000000004f1bbcd88",
+        "vpc_security_group_ids": [
+          "sg-000000009e3779b10"
+        ],
+        "monitoring": true,
+        "ebs_optimized": true
+      },
+      "rawHash": "e86347101816c4fdc023e8c2643236692704dd4bf1bc3fee647958e1d4953464",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "bmk2gc7pix7wg6ae25wmomyci6",
+      "urn": "cm:aws:000000000000:eu-west-1:AWS::EC2::Instance:arn%3Aaws%3Aec2%3Aeu-west-1%3A000000000000%3Ainstance/i-00000001f850d3e43",
+      "nativeId": "arn:aws:ec2:eu-west-1:000000000000:instance/i-00000001f850d3e43",
+      "akas": [
+        "tf:aws_instance.search[0]",
+        "i-00000001f850d3e43"
+      ],
+      "provider": "aws",
+      "type": "AWS::EC2::Instance",
+      "kind": "instance",
+      "category": "compute",
+      "service": "ec2",
+      "name": "search[0]",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "eu-west-1",
+        "zone": "eu-west-1a"
+      },
+      "parentId": "4fo5wybbkfvfaw66bbmjgoe4kv",
+      "placement": {
+        "subnetId": "4fo5wybbkfvfaw66bbmjgoe4kv",
+        "zone": "eu-west-1a"
+      },
+      "state": "unknown",
+      "tags": {
+        "Name": "search-0",
+        "env": "production",
+        "owner": "platform",
+        "service": "search",
+        "role": "workload"
+      },
+      "network": {
+        "privateIps": [
+          "10.0.10.26"
+        ],
+        "publicIps": [],
+        "dnsNames": [
+          "ip-10-0-10-26.eu-west-1.compute.internal"
+        ]
+      },
+      "exposure": "unknown",
+      "raw": {
+        "instance_type": "t3.medium",
+        "ami": "ami-0abcdef1234567890",
+        "availability_zone": "eu-west-1a",
+        "subnet_id": "subnet-00000000278dde6c4",
+        "vpc_security_group_ids": [
+          "sg-000000009e3779b10"
+        ],
+        "monitoring": true,
+        "ebs_optimized": true
+      },
+      "rawHash": "f155a725d436d4e9f4ae49959d4e4870133d770852984263ae4efa0a051c1122",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "bphashsdsjh63mm3fwupnrljvg",
+      "urn": "cm:aws:000000000000:us-east-1:AWS::EC2::Instance:arn%3Aaws%3Aec2%3Aus-east-1%3A000000000000%3Ainstance/i-0000000320f8d8101",
+      "nativeId": "arn:aws:ec2:us-east-1:000000000000:instance/i-0000000320f8d8101",
+      "akas": [
+        "tf:module.dr.aws_instance.dr_web[0]",
+        "i-0000000320f8d8101"
+      ],
+      "provider": "aws",
+      "type": "AWS::EC2::Instance",
+      "kind": "instance",
+      "category": "compute",
+      "service": "ec2",
+      "name": "dr_web[0]",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "us-east-1",
+        "zone": "us-east-1a"
+      },
+      "parentId": "csz3e2yn76dtwcef4ydrltzudl",
+      "placement": {
+        "subnetId": "csz3e2yn76dtwcef4ydrltzudl",
+        "zone": "us-east-1a"
+      },
+      "state": "unknown",
+      "tags": {
+        "Name": "web-dr-0",
+        "env": "production",
+        "owner": "platform",
+        "service": "web",
+        "role": "standby"
+      },
+      "network": {
+        "privateIps": [
+          "10.90.0.20"
+        ],
+        "publicIps": [],
+        "dnsNames": []
+      },
+      "exposure": "unknown",
+      "raw": {
+        "instance_type": "t3.small",
+        "ami": "ami-0dr01234567890abc",
+        "availability_zone": "us-east-1a",
+        "subnet_id": "subnet-00000002ef878208c",
+        "vpc_security_group_ids": [
+          "sg-00000003034e713ee"
+        ],
+        "monitoring": false
+      },
+      "rawHash": "99d5b2d5a0c01e62c98c78d6ab08b984c30879c0e9eb07b1aead9dd9010fcfd5",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "btslbitdtmx6rkos3775qusbvq",
+      "urn": "cm:aws:000000000000:global:AWS::Route53::RecordSet:tf%3Aaws_route53_record.status",
+      "nativeId": "tf:aws_route53_record.status",
+      "akas": [
+        "Z0123456789ABCDEFGHIJ_status_CNAME"
+      ],
+      "provider": "aws",
+      "type": "AWS::Route53::RecordSet",
+      "kind": "dns_record",
+      "category": "dns",
+      "service": "route53",
+      "name": "status",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000"
+      },
+      "parentId": null,
+      "state": "unknown",
+      "tags": {},
+      "exposure": "unknown",
+      "raw": {
+        "name": "status.acme-cloud.example",
+        "type": "CNAME",
+        "ttl": 60
+      },
+      "rawHash": "2ce109dbdbe75b0212c08b675b28fdd66ad7322fa2e28e364475e9053811f37f",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "bvhrmno76hqjjg5r5xrjhe4xud",
+      "urn": "cm:aws:000000000000:global:AWS::EC2::EIP:tf%3Aaws_eip.nat[2]",
+      "nativeId": "tf:aws_eip.nat[2]",
+      "akas": [
+        "eipalloc-00000000808d12dfd"
+      ],
+      "provider": "aws",
+      "type": "AWS::EC2::EIP",
+      "kind": "ip_address",
+      "category": "networking",
+      "service": "ec2",
+      "name": "nat[2]",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000"
+      },
+      "parentId": null,
+      "state": "unknown",
+      "tags": {
+        "Name": "nat-c",
+        "env": "production",
+        "owner": "platform"
+      },
+      "network": {
+        "privateIps": [],
+        "publicIps": [
+          "52.18.2.10"
+        ],
+        "dnsNames": []
+      },
+      "exposure": "public",
+      "raw": {
+        "allocation_id": "eipalloc-00000000808d12dfd",
+        "domain": "vpc",
+        "public_ip": "52.18.2.10"
+      },
+      "rawHash": "3f384310deffaaba52be7d3850df7ca9b62c05ee0a32372f468d69f6a2e8ff32",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "bzi63f3ezksezj6jmdli4isjt7",
+      "urn": "cm:aws:000000000000:global:AWS::EC2::EIP:tf%3Aaws_eip.nat[0]",
+      "nativeId": "tf:aws_eip.nat[0]",
+      "akas": [
+        "eipalloc-0000000058ff34739"
+      ],
+      "provider": "aws",
+      "type": "AWS::EC2::EIP",
+      "kind": "ip_address",
+      "category": "networking",
+      "service": "ec2",
+      "name": "nat[0]",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000"
+      },
+      "parentId": null,
+      "state": "unknown",
+      "tags": {
+        "Name": "nat-a",
+        "env": "production",
+        "owner": "platform"
+      },
+      "network": {
+        "privateIps": [],
+        "publicIps": [
+          "52.18.0.10"
+        ],
+        "dnsNames": []
+      },
+      "exposure": "public",
+      "raw": {
+        "allocation_id": "eipalloc-0000000058ff34739",
+        "domain": "vpc",
+        "public_ip": "52.18.0.10"
+      },
+      "rawHash": "99f482378277723555730816bea6eefee5dfe26551d8528b4000d6864a4e5b93",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "ckyeyyleavaaq5vpvy56kqc5uf",
+      "urn": "cm:aws:000000000000:global:AWS::S3::Bucket:arn%3Aaws%3As3%3A%3A%3Aacme-prod-backups",
+      "nativeId": "arn:aws:s3:::acme-prod-backups",
+      "akas": [
+        "tf:aws_s3_bucket.backups",
+        "acme-prod-backups"
+      ],
+      "provider": "aws",
+      "type": "AWS::S3::Bucket",
+      "kind": "bucket",
+      "category": "storage",
+      "service": "s3",
+      "name": "backups",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000"
+      },
+      "parentId": null,
+      "state": "unknown",
+      "tags": {
+        "Name": "acme-prod-backups",
+        "env": "production",
+        "owner": "platform"
+      },
+      "exposure": "unknown",
+      "raw": {
+        "arn": "arn:aws:s3:::acme-prod-backups",
+        "bucket": "acme-prod-backups",
+        "region": "eu-west-1"
+      },
+      "rawHash": "6fbcf4e4cf61ebc6cb4b1b7d2a5622409602bac4cb52a1a588832436619d85de",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "cnmgrzp7mhazyuzwi27zbscaa4",
+      "urn": "cm:aws:000000000000:eu-west-1:AWS::EC2::SecurityGroup:arn%3Aaws%3Aec2%3Aeu-west-1%3A000000000000%3Asecurity-group/sg-0000000094540215f",
+      "nativeId": "arn:aws:ec2:eu-west-1:000000000000:security-group/sg-0000000094540215f",
+      "akas": [
+        "tf:aws_security_group.alb",
+        "sg-0000000094540215f"
+      ],
+      "provider": "aws",
+      "type": "AWS::EC2::SecurityGroup",
+      "kind": "security_group",
+      "category": "security",
+      "service": "ec2",
+      "name": "alb",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "eu-west-1"
+      },
+      "parentId": "w6iiypxgj3425w6bomeq5rjrsy",
+      "placement": {
+        "networkId": "w6iiypxgj3425w6bomeq5rjrsy"
+      },
+      "state": "unknown",
+      "tags": {
+        "Name": "acme-prod-alb",
+        "env": "production",
+        "owner": "platform"
+      },
+      "exposure": "unknown",
+      "raw": {
+        "description": "Public application load balancer",
+        "vpc_id": "vpc-0000000009e3779b1",
+        "owner_id": "000000000000",
+        "ingress": [
+          {
+            "from_port": 443,
+            "to_port": 443,
+            "protocol": "tcp",
+            "cidr_blocks": [
+              "0.0.0.0/0"
+            ],
+            "security_groups": [],
+            "description": "https"
+          },
+          {
+            "from_port": 80,
+            "to_port": 80,
+            "protocol": "tcp",
+            "cidr_blocks": [
+              "0.0.0.0/0"
+            ],
+            "security_groups": [],
+            "description": "temporary redirect listener"
+          }
+        ],
+        "egress": [
+          {
+            "from_port": 0,
+            "to_port": 0,
+            "protocol": "-1",
+            "cidr_blocks": [
+              "0.0.0.0/0"
+            ],
+            "security_groups": [],
+            "description": ""
+          }
+        ]
+      },
+      "rawHash": "be56002cdde6c4d3ad2b58988b06187c7a9602962e409cf67d37f2d1f73670cc",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "csz3e2yn76dtwcef4ydrltzudl",
+      "urn": "cm:aws:000000000000:us-east-1:AWS::EC2::Subnet:arn%3Aaws%3Aec2%3Aus-east-1%3A000000000000%3Asubnet/subnet-00000002ef878208c",
+      "nativeId": "arn:aws:ec2:us-east-1:000000000000:subnet/subnet-00000002ef878208c",
+      "akas": [
+        "tf:module.dr.aws_subnet.dr[0]",
+        "subnet-00000002ef878208c"
+      ],
+      "provider": "aws",
+      "type": "AWS::EC2::Subnet",
+      "kind": "subnet",
+      "category": "networking",
+      "service": "ec2",
+      "name": "dr[0]",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "us-east-1",
+        "zone": "us-east-1a"
+      },
+      "parentId": "zgfskr7ld4aqhi5d3mjfdqdghs",
+      "placement": {
+        "networkId": "zgfskr7ld4aqhi5d3mjfdqdghs",
+        "zone": "us-east-1a"
+      },
+      "state": "unknown",
+      "tags": {
+        "Name": "dr-a",
+        "env": "production",
+        "owner": "platform",
+        "tier": "private"
+      },
+      "exposure": "unknown",
+      "raw": {
+        "availability_zone": "us-east-1a",
+        "cidr_block": "10.90.0.0/24",
+        "map_public_ip_on_launch": false,
+        "owner_id": "000000000000",
+        "vpc_id": "vpc-00000002e5a40a6db"
+      },
+      "rawHash": "65ea93a19806e5f3e8f419209ab7e9bc337055550113445d9f7cedfa19356949",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "d5gj6xiiqr6vliesr4huywxwr4",
+      "urn": "cm:aws:000000000000:eu-west-1:AWS::DynamoDB::Table:arn%3Aaws%3Adynamodb%3Aeu-west-1%3A000000000000%3Atable/search-suggestions",
+      "nativeId": "arn:aws:dynamodb:eu-west-1:000000000000:table/search-suggestions",
+      "akas": [
+        "tf:aws_dynamodb_table.search_suggestions",
+        "search-suggestions"
+      ],
+      "provider": "aws",
+      "type": "AWS::DynamoDB::Table",
+      "kind": "database",
+      "category": "database",
+      "service": "dynamodb",
+      "name": "search_suggestions",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "eu-west-1"
+      },
+      "parentId": null,
+      "state": "unknown",
+      "tags": {
+        "Name": "search-suggestions",
+        "env": "production",
+        "owner": "platform",
+        "service": "search"
+      },
+      "exposure": "unknown",
+      "raw": {},
+      "rawHash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "dgzjomtdu4xtxgxg6lobnrrnxb",
+      "urn": "cm:aws:000000000000:eu-west-1:AWS::ElastiCache::CacheCluster:arn%3Aaws%3Aelasticache%3Aeu-west-1%3A000000000000%3Acluster%3Aacme-prod-sessions-002",
+      "nativeId": "arn:aws:elasticache:eu-west-1:000000000000:cluster:acme-prod-sessions-002",
+      "akas": [
+        "tf:aws_elasticache_cluster.sessions[1]",
+        "acme-prod-sessions-002"
+      ],
+      "provider": "aws",
+      "type": "AWS::ElastiCache::CacheCluster",
+      "kind": "cache",
+      "category": "database",
+      "service": "elasticache",
+      "name": "sessions[1]",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "eu-west-1",
+        "zone": "eu-west-1b"
+      },
+      "parentId": null,
+      "placement": {
+        "zone": "eu-west-1b"
+      },
+      "state": "unknown",
+      "tags": {
+        "Name": "acme-prod-sessions-002",
+        "env": "production",
+        "owner": "platform",
+        "service": "checkout"
+      },
+      "exposure": "unknown",
+      "raw": {
+        "arn": "arn:aws:elasticache:eu-west-1:000000000000:cluster:acme-prod-sessions-002",
+        "engine": "redis",
+        "engine_version": "7.1",
+        "num_cache_nodes": 1
+      },
+      "rawHash": "13d2319f8d867225f6fe9a05fe1edc6441355ffaab20c35dfb254249a156f7f0",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "dwzrmn7llerdcefgqlpkgmf55k",
+      "urn": "cm:aws:000000000000:global:AWS::CloudFront::Distribution:arn%3Aaws%3Acloudfront%3A%3A000000000000%3Adistribution/d222222abcdef8",
+      "nativeId": "arn:aws:cloudfront::000000000000:distribution/d222222abcdef8",
+      "akas": [
+        "tf:aws_cloudfront_distribution.assets",
+        "d222222abcdef8"
+      ],
+      "provider": "aws",
+      "type": "AWS::CloudFront::Distribution",
+      "kind": "cdn",
+      "category": "networking",
+      "service": "cloudfront",
+      "name": "assets",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000"
+      },
+      "parentId": null,
+      "state": "unknown",
+      "tags": {
+        "Name": "assets.acme-cloud.example",
+        "env": "production",
+        "owner": "platform",
+        "service": "web"
+      },
+      "exposure": "unknown",
+      "raw": {
+        "arn": "arn:aws:cloudfront::000000000000:distribution/d222222abcdef8",
+        "id": "d222222abcdef8",
+        "domain_name": "d222222abcdef8.cloudfront.net",
+        "aliases": [
+          "assets.acme-cloud.example"
+        ],
+        "enabled": true,
+        "price_class": "PriceClass_100",
+        "http_version": "http2and3"
+      },
+      "rawHash": "7c109ed6f259a94f27b5b6e2990756f16b58e2869111f9152dbc97068a821df1",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "e2thb4ehilkpihfecyqrrqfo22",
+      "urn": "cm:aws:000000000000:eu-west-1:AWS::Lambda::Function:arn%3Aaws%3Alambda%3Aeu-west-1%3A000000000000%3Afunction%3Aapi-gateway-authorizer",
+      "nativeId": "arn:aws:lambda:eu-west-1:000000000000:function:api-gateway-authorizer",
+      "akas": [
+        "tf:aws_lambda_function.api_gateway_authorizer",
+        "api-gateway-authorizer"
+      ],
+      "provider": "aws",
+      "type": "AWS::Lambda::Function",
+      "kind": "function",
+      "category": "compute",
+      "service": "lambda",
+      "name": "api_gateway_authorizer",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "eu-west-1"
+      },
+      "parentId": null,
+      "state": "unknown",
+      "tags": {
+        "Name": "api-gateway-authorizer",
+        "env": "production",
+        "owner": "platform",
+        "service": "api-gateway"
+      },
+      "exposure": "unknown",
+      "raw": {
+        "function_name": "api-gateway-authorizer",
+        "runtime": "nodejs22.x",
+        "handler": "index.handler",
+        "memory_size": 512,
+        "timeout": 30,
+        "architectures": [
+          "arm64"
+        ],
+        "role": "arn:aws:iam::000000000000:role/api-gateway-authorizer"
+      },
+      "rawHash": "dd32dbdc09092c431fee4c9fb560e44c18305b7d7e1659f8256637bf2835c630",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "e635p5zszxsm3vvo2kkofexrnu",
+      "urn": "cm:aws:000000000000:global:AWS::S3::Bucket:arn%3Aaws%3As3%3A%3A%3Aacme-prod-terraform-state",
+      "nativeId": "arn:aws:s3:::acme-prod-terraform-state",
+      "akas": [
+        "tf:aws_s3_bucket.terraform_state",
+        "acme-prod-terraform-state"
+      ],
+      "provider": "aws",
+      "type": "AWS::S3::Bucket",
+      "kind": "bucket",
+      "category": "storage",
+      "service": "s3",
+      "name": "terraform_state",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000"
+      },
+      "parentId": null,
+      "state": "unknown",
+      "tags": {
+        "Name": "acme-prod-terraform-state",
+        "env": "production",
+        "owner": "platform"
+      },
+      "exposure": "unknown",
+      "raw": {
+        "arn": "arn:aws:s3:::acme-prod-terraform-state",
+        "bucket": "acme-prod-terraform-state",
+        "region": "eu-west-1"
+      },
+      "rawHash": "8a0df7135ee3311c40a16a61b7015027e4b090df2be3736d65ddb749720ba3c0",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "fkqqiug5ihpl5hvae27ntdh6tt",
+      "urn": "cm:aws:000000000000:us-east-1:AWS::ElasticLoadBalancingV2::TargetGroup:arn%3Aaws%3Aelasticloadbalancing%3Aus-east-1%3A000000000000%3Atargetgroup/acme-dr-web/0000000317156075",
+      "nativeId": "arn:aws:elasticloadbalancing:us-east-1:000000000000:targetgroup/acme-dr-web/0000000317156075",
+      "akas": [
+        "tf:module.dr.aws_lb_target_group.dr_web"
+      ],
+      "provider": "aws",
+      "type": "AWS::ElasticLoadBalancingV2::TargetGroup",
+      "kind": "target_group",
+      "category": "networking",
+      "service": "elbv2",
+      "name": "dr_web",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "us-east-1"
+      },
+      "parentId": "zgfskr7ld4aqhi5d3mjfdqdghs",
+      "placement": {
+        "networkId": "zgfskr7ld4aqhi5d3mjfdqdghs"
+      },
+      "state": "unknown",
+      "tags": {
+        "Name": "acme-dr-web",
+        "env": "production",
+        "owner": "platform",
+        "service": "web"
+      },
+      "network": {
+        "privateIps": [],
+        "publicIps": [],
+        "dnsNames": [],
+        "ports": [
+          8080
+        ]
+      },
+      "exposure": "unknown",
+      "raw": {
+        "port": 8080,
+        "protocol": "HTTP",
+        "target_type": "instance",
+        "vpc_id": "vpc-00000002e5a40a6db"
+      },
+      "rawHash": "63fdfed2f8bfd7f72e293843febea57f457e9066e000ccbb94e048ad7c125594",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "fyl7hdzzel5imyelxzhjm2kz5i",
+      "urn": "cm:aws:000000000000:eu-west-1:AWS::EC2::Subnet:arn%3Aaws%3Aec2%3Aeu-west-1%3A000000000000%3Asubnet/subnet-000000003b54cda26",
+      "nativeId": "arn:aws:ec2:eu-west-1:000000000000:subnet/subnet-000000003b54cda26",
+      "akas": [
+        "tf:aws_subnet.private[1]",
+        "subnet-000000003b54cda26"
+      ],
+      "provider": "aws",
+      "type": "AWS::EC2::Subnet",
+      "kind": "subnet",
+      "category": "networking",
+      "service": "ec2",
+      "name": "private[1]",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "eu-west-1",
+        "zone": "eu-west-1b"
+      },
+      "parentId": "w6iiypxgj3425w6bomeq5rjrsy",
+      "placement": {
+        "networkId": "w6iiypxgj3425w6bomeq5rjrsy",
+        "zone": "eu-west-1b"
+      },
+      "state": "unknown",
+      "tags": {
+        "Name": "private-b",
+        "env": "production",
+        "owner": "platform",
+        "tier": "private"
+      },
+      "exposure": "unknown",
+      "raw": {
+        "availability_zone": "eu-west-1b",
+        "cidr_block": "10.0.11.0/24",
+        "map_public_ip_on_launch": false,
+        "owner_id": "000000000000",
+        "vpc_id": "vpc-0000000009e3779b1"
+      },
+      "rawHash": "3cbc956442bf0aa6709511dd1dca14674db51495686c5940240327186c60ca86",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "g5lqkzlakudkw75hfwgmcw76tu",
+      "urn": "cm:aws:000000000000:eu-west-1:AWS::SQS::Queue:arn%3Aaws%3Asqs%3Aeu-west-1%3A000000000000%3Aweb-webhooks",
+      "nativeId": "arn:aws:sqs:eu-west-1:000000000000:web-webhooks",
+      "akas": [
+        "tf:aws_sqs_queue.web_webhooks",
+        "https://sqs.eu-west-1.amazonaws.com/000000000000/web-webhooks"
+      ],
+      "provider": "aws",
+      "type": "AWS::SQS::Queue",
+      "kind": "queue",
+      "category": "messaging",
+      "service": "sqs",
+      "name": "web_webhooks",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "eu-west-1"
+      },
+      "parentId": null,
+      "state": "unknown",
+      "tags": {
+        "Name": "web-webhooks",
+        "env": "production",
+        "owner": "platform",
+        "service": "web"
+      },
+      "exposure": "unknown",
+      "raw": {
+        "fifo_queue": false,
+        "sqs_managed_sse_enabled": true
+      },
+      "rawHash": "1179e1b94ebe6e542986151c56d388a5061eb1a6b01c64ace00a302f6e774928",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "gantrwhuy3nwhceml6eaubi3vb",
+      "urn": "cm:aws:000000000000:eu-west-1:AWS::AutoScaling::AutoScalingGroup:arn%3Aaws%3Aautoscaling%3Aeu-west-1%3A000000000000%3AautoScalingGroup%3A0000000251500857c%3AautoScalingGroupName/web-asg",
+      "nativeId": "arn:aws:autoscaling:eu-west-1:000000000000:autoScalingGroup:0000000251500857c:autoScalingGroupName/web-asg",
+      "akas": [
+        "tf:aws_autoscaling_group.web",
+        "web-asg"
+      ],
+      "provider": "aws",
+      "type": "AWS::AutoScaling::AutoScalingGroup",
+      "kind": "instance_group",
+      "category": "compute",
+      "service": "autoscaling",
+      "name": "web",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "eu-west-1"
+      },
+      "parentId": null,
+      "state": "unknown",
+      "tags": {},
+      "exposure": "unknown",
+      "raw": {
+        "min_size": 2,
+        "max_size": 6,
+        "desired_capacity": 2,
+        "health_check_type": "ELB",
+        "vpc_zone_identifier": [
+          "subnet-00000000278dde6c4",
+          "subnet-000000003b54cda26",
+          "subnet-000000004f1bbcd88"
+        ],
+        "target_group_arns": [
+          "arn:aws:elasticloadbalancing:eu-west-1:000000000000:targetgroup/web/00000001328b7bc6"
+        ],
+        "availability_zones": [
+          "eu-west-1a",
+          "eu-west-1b",
+          "eu-west-1c"
+        ]
+      },
+      "rawHash": "8f0e514f22c8219ddc05d0f24213851b2aa54f78ba96aef79ecc1cf7696045ac",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "ghryzbxeddjabhpwqc5u7ptmt7",
+      "urn": "cm:aws:000000000000:eu-west-1:AWS::EC2::SecurityGroup:arn%3Aaws%3Aec2%3Aeu-west-1%3A000000000000%3Asecurity-group/sg-000000009e3779b10",
+      "nativeId": "arn:aws:ec2:eu-west-1:000000000000:security-group/sg-000000009e3779b10",
+      "akas": [
+        "tf:aws_security_group.app",
+        "sg-000000009e3779b10"
+      ],
+      "provider": "aws",
+      "type": "AWS::EC2::SecurityGroup",
+      "kind": "security_group",
+      "category": "security",
+      "service": "ec2",
+      "name": "app",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "eu-west-1"
+      },
+      "parentId": "w6iiypxgj3425w6bomeq5rjrsy",
+      "placement": {
+        "networkId": "w6iiypxgj3425w6bomeq5rjrsy"
+      },
+      "state": "unknown",
+      "tags": {
+        "Name": "acme-prod-app",
+        "env": "production",
+        "owner": "platform"
+      },
+      "exposure": "unknown",
+      "raw": {
+        "description": "Application instances",
+        "vpc_id": "vpc-0000000009e3779b1",
+        "owner_id": "000000000000",
+        "ingress": [],
+        "egress": [
+          {
+            "from_port": 0,
+            "to_port": 0,
+            "protocol": "-1",
+            "cidr_blocks": [
+              "0.0.0.0/0"
+            ],
+            "security_groups": [],
+            "description": ""
+          }
+        ]
+      },
+      "rawHash": "e6661a1f76568fbdf2375ecbcb0934b19df6da926ed6f91e53da45bb4bacf93c",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "gujiimnhib5qx36kxmvfa6guov",
+      "urn": "cm:aws:000000000000:eu-west-1:AWS::EC2::Instance:arn%3Aaws%3Aec2%3Aeu-west-1%3A000000000000%3Ainstance/i-00000001956e27d59",
+      "nativeId": "arn:aws:ec2:eu-west-1:000000000000:instance/i-00000001956e27d59",
+      "akas": [
+        "tf:aws_instance.checkout[0]",
+        "i-00000001956e27d59"
+      ],
+      "provider": "aws",
+      "type": "AWS::EC2::Instance",
+      "kind": "instance",
+      "category": "compute",
+      "service": "ec2",
+      "name": "checkout[0]",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "eu-west-1",
+        "zone": "eu-west-1b"
+      },
+      "parentId": "fyl7hdzzel5imyelxzhjm2kz5i",
+      "placement": {
+        "subnetId": "fyl7hdzzel5imyelxzhjm2kz5i",
+        "zone": "eu-west-1b"
+      },
+      "state": "unknown",
+      "tags": {
+        "Name": "checkout-0",
+        "env": "production",
+        "owner": "platform",
+        "service": "checkout",
+        "role": "workload"
+      },
+      "network": {
+        "privateIps": [
+          "10.0.11.22"
+        ],
+        "publicIps": [],
+        "dnsNames": [
+          "ip-10-0-11-22.eu-west-1.compute.internal"
+        ]
+      },
+      "exposure": "unknown",
+      "raw": {
+        "instance_type": "c7i.2xlarge",
+        "ami": "ami-0abcdef1234567890",
+        "availability_zone": "eu-west-1b",
+        "subnet_id": "subnet-000000003b54cda26",
+        "vpc_security_group_ids": [
+          "sg-000000009e3779b10"
+        ],
+        "monitoring": true,
+        "ebs_optimized": true
+      },
+      "rawHash": "25b0ab6683dd1331bd0ae9b89097aeb1b3880b4ee9a6f99cde81a944b9eaa6b1",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "h5rseu65sledwexlotgalfcmfa",
+      "urn": "cm:aws:000000000000:eu-west-1:AWS::EFS::FileSystem:arn%3Aaws%3Aelasticfilesystem%3Aeu-west-1%3A000000000000%3Afile-system/fs-00000002b432b4666",
+      "nativeId": "arn:aws:elasticfilesystem:eu-west-1:000000000000:file-system/fs-00000002b432b4666",
+      "akas": [
+        "tf:aws_efs_file_system.shared",
+        "fs-00000002b432b4666"
+      ],
+      "provider": "aws",
+      "type": "AWS::EFS::FileSystem",
+      "kind": "volume",
+      "category": "storage",
+      "service": "efs",
+      "name": "shared",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "eu-west-1"
+      },
+      "parentId": null,
+      "state": "unknown",
+      "tags": {
+        "Name": "acme-prod-shared",
+        "env": "production",
+        "owner": "platform",
+        "service": "web"
+      },
+      "exposure": "unknown",
+      "raw": {
+        "encrypted": true,
+        "performance_mode": "generalPurpose",
+        "throughput_mode": "elastic"
+      },
+      "rawHash": "a3b542a190885e8dbe6455c7cbf8ce6a0ba8ca498682c175f47c3c3929317335",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "i2fpxh6doo47osbgsdhpjbh4iy",
+      "urn": "cm:aws:000000000000:eu-west-1:AWS::EC2::Instance:arn%3Aaws%3Aec2%3Aeu-west-1%3A000000000000%3Ainstance/i-0000000177c3c1046",
+      "nativeId": "arn:aws:ec2:eu-west-1:000000000000:instance/i-0000000177c3c1046",
+      "akas": [
+        "tf:aws_instance.api_gateway[1]",
+        "i-0000000177c3c1046"
+      ],
+      "provider": "aws",
+      "type": "AWS::EC2::Instance",
+      "kind": "instance",
+      "category": "compute",
+      "service": "ec2",
+      "name": "api_gateway[1]",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "eu-west-1",
+        "zone": "eu-west-1b"
+      },
+      "parentId": "fyl7hdzzel5imyelxzhjm2kz5i",
+      "placement": {
+        "subnetId": "fyl7hdzzel5imyelxzhjm2kz5i",
+        "zone": "eu-west-1b"
+      },
+      "state": "unknown",
+      "tags": {
+        "Name": "api-gateway-1",
+        "env": "production",
+        "owner": "platform",
+        "service": "api-gateway",
+        "role": "workload"
+      },
+      "network": {
+        "privateIps": [
+          "10.0.11.21"
+        ],
+        "publicIps": [],
+        "dnsNames": [
+          "ip-10-0-11-21.eu-west-1.compute.internal"
+        ]
+      },
+      "exposure": "unknown",
+      "raw": {
+        "instance_type": "t3.medium",
+        "ami": "ami-0abcdef1234567890",
+        "availability_zone": "eu-west-1b",
+        "subnet_id": "subnet-000000003b54cda26",
+        "vpc_security_group_ids": [
+          "sg-000000009e3779b10"
+        ],
+        "monitoring": true,
+        "ebs_optimized": true
+      },
+      "rawHash": "58ce6def2ca036cc49f9fa03c478e883336d7b1a3560afbb531b3bebae18629c",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "io6dci2zyluiadthnrdunqxh4n",
+      "urn": "cm:aws:000000000000:eu-west-1:AWS::EC2::LaunchTemplate:arn%3Aaws%3Aec2%3Aeu-west-1%3A000000000000%3Alaunch-template/lt-0000000181a7389f7",
+      "nativeId": "arn:aws:ec2:eu-west-1:000000000000:launch-template/lt-0000000181a7389f7",
+      "akas": [
+        "tf:aws_launch_template.checkout",
+        "lt-0000000181a7389f7"
+      ],
+      "provider": "aws",
+      "type": "AWS::EC2::LaunchTemplate",
+      "kind": "unknown",
+      "category": "compute",
+      "service": "ec2",
+      "name": "checkout",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "eu-west-1"
+      },
+      "parentId": null,
+      "state": "unknown",
+      "tags": {
+        "Name": "checkout-lt",
+        "env": "production",
+        "owner": "platform",
+        "service": "checkout"
+      },
+      "exposure": "unknown",
+      "raw": {},
+      "rawHash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "izn6d4hruk5eo3fmptehwtwghu",
+      "urn": "cm:aws:000000000000:eu-west-1:AWS::SQS::Queue:arn%3Aaws%3Asqs%3Aeu-west-1%3A000000000000%3Apayments-events",
+      "nativeId": "arn:aws:sqs:eu-west-1:000000000000:payments-events",
+      "akas": [
+        "tf:aws_sqs_queue.payments_events",
+        "https://sqs.eu-west-1.amazonaws.com/000000000000/payments-events"
+      ],
+      "provider": "aws",
+      "type": "AWS::SQS::Queue",
+      "kind": "queue",
+      "category": "messaging",
+      "service": "sqs",
+      "name": "payments_events",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "eu-west-1"
+      },
+      "parentId": null,
+      "state": "unknown",
+      "tags": {
+        "Name": "payments-events",
+        "env": "production",
+        "owner": "platform",
+        "service": "payments"
+      },
+      "exposure": "unknown",
+      "raw": {
+        "fifo_queue": false,
+        "sqs_managed_sse_enabled": true
+      },
+      "rawHash": "1179e1b94ebe6e542986151c56d388a5061eb1a6b01c64ace00a302f6e774928",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "j2cdtfx4ro7e5fv6q77us3amkh",
+      "urn": "cm:aws:000000000000:eu-west-1:AWS::EKS::Nodegroup:arn%3Aaws%3Aeks%3Aeu-west-1%3A000000000000%3Anodegroup/acme-prod/spot/0000000282c15e5f1",
+      "nativeId": "arn:aws:eks:eu-west-1:000000000000:nodegroup/acme-prod/spot/0000000282c15e5f1",
+      "akas": [
+        "tf:aws_eks_node_group.spot",
+        "acme-prod:spot"
+      ],
+      "provider": "aws",
+      "type": "AWS::EKS::Nodegroup",
+      "kind": "node_pool",
+      "category": "compute",
+      "service": "eks",
+      "name": "spot",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "eu-west-1"
+      },
+      "parentId": "p7gd3mc4zg4xut3igz7xod2le4",
+      "state": "unknown",
+      "tags": {
+        "Name": "acme-prod-spot",
+        "env": "production",
+        "owner": "platform"
+      },
+      "exposure": "unknown",
+      "raw": {
+        "cluster_name": "acme-prod",
+        "node_group_name": "spot",
+        "instance_types": [
+          "t3.large"
+        ],
+        "scaling_config": [
+          {
+            "desired_size": 1,
+            "min_size": 1,
+            "max_size": 4
+          }
+        ],
+        "capacity_type": "SPOT"
+      },
+      "rawHash": "fd910212b7db44391324e9b55483b2a26de7cc4b1dbc4eebed000b72acfeb3e6",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "j7ud2jntkaudwcsyx2cvv3viif",
+      "urn": "cm:aws:000000000000:eu-west-1:AWS::ElastiCache::CacheCluster:arn%3Aaws%3Aelasticache%3Aeu-west-1%3A000000000000%3Acluster%3Aacme-prod-sessions-001",
+      "nativeId": "arn:aws:elasticache:eu-west-1:000000000000:cluster:acme-prod-sessions-001",
+      "akas": [
+        "tf:aws_elasticache_cluster.sessions[0]",
+        "acme-prod-sessions-001"
+      ],
+      "provider": "aws",
+      "type": "AWS::ElastiCache::CacheCluster",
+      "kind": "cache",
+      "category": "database",
+      "service": "elasticache",
+      "name": "sessions[0]",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "eu-west-1",
+        "zone": "eu-west-1a"
+      },
+      "parentId": null,
+      "placement": {
+        "zone": "eu-west-1a"
+      },
+      "state": "unknown",
+      "tags": {
+        "Name": "acme-prod-sessions-001",
+        "env": "production",
+        "owner": "platform",
+        "service": "checkout"
+      },
+      "exposure": "unknown",
+      "raw": {
+        "arn": "arn:aws:elasticache:eu-west-1:000000000000:cluster:acme-prod-sessions-001",
+        "engine": "redis",
+        "engine_version": "7.1",
+        "num_cache_nodes": 1
+      },
+      "rawHash": "d2e72736ce2a7c83f5fb6d0a68b01ddde29042115c9f04b1c875590175551f14",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "ja3ssalrj343id5j2irsyaoovj",
+      "urn": "cm:aws:000000000000:eu-west-1:AWS::SQS::Queue:arn%3Aaws%3Asqs%3Aeu-west-1%3A000000000000%3Apayments-events-dlq",
+      "nativeId": "arn:aws:sqs:eu-west-1:000000000000:payments-events-dlq",
+      "akas": [
+        "tf:aws_sqs_queue.payments_events_dlq",
+        "https://sqs.eu-west-1.amazonaws.com/000000000000/payments-events-dlq"
+      ],
+      "provider": "aws",
+      "type": "AWS::SQS::Queue",
+      "kind": "queue",
+      "category": "messaging",
+      "service": "sqs",
+      "name": "payments_events_dlq",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "eu-west-1"
+      },
+      "parentId": null,
+      "state": "unknown",
+      "tags": {
+        "Name": "payments-events-dlq",
+        "env": "production",
+        "owner": "platform",
+        "service": "payments"
+      },
+      "exposure": "unknown",
+      "raw": {
+        "fifo_queue": false,
+        "sqs_managed_sse_enabled": true
+      },
+      "rawHash": "1179e1b94ebe6e542986151c56d388a5061eb1a6b01c64ace00a302f6e774928",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "jbw2f6uqkdf7aypmr7payd4aat",
+      "urn": "cm:aws:000000000000:eu-west-1:AWS::EC2::Instance:arn%3Aaws%3Aec2%3Aeu-west-1%3A000000000000%3Ainstance/i-00000002a06bc5304",
+      "nativeId": "arn:aws:ec2:eu-west-1:000000000000:instance/i-00000002a06bc5304",
+      "akas": [
+        "tf:aws_instance.eks_node[2]",
+        "i-00000002a06bc5304"
+      ],
+      "provider": "aws",
+      "type": "AWS::EC2::Instance",
+      "kind": "instance",
+      "category": "compute",
+      "service": "ec2",
+      "name": "eks_node[2]",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "eu-west-1",
+        "zone": "eu-west-1c"
+      },
+      "parentId": "6jddbpamesin2bzymkqbyg7was",
+      "placement": {
+        "subnetId": "6jddbpamesin2bzymkqbyg7was",
+        "zone": "eu-west-1c"
+      },
+      "state": "unknown",
+      "tags": {
+        "Name": "acme-prod-node-2",
+        "env": "production",
+        "owner": "platform",
+        "role": "kubernetes-node",
+        "kubernetes.io/cluster/acme-prod": "owned"
+      },
+      "network": {
+        "privateIps": [
+          "10.0.12.82"
+        ],
+        "publicIps": [],
+        "dnsNames": []
+      },
+      "exposure": "unknown",
+      "raw": {
+        "instance_type": "m6i.large",
+        "ami": "ami-0eks1234567890abc",
+        "availability_zone": "eu-west-1c",
+        "subnet_id": "subnet-000000004f1bbcd88",
+        "vpc_security_group_ids": [
+          "sg-00000000c5c5581d4"
+        ],
+        "monitoring": true
+      },
+      "rawHash": "00481c258ac4840384ca1ad25c58a802f37d76fd58605211b223d9eb7cc68336",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "jva3y2ekvjoqecic5egfbadkhe",
+      "urn": "cm:aws:000000000000:global:AWS::Route53::HostedZone:arn%3Aaws%3Aroute53%3A%3A%3Ahostedzone/Z0123456789ABCDEFGHIJ",
+      "nativeId": "arn:aws:route53:::hostedzone/Z0123456789ABCDEFGHIJ",
+      "akas": [
+        "tf:aws_route53_zone.main",
+        "Z0123456789ABCDEFGHIJ"
+      ],
+      "provider": "aws",
+      "type": "AWS::Route53::HostedZone",
+      "kind": "dns_zone",
+      "category": "dns",
+      "service": "route53",
+      "name": "main",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000"
+      },
+      "parentId": null,
+      "state": "unknown",
+      "tags": {
+        "Name": "acme-cloud.example",
+        "env": "production",
+        "owner": "platform"
+      },
+      "exposure": "unknown",
+      "raw": {
+        "id": "Z0123456789ABCDEFGHIJ",
+        "name": "acme-cloud.example"
+      },
+      "rawHash": "f1475c49fc1e72f8cfbc4bb3f1a08af63541de3799394e1483a4e492957ce009",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "k76gry5yo3dypkaslxdmeffo2m",
+      "urn": "cm:aws:000000000000:eu-west-1:AWS::EC2::LaunchTemplate:arn%3Aaws%3Aec2%3Aeu-west-1%3A000000000000%3Alaunch-template/lt-00000001b3188ea6c",
+      "nativeId": "arn:aws:ec2:eu-west-1:000000000000:launch-template/lt-00000001b3188ea6c",
+      "akas": [
+        "tf:aws_launch_template.payments",
+        "lt-00000001b3188ea6c"
+      ],
+      "provider": "aws",
+      "type": "AWS::EC2::LaunchTemplate",
+      "kind": "unknown",
+      "category": "compute",
+      "service": "ec2",
+      "name": "payments",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "eu-west-1"
+      },
+      "parentId": null,
+      "state": "unknown",
+      "tags": {
+        "Name": "payments-lt",
+        "env": "production",
+        "owner": "platform",
+        "service": "payments"
+      },
+      "exposure": "unknown",
+      "raw": {},
+      "rawHash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "k7clyke3ckgork5erigexxgozf",
+      "urn": "cm:aws:000000000000:eu-west-1:AWS::ElasticLoadBalancingV2::TargetGroup:arn%3Aaws%3Aelasticloadbalancing%3Aeu-west-1%3A000000000000%3Atargetgroup/notifications/0000000128a8042b",
+      "nativeId": "arn:aws:elasticloadbalancing:eu-west-1:000000000000:targetgroup/notifications/0000000128a8042b",
+      "akas": [
+        "tf:aws_lb_target_group.notifications"
+      ],
+      "provider": "aws",
+      "type": "AWS::ElasticLoadBalancingV2::TargetGroup",
+      "kind": "target_group",
+      "category": "networking",
+      "service": "elbv2",
+      "name": "notifications",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "eu-west-1"
+      },
+      "parentId": "w6iiypxgj3425w6bomeq5rjrsy",
+      "placement": {
+        "networkId": "w6iiypxgj3425w6bomeq5rjrsy"
+      },
+      "state": "unknown",
+      "tags": {
+        "Name": "notifications",
+        "env": "production",
+        "owner": "platform",
+        "service": "notifications"
+      },
+      "network": {
+        "privateIps": [],
+        "publicIps": [],
+        "dnsNames": [],
+        "ports": [
+          8080
+        ]
+      },
+      "exposure": "unknown",
+      "raw": {
+        "port": 8080,
+        "protocol": "HTTP",
+        "target_type": "instance",
+        "vpc_id": "vpc-0000000009e3779b1"
+      },
+      "rawHash": "cc4ca7e50dcf451c4d910dbbef61e8a96ae90aee659a3a0fa9117463929eff26",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "kajrm2w3j4fubx6kpbtor6c3vu",
+      "urn": "cm:aws:000000000000:eu-west-1:AWS::Lambda::Function:arn%3Aaws%3Alambda%3Aeu-west-1%3A000000000000%3Afunction%3Aweb-og-image",
+      "nativeId": "arn:aws:lambda:eu-west-1:000000000000:function:web-og-image",
+      "akas": [
+        "tf:aws_lambda_function.web_og_image",
+        "web-og-image"
+      ],
+      "provider": "aws",
+      "type": "AWS::Lambda::Function",
+      "kind": "function",
+      "category": "compute",
+      "service": "lambda",
+      "name": "web_og_image",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "eu-west-1"
+      },
+      "parentId": null,
+      "state": "unknown",
+      "tags": {
+        "Name": "web-og-image",
+        "env": "production",
+        "owner": "platform",
+        "service": "web"
+      },
+      "exposure": "unknown",
+      "raw": {
+        "function_name": "web-og-image",
+        "runtime": "nodejs22.x",
+        "handler": "index.handler",
+        "memory_size": 512,
+        "timeout": 30,
+        "architectures": [
+          "arm64"
+        ],
+        "role": "arn:aws:iam::000000000000:role/web-og-image"
+      },
+      "rawHash": "82effcea4cf1af825b3dc63987f2a1be244c636ac87662bbc497dc8a045b91ee",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "l6s6yx7mgecqwovk75sjfulgty",
+      "urn": "cm:aws:000000000000:us-east-1:AWS::SQS::Queue:arn%3Aaws%3Asqs%3Aus-east-1%3A000000000000%3Aacme-dr-events",
+      "nativeId": "arn:aws:sqs:us-east-1:000000000000:acme-dr-events",
+      "akas": [
+        "tf:module.dr.aws_sqs_queue.dr_events",
+        "https://sqs.us-east-1.amazonaws.com/000000000000/acme-dr-events"
+      ],
+      "provider": "aws",
+      "type": "AWS::SQS::Queue",
+      "kind": "queue",
+      "category": "messaging",
+      "service": "sqs",
+      "name": "dr_events",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "us-east-1"
+      },
+      "parentId": null,
+      "state": "unknown",
+      "tags": {
+        "Name": "acme-dr-events",
+        "env": "production",
+        "owner": "platform",
+        "service": "payments"
+      },
+      "exposure": "unknown",
+      "raw": {
+        "fifo_queue": false,
+        "sqs_managed_sse_enabled": true
+      },
+      "rawHash": "1179e1b94ebe6e542986151c56d388a5061eb1a6b01c64ace00a302f6e774928",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "laok2s5k775dgfwwf2ghvc6g3x",
+      "urn": "cm:aws:000000000000:eu-west-1:AWS::EC2::Instance:arn%3Aaws%3Aec2%3Aeu-west-1%3A000000000000%3Ainstance/i-000000025b337ff2d",
+      "nativeId": "arn:aws:ec2:eu-west-1:000000000000:instance/i-000000025b337ff2d",
+      "akas": [
+        "tf:aws_instance.web[0]",
+        "i-000000025b337ff2d"
+      ],
+      "provider": "aws",
+      "type": "AWS::EC2::Instance",
+      "kind": "instance",
+      "category": "compute",
+      "service": "ec2",
+      "name": "web[0]",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "eu-west-1",
+        "zone": "eu-west-1c"
+      },
+      "parentId": "6jddbpamesin2bzymkqbyg7was",
+      "placement": {
+        "subnetId": "6jddbpamesin2bzymkqbyg7was",
+        "zone": "eu-west-1c"
+      },
+      "state": "unknown",
+      "tags": {
+        "Name": "web-0",
+        "env": "production",
+        "owner": "platform",
+        "service": "web",
+        "role": "workload"
+      },
+      "network": {
+        "privateIps": [
+          "10.0.12.30"
+        ],
+        "publicIps": [],
+        "dnsNames": [
+          "ip-10-0-12-30.eu-west-1.compute.internal"
+        ]
+      },
+      "exposure": "unknown",
+      "raw": {
+        "instance_type": "t3.medium",
+        "ami": "ami-0abcdef1234567890",
+        "availability_zone": "eu-west-1c",
+        "subnet_id": "subnet-000000004f1bbcd88",
+        "vpc_security_group_ids": [
+          "sg-000000009e3779b10"
+        ],
+        "monitoring": true,
+        "ebs_optimized": true
+      },
+      "rawHash": "e86347101816c4fdc023e8c2643236692704dd4bf1bc3fee647958e1d4953464",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "larxk4kphrhqzrexxt5l6fnqbw",
+      "urn": "cm:aws:000000000000:eu-west-1:AWS::ElasticLoadBalancingV2::TargetGroup:arn%3Aaws%3Aelasticloadbalancing%3Aeu-west-1%3A000000000000%3Atargetgroup/api-gateway/00000001011a25bf",
+      "nativeId": "arn:aws:elasticloadbalancing:eu-west-1:000000000000:targetgroup/api-gateway/00000001011a25bf",
+      "akas": [
+        "tf:aws_lb_target_group.api_gateway"
+      ],
+      "provider": "aws",
+      "type": "AWS::ElasticLoadBalancingV2::TargetGroup",
+      "kind": "target_group",
+      "category": "networking",
+      "service": "elbv2",
+      "name": "api_gateway",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "eu-west-1"
+      },
+      "parentId": "w6iiypxgj3425w6bomeq5rjrsy",
+      "placement": {
+        "networkId": "w6iiypxgj3425w6bomeq5rjrsy"
+      },
+      "state": "unknown",
+      "tags": {
+        "Name": "api-gateway",
+        "env": "production",
+        "owner": "platform",
+        "service": "api-gateway"
+      },
+      "network": {
+        "privateIps": [],
+        "publicIps": [],
+        "dnsNames": [],
+        "ports": [
+          8080
+        ]
+      },
+      "exposure": "unknown",
+      "raw": {
+        "port": 8080,
+        "protocol": "HTTP",
+        "target_type": "instance",
+        "vpc_id": "vpc-0000000009e3779b1"
+      },
+      "rawHash": "cc4ca7e50dcf451c4d910dbbef61e8a96ae90aee659a3a0fa9117463929eff26",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "lhmhoou474hgz5jnmvp6b4yvwf",
+      "urn": "cm:aws:000000000000:eu-west-1:AWS::ElastiCache::CacheCluster:arn%3Aaws%3Aelasticache%3Aeu-west-1%3A000000000000%3Acluster%3Aacme-prod-sessions-003",
+      "nativeId": "arn:aws:elasticache:eu-west-1:000000000000:cluster:acme-prod-sessions-003",
+      "akas": [
+        "tf:aws_elasticache_cluster.sessions[2]",
+        "acme-prod-sessions-003"
+      ],
+      "provider": "aws",
+      "type": "AWS::ElastiCache::CacheCluster",
+      "kind": "cache",
+      "category": "database",
+      "service": "elasticache",
+      "name": "sessions[2]",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "eu-west-1",
+        "zone": "eu-west-1c"
+      },
+      "parentId": null,
+      "placement": {
+        "zone": "eu-west-1c"
+      },
+      "state": "unknown",
+      "tags": {
+        "Name": "acme-prod-sessions-003",
+        "env": "production",
+        "owner": "platform",
+        "service": "checkout"
+      },
+      "exposure": "unknown",
+      "raw": {
+        "arn": "arn:aws:elasticache:eu-west-1:000000000000:cluster:acme-prod-sessions-003",
+        "engine": "redis",
+        "engine_version": "7.1",
+        "num_cache_nodes": 1
+      },
+      "rawHash": "b12ef1305e22f538fb6efa58cec79970a3cd2b66090ab6b3ff3489648e23b1c9",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "lpylzuctg7hiipilu7d6pepvyx",
+      "urn": "cm:aws:000000000000:eu-west-1:AWS::EC2::Instance:arn%3Aaws%3Aec2%3Aeu-west-1%3A000000000000%3Ainstance/i-0000000229c229eb8",
+      "nativeId": "arn:aws:ec2:eu-west-1:000000000000:instance/i-0000000229c229eb8",
+      "akas": [
+        "tf:aws_instance.notifications[0]",
+        "i-0000000229c229eb8"
+      ],
+      "provider": "aws",
+      "type": "AWS::EC2::Instance",
+      "kind": "instance",
+      "category": "compute",
+      "service": "ec2",
+      "name": "notifications[0]",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "eu-west-1",
+        "zone": "eu-west-1b"
+      },
+      "parentId": "fyl7hdzzel5imyelxzhjm2kz5i",
+      "placement": {
+        "subnetId": "fyl7hdzzel5imyelxzhjm2kz5i",
+        "zone": "eu-west-1b"
+      },
+      "state": "unknown",
+      "tags": {
+        "Name": "notifications-0",
+        "env": "production",
+        "owner": "platform",
+        "service": "notifications",
+        "role": "workload"
+      },
+      "network": {
+        "privateIps": [
+          "10.0.11.28"
+        ],
+        "publicIps": [],
+        "dnsNames": [
+          "ip-10-0-11-28.eu-west-1.compute.internal"
+        ]
+      },
+      "exposure": "unknown",
+      "raw": {
+        "instance_type": "t3.medium",
+        "ami": "ami-0abcdef1234567890",
+        "availability_zone": "eu-west-1b",
+        "subnet_id": "subnet-000000003b54cda26",
+        "vpc_security_group_ids": [
+          "sg-000000009e3779b10"
+        ],
+        "monitoring": true,
+        "ebs_optimized": true
+      },
+      "rawHash": "58ce6def2ca036cc49f9fa03c478e883336d7b1a3560afbb531b3bebae18629c",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "m64uf2kphunvwwn55fg6ofj4af",
+      "urn": "cm:aws:000000000000:eu-west-1:AWS::EC2::LaunchTemplate:arn%3Aaws%3Aec2%3Aeu-west-1%3A000000000000%3Alaunch-template/lt-000000015035e2982",
+      "nativeId": "arn:aws:ec2:eu-west-1:000000000000:launch-template/lt-000000015035e2982",
+      "akas": [
+        "tf:aws_launch_template.api_gateway",
+        "lt-000000015035e2982"
+      ],
+      "provider": "aws",
+      "type": "AWS::EC2::LaunchTemplate",
+      "kind": "unknown",
+      "category": "compute",
+      "service": "ec2",
+      "name": "api_gateway",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "eu-west-1"
+      },
+      "parentId": null,
+      "state": "unknown",
+      "tags": {
+        "Name": "api-gateway-lt",
+        "env": "production",
+        "owner": "platform",
+        "service": "api-gateway"
+      },
+      "exposure": "unknown",
+      "raw": {},
+      "rawHash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "mddukkh2542in4usw736g53dkx",
+      "urn": "cm:aws:000000000000:eu-west-1:AWS::EC2::SecurityGroup:arn%3Aaws%3Aec2%3Aeu-west-1%3A000000000000%3Asecurity-group/sg-00000000b1fe68e72",
+      "nativeId": "arn:aws:ec2:eu-west-1:000000000000:security-group/sg-00000000b1fe68e72",
+      "akas": [
+        "tf:aws_security_group.cache",
+        "sg-00000000b1fe68e72"
+      ],
+      "provider": "aws",
+      "type": "AWS::EC2::SecurityGroup",
+      "kind": "security_group",
+      "category": "security",
+      "service": "ec2",
+      "name": "cache",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "eu-west-1"
+      },
+      "parentId": "w6iiypxgj3425w6bomeq5rjrsy",
+      "placement": {
+        "networkId": "w6iiypxgj3425w6bomeq5rjrsy"
+      },
+      "state": "unknown",
+      "tags": {
+        "Name": "acme-prod-cache",
+        "env": "production",
+        "owner": "platform"
+      },
+      "exposure": "unknown",
+      "raw": {
+        "description": "ElastiCache replication group",
+        "vpc_id": "vpc-0000000009e3779b1",
+        "owner_id": "000000000000",
+        "ingress": [],
+        "egress": [
+          {
+            "from_port": 0,
+            "to_port": 0,
+            "protocol": "-1",
+            "cidr_blocks": [
+              "0.0.0.0/0"
+            ],
+            "security_groups": [],
+            "description": ""
+          }
+        ]
+      },
+      "rawHash": "26f22de0f0d609b9bfe86fbdd65cc669b418d0668df5870ed579fe91690bb6d3",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "mnzppczjthrnnjtqj25hgus2tn",
+      "urn": "cm:aws:000000000000:eu-west-1:AWS::AutoScaling::AutoScalingGroup:arn%3Aaws%3Aautoscaling%3Aeu-west-1%3A000000000000%3AautoScalingGroup%3A00000001ee6d5c492%3AautoScalingGroupName/search-asg",
+      "nativeId": "arn:aws:autoscaling:eu-west-1:000000000000:autoScalingGroup:00000001ee6d5c492:autoScalingGroupName/search-asg",
+      "akas": [
+        "tf:aws_autoscaling_group.search",
+        "search-asg"
+      ],
+      "provider": "aws",
+      "type": "AWS::AutoScaling::AutoScalingGroup",
+      "kind": "instance_group",
+      "category": "compute",
+      "service": "autoscaling",
+      "name": "search",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "eu-west-1"
+      },
+      "parentId": null,
+      "state": "unknown",
+      "tags": {},
+      "exposure": "unknown",
+      "raw": {
+        "min_size": 2,
+        "max_size": 6,
+        "desired_capacity": 2,
+        "health_check_type": "ELB",
+        "vpc_zone_identifier": [
+          "subnet-00000000278dde6c4",
+          "subnet-000000003b54cda26",
+          "subnet-000000004f1bbcd88"
+        ],
+        "target_group_arns": [
+          "arn:aws:elasticloadbalancing:eu-west-1:000000000000:targetgroup/search/000000011ec48c90"
+        ],
+        "availability_zones": [
+          "eu-west-1a",
+          "eu-west-1b",
+          "eu-west-1c"
+        ]
+      },
+      "rawHash": "1eaaad65d5f5a28b71846251d5304945ef8282ae99b1d2de47f7c4de3d849652",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "msn5akbwj3ruekwq6k6eqmxu2g",
+      "urn": "cm:aws:000000000000:eu-west-1:AWS::EC2::Subnet:arn%3Aaws%3Aec2%3Aeu-west-1%3A000000000000%3Asubnet/subnet-000000001daa66d13",
+      "nativeId": "arn:aws:ec2:eu-west-1:000000000000:subnet/subnet-000000001daa66d13",
+      "akas": [
+        "tf:aws_subnet.public[0]",
+        "subnet-000000001daa66d13"
+      ],
+      "provider": "aws",
+      "type": "AWS::EC2::Subnet",
+      "kind": "subnet",
+      "category": "networking",
+      "service": "ec2",
+      "name": "public[0]",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "eu-west-1",
+        "zone": "eu-west-1a"
+      },
+      "parentId": "w6iiypxgj3425w6bomeq5rjrsy",
+      "placement": {
+        "networkId": "w6iiypxgj3425w6bomeq5rjrsy",
+        "zone": "eu-west-1a"
+      },
+      "state": "unknown",
+      "tags": {
+        "Name": "public-a",
+        "env": "production",
+        "owner": "platform",
+        "tier": "public"
+      },
+      "exposure": "unknown",
+      "raw": {
+        "availability_zone": "eu-west-1a",
+        "cidr_block": "10.0.0.0/24",
+        "map_public_ip_on_launch": true,
+        "owner_id": "000000000000",
+        "vpc_id": "vpc-0000000009e3779b1"
+      },
+      "rawHash": "ad5747f01de8cfc877efb2cc449d4d657808df10f1552e2a84ce0cf8a98a2546",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "n5lbab3rz35nzhkjhf7ui6xdsy",
+      "urn": "cm:aws:000000000000:eu-west-1:AWS::SQS::Queue:arn%3Aaws%3Asqs%3Aeu-west-1%3A000000000000%3Anotifications-outbox",
+      "nativeId": "arn:aws:sqs:eu-west-1:000000000000:notifications-outbox",
+      "akas": [
+        "tf:aws_sqs_queue.notifications_outbox",
+        "https://sqs.eu-west-1.amazonaws.com/000000000000/notifications-outbox"
+      ],
+      "provider": "aws",
+      "type": "AWS::SQS::Queue",
+      "kind": "queue",
+      "category": "messaging",
+      "service": "sqs",
+      "name": "notifications_outbox",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "eu-west-1"
+      },
+      "parentId": null,
+      "state": "unknown",
+      "tags": {
+        "Name": "notifications-outbox",
+        "env": "production",
+        "owner": "platform",
+        "service": "notifications"
+      },
+      "exposure": "unknown",
+      "raw": {
+        "fifo_queue": false,
+        "sqs_managed_sse_enabled": true
+      },
+      "rawHash": "1179e1b94ebe6e542986151c56d388a5061eb1a6b01c64ace00a302f6e774928",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "ndbpt24dxf7o7igrbxwvnovzxc",
+      "urn": "cm:aws:000000000000:eu-west-1:AWS::EC2::Instance:arn%3Aaws%3Aec2%3Aeu-west-1%3A000000000000%3Ainstance/i-000000028ca4d5fa2",
+      "nativeId": "arn:aws:ec2:eu-west-1:000000000000:instance/i-000000028ca4d5fa2",
+      "akas": [
+        "tf:aws_instance.eks_node[0]",
+        "i-000000028ca4d5fa2"
+      ],
+      "provider": "aws",
+      "type": "AWS::EC2::Instance",
+      "kind": "instance",
+      "category": "compute",
+      "service": "ec2",
+      "name": "eks_node[0]",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "eu-west-1",
+        "zone": "eu-west-1a"
+      },
+      "parentId": "4fo5wybbkfvfaw66bbmjgoe4kv",
+      "placement": {
+        "subnetId": "4fo5wybbkfvfaw66bbmjgoe4kv",
+        "zone": "eu-west-1a"
+      },
+      "state": "unknown",
+      "tags": {
+        "Name": "acme-prod-node-0",
+        "env": "production",
+        "owner": "platform",
+        "role": "kubernetes-node",
+        "kubernetes.io/cluster/acme-prod": "owned"
+      },
+      "network": {
+        "privateIps": [
+          "10.0.10.80"
+        ],
+        "publicIps": [],
+        "dnsNames": []
+      },
+      "exposure": "unknown",
+      "raw": {
+        "instance_type": "m6i.large",
+        "ami": "ami-0eks1234567890abc",
+        "availability_zone": "eu-west-1a",
+        "subnet_id": "subnet-00000000278dde6c4",
+        "vpc_security_group_ids": [
+          "sg-00000000c5c5581d4"
+        ],
+        "monitoring": true
+      },
+      "rawHash": "c4d35515d9e9ffbec96da07ff08f6f6cd28a631cc71bdb2ed8d027a612df13a3",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "nx3xkbtbzexrgc75uyk5ouxneq",
+      "urn": "cm:aws:000000000000:global:AWS::EC2::NatGateway:tf%3Aaws_nat_gateway.main[2]",
+      "nativeId": "tf:aws_nat_gateway.main[2]",
+      "akas": [
+        "nat-000000008a708a7ae"
+      ],
+      "provider": "aws",
+      "type": "AWS::EC2::NatGateway",
+      "kind": "nat_gateway",
+      "category": "networking",
+      "service": "ec2",
+      "name": "main[2]",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000"
+      },
+      "parentId": "6aip4x3looo3cujsjzmt4wnjmf",
+      "placement": {
+        "subnetId": "6aip4x3looo3cujsjzmt4wnjmf"
+      },
+      "state": "unknown",
+      "tags": {
+        "Name": "nat-c",
+        "env": "production",
+        "owner": "platform"
+      },
+      "network": {
+        "privateIps": [
+          "10.0.2.200"
+        ],
+        "publicIps": [
+          "52.18.2.10"
+        ],
+        "dnsNames": []
+      },
+      "exposure": "public",
+      "raw": {
+        "subnet_id": "subnet-000000004538453d7",
+        "connectivity_type": "public"
+      },
+      "rawHash": "d1ee800e247dd0c251a1662fee3e727ebb0fdb3c252c394067833b5e119462a2",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "nzep7c2zs57mzpsdokhqdegthl",
+      "urn": "cm:aws:000000000000:global:AWS::Route53::RecordSet:tf%3Aaws_route53_record.assets",
+      "nativeId": "tf:aws_route53_record.assets",
+      "akas": [
+        "Z0123456789ABCDEFGHIJ_assets_CNAME"
+      ],
+      "provider": "aws",
+      "type": "AWS::Route53::RecordSet",
+      "kind": "dns_record",
+      "category": "dns",
+      "service": "route53",
+      "name": "assets",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000"
+      },
+      "parentId": null,
+      "state": "unknown",
+      "tags": {},
+      "exposure": "unknown",
+      "raw": {
+        "name": "assets.acme-cloud.example",
+        "type": "CNAME",
+        "ttl": 60
+      },
+      "rawHash": "2a2eb87eecd69ee4de31cb30f0f89f6ea86262d42c668a0570924735d75e0fd6",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "ohaf62vq7dmdfjxtdr5c73mcsv",
+      "urn": "cm:aws:000000000000:eu-west-1:AWS::RDS::DBInstance:arn%3Aaws%3Ards%3Aeu-west-1%3A000000000000%3Adb%3Aacme-prod-payments",
+      "nativeId": "arn:aws:rds:eu-west-1:000000000000:db:acme-prod-payments",
+      "akas": [
+        "tf:aws_db_instance.payments",
+        "acme-prod-payments"
+      ],
+      "provider": "aws",
+      "type": "AWS::RDS::DBInstance",
+      "kind": "database",
+      "category": "database",
+      "service": "rds",
+      "name": "payments",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "eu-west-1",
+        "zone": "eu-west-1a"
+      },
+      "parentId": null,
+      "placement": {
+        "zone": "eu-west-1a"
+      },
+      "state": "unknown",
+      "tags": {
+        "Name": "acme-prod-payments",
+        "env": "production",
+        "owner": "platform",
+        "service": "payments"
+      },
+      "network": {
+        "privateIps": [],
+        "publicIps": [],
+        "dnsNames": [
+          "acme-prod-payments.abcdefghijkl.eu-west-1.rds.amazonaws.com"
+        ],
+        "ports": [
+          5432
+        ]
+      },
+      "exposure": "internal",
+      "raw": {
+        "identifier": "acme-prod-payments",
+        "engine": "postgres",
+        "engine_version": "16.4",
+        "instance_class": "db.r6g.xlarge",
+        "allocated_storage": 500,
+        "availability_zone": "eu-west-1a",
+        "multi_az": true,
+        "storage_encrypted": true,
+        "publicly_accessible": false,
+        "port": 5432
+      },
+      "rawHash": "cd41bd822334d5cb3962e212ec4d2847437ce296756918c5335f7cfe524236ff",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "p7gd3mc4zg4xut3igz7xod2le4",
+      "urn": "cm:aws:000000000000:eu-west-1:AWS::EKS::Cluster:arn%3Aaws%3Aeks%3Aeu-west-1%3A000000000000%3Acluster/acme-prod",
+      "nativeId": "arn:aws:eks:eu-west-1:000000000000:cluster/acme-prod",
+      "akas": [
+        "tf:aws_eks_cluster.main",
+        "acme-prod"
+      ],
+      "provider": "aws",
+      "type": "AWS::EKS::Cluster",
+      "kind": "container_cluster",
+      "category": "compute",
+      "service": "eks",
+      "name": "main",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "eu-west-1"
+      },
+      "parentId": "w6iiypxgj3425w6bomeq5rjrsy",
+      "placement": {
+        "networkId": "w6iiypxgj3425w6bomeq5rjrsy"
+      },
+      "state": "unknown",
+      "tags": {
+        "Name": "acme-prod",
+        "env": "production",
+        "owner": "platform"
+      },
+      "network": {
+        "privateIps": [],
+        "publicIps": [],
+        "dnsNames": [
+          "https"
+        ]
+      },
+      "exposure": "unknown",
+      "raw": {
+        "arn": "arn:aws:eks:eu-west-1:000000000000:cluster/acme-prod",
+        "name": "acme-prod",
+        "version": "1.30",
+        "endpoint": "https://ABCDEF.gr7.eu-west-1.eks.amazonaws.com",
+        "role_arn": "arn:aws:iam::000000000000:role/acme-prod-eks"
+      },
+      "rawHash": "f4813281e6618f800d1a93b83f02228bc5c98a435e6d8033083d74b7edf18ce7",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "qitxtl4ixpa677qaxpz3blzcih",
+      "urn": "cm:aws:000000000000:eu-west-1:AWS::AutoScaling::AutoScalingGroup:arn%3Aaws%3Aautoscaling%3Aeu-west-1%3A000000000000%3AautoScalingGroup%3A000000015a195a333%3AautoScalingGroupName/api-gateway-asg",
+      "nativeId": "arn:aws:autoscaling:eu-west-1:000000000000:autoScalingGroup:000000015a195a333:autoScalingGroupName/api-gateway-asg",
+      "akas": [
+        "tf:aws_autoscaling_group.api_gateway",
+        "api-gateway-asg"
+      ],
+      "provider": "aws",
+      "type": "AWS::AutoScaling::AutoScalingGroup",
+      "kind": "instance_group",
+      "category": "compute",
+      "service": "autoscaling",
+      "name": "api_gateway",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "eu-west-1"
+      },
+      "parentId": null,
+      "state": "unknown",
+      "tags": {},
+      "exposure": "unknown",
+      "raw": {
+        "min_size": 2,
+        "max_size": 6,
+        "desired_capacity": 2,
+        "health_check_type": "ELB",
+        "vpc_zone_identifier": [
+          "subnet-00000000278dde6c4",
+          "subnet-000000003b54cda26",
+          "subnet-000000004f1bbcd88"
+        ],
+        "target_group_arns": [
+          "arn:aws:elasticloadbalancing:eu-west-1:000000000000:targetgroup/api-gateway/00000001011a25bf"
+        ],
+        "availability_zones": [
+          "eu-west-1a",
+          "eu-west-1b",
+          "eu-west-1c"
+        ]
+      },
+      "rawHash": "f9220b84303d00bfd41ccdd09a5f8ad650059d44a50682a00380cfd5d9eeecfa",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "qktkmz7abmaj4yvtk76gnrv4im",
+      "urn": "cm:aws:000000000000:eu-west-1:AWS::EC2::Instance:arn%3Aaws%3Aec2%3Aeu-west-1%3A000000000000%3Ainstance/i-000000026efa6f28f",
+      "nativeId": "arn:aws:ec2:eu-west-1:000000000000:instance/i-000000026efa6f28f",
+      "akas": [
+        "tf:aws_instance.web[1]",
+        "i-000000026efa6f28f"
+      ],
+      "provider": "aws",
+      "type": "AWS::EC2::Instance",
+      "kind": "instance",
+      "category": "compute",
+      "service": "ec2",
+      "name": "web[1]",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "eu-west-1",
+        "zone": "eu-west-1a"
+      },
+      "parentId": "4fo5wybbkfvfaw66bbmjgoe4kv",
+      "placement": {
+        "subnetId": "4fo5wybbkfvfaw66bbmjgoe4kv",
+        "zone": "eu-west-1a"
+      },
+      "state": "unknown",
+      "tags": {
+        "Name": "web-1",
+        "env": "production",
+        "owner": "platform",
+        "service": "web",
+        "role": "workload"
+      },
+      "network": {
+        "privateIps": [
+          "10.0.10.31"
+        ],
+        "publicIps": [],
+        "dnsNames": [
+          "ip-10-0-10-31.eu-west-1.compute.internal"
+        ]
+      },
+      "exposure": "unknown",
+      "raw": {
+        "instance_type": "t3.medium",
+        "ami": "ami-0abcdef1234567890",
+        "availability_zone": "eu-west-1a",
+        "subnet_id": "subnet-00000000278dde6c4",
+        "vpc_security_group_ids": [
+          "sg-000000009e3779b10"
+        ],
+        "monitoring": true,
+        "ebs_optimized": true
+      },
+      "rawHash": "f155a725d436d4e9f4ae49959d4e4870133d770852984263ae4efa0a051c1122",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "rqyxedvlpn3eazodbtdppuecji",
+      "urn": "cm:aws:000000000000:eu-west-1:AWS::EC2::InternetGateway:arn%3Aaws%3Aec2%3Aeu-west-1%3A000000000000%3Ainternet-gateway/igw-0000000013c6ef362",
+      "nativeId": "arn:aws:ec2:eu-west-1:000000000000:internet-gateway/igw-0000000013c6ef362",
+      "akas": [
+        "tf:aws_internet_gateway.main",
+        "igw-0000000013c6ef362"
+      ],
+      "provider": "aws",
+      "type": "AWS::EC2::InternetGateway",
+      "kind": "internet_gateway",
+      "category": "networking",
+      "service": "ec2",
+      "name": "main",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "eu-west-1"
+      },
+      "parentId": "w6iiypxgj3425w6bomeq5rjrsy",
+      "placement": {
+        "networkId": "w6iiypxgj3425w6bomeq5rjrsy"
+      },
+      "state": "unknown",
+      "tags": {
+        "Name": "acme-prod-igw",
+        "env": "production",
+        "owner": "platform"
+      },
+      "exposure": "unknown",
+      "raw": {
+        "owner_id": "000000000000"
+      },
+      "rawHash": "7226894f314408a50a57e6f51513a9c50ff1076e168516e5883f2360aea4f26f",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "rtydfssryz3qg3kc23fa4m3dme",
+      "urn": "cm:aws:000000000000:global:AWS::EC2::EIP:tf%3Aaws_eip.nat[1]",
+      "nativeId": "tf:aws_eip.nat[1]",
+      "akas": [
+        "eipalloc-000000006cc623a9b"
+      ],
+      "provider": "aws",
+      "type": "AWS::EC2::EIP",
+      "kind": "ip_address",
+      "category": "networking",
+      "service": "ec2",
+      "name": "nat[1]",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000"
+      },
+      "parentId": null,
+      "state": "unknown",
+      "tags": {
+        "Name": "nat-b",
+        "env": "production",
+        "owner": "platform"
+      },
+      "network": {
+        "privateIps": [],
+        "publicIps": [
+          "52.18.1.10"
+        ],
+        "dnsNames": []
+      },
+      "exposure": "public",
+      "raw": {
+        "allocation_id": "eipalloc-000000006cc623a9b",
+        "domain": "vpc",
+        "public_ip": "52.18.1.10"
+      },
+      "rawHash": "c7849bd45da8bc266f55cc9a42213d860892a036a8e289ccc812fd2b18085cae",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "rzkoigcewgab6u7iol7nrf5ucy",
+      "urn": "cm:aws:000000000000:eu-west-1:AWS::ElasticLoadBalancingV2::TargetGroup:arn%3Aaws%3Aelasticloadbalancing%3Aeu-west-1%3A000000000000%3Atargetgroup/search/000000011ec48c90",
+      "nativeId": "arn:aws:elasticloadbalancing:eu-west-1:000000000000:targetgroup/search/000000011ec48c90",
+      "akas": [
+        "tf:aws_lb_target_group.search"
+      ],
+      "provider": "aws",
+      "type": "AWS::ElasticLoadBalancingV2::TargetGroup",
+      "kind": "target_group",
+      "category": "networking",
+      "service": "elbv2",
+      "name": "search",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "eu-west-1"
+      },
+      "parentId": "w6iiypxgj3425w6bomeq5rjrsy",
+      "placement": {
+        "networkId": "w6iiypxgj3425w6bomeq5rjrsy"
+      },
+      "state": "unknown",
+      "tags": {
+        "Name": "search",
+        "env": "production",
+        "owner": "platform",
+        "service": "search"
+      },
+      "network": {
+        "privateIps": [],
+        "publicIps": [],
+        "dnsNames": [],
+        "ports": [
+          8080
+        ]
+      },
+      "exposure": "unknown",
+      "raw": {
+        "port": 8080,
+        "protocol": "HTTP",
+        "target_type": "instance",
+        "vpc_id": "vpc-0000000009e3779b1"
+      },
+      "rawHash": "cc4ca7e50dcf451c4d910dbbef61e8a96ae90aee659a3a0fa9117463929eff26",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "s4oyuzhwoidsl3lax2dozihagq",
+      "urn": "cm:aws:000000000000:eu-west-1:AWS::ElasticLoadBalancingV2::Listener:arn%3Aaws%3Aelasticloadbalancing%3Aeu-west-1%3A000000000000%3Alistener/app/acme-prod/00000000f736ae24/000000013c6ef362",
+      "nativeId": "arn:aws:elasticloadbalancing:eu-west-1:000000000000:listener/app/acme-prod/00000000f736ae24/000000013c6ef362",
+      "akas": [
+        "tf:aws_lb_listener.https"
+      ],
+      "provider": "aws",
+      "type": "AWS::ElasticLoadBalancingV2::Listener",
+      "kind": "unknown",
+      "category": "networking",
+      "service": "elbv2",
+      "name": "https",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "eu-west-1"
+      },
+      "parentId": null,
+      "state": "unknown",
+      "tags": {},
+      "network": {
+        "privateIps": [],
+        "publicIps": [],
+        "dnsNames": [],
+        "ports": [
+          443
+        ]
+      },
+      "exposure": "unknown",
+      "raw": {
+        "load_balancer_arn": "arn:aws:elasticloadbalancing:eu-west-1:000000000000:loadbalancer/app/acme-prod/00000000f736ae24",
+        "port": 443,
+        "protocol": "HTTPS",
+        "ssl_policy": "ELBSecurityPolicy-TLS13-1-2-2021-06"
+      },
+      "rawHash": "c58f2d12b1bc1990ee59371b2ed13319d3129d2ff587bc8125a52e7e6d4e12f7",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "sjrcowvgcmkyrt4hpqsniydntt",
+      "urn": "cm:aws:000000000000:eu-west-1:AWS::EC2::Instance:arn%3Aaws%3Aec2%3Aeu-west-1%3A000000000000%3Ainstance/i-0000000163fcd1ce4",
+      "nativeId": "arn:aws:ec2:eu-west-1:000000000000:instance/i-0000000163fcd1ce4",
+      "akas": [
+        "tf:aws_instance.api_gateway[0]",
+        "i-0000000163fcd1ce4"
+      ],
+      "provider": "aws",
+      "type": "AWS::EC2::Instance",
+      "kind": "instance",
+      "category": "compute",
+      "service": "ec2",
+      "name": "api_gateway[0]",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "eu-west-1",
+        "zone": "eu-west-1a"
+      },
+      "parentId": "4fo5wybbkfvfaw66bbmjgoe4kv",
+      "placement": {
+        "subnetId": "4fo5wybbkfvfaw66bbmjgoe4kv",
+        "zone": "eu-west-1a"
+      },
+      "state": "unknown",
+      "tags": {
+        "Name": "api-gateway-0",
+        "env": "production",
+        "owner": "platform",
+        "service": "api-gateway",
+        "role": "workload"
+      },
+      "network": {
+        "privateIps": [
+          "10.0.10.20"
+        ],
+        "publicIps": [],
+        "dnsNames": [
+          "ip-10-0-10-20.eu-west-1.compute.internal"
+        ]
+      },
+      "exposure": "unknown",
+      "raw": {
+        "instance_type": "t3.medium",
+        "ami": "ami-0abcdef1234567890",
+        "availability_zone": "eu-west-1a",
+        "subnet_id": "subnet-00000000278dde6c4",
+        "vpc_security_group_ids": [
+          "sg-000000009e3779b10"
+        ],
+        "monitoring": true,
+        "ebs_optimized": true
+      },
+      "rawHash": "f155a725d436d4e9f4ae49959d4e4870133d770852984263ae4efa0a051c1122",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "tdotksdza7cq6bi2y7ntg4dyss",
+      "urn": "cm:aws:000000000000:us-east-1:AWS::RDS::DBInstance:arn%3Aaws%3Ards%3Aus-east-1%3A000000000000%3Adb%3Aacme-dr-payments",
+      "nativeId": "arn:aws:rds:us-east-1:000000000000:db:acme-dr-payments",
+      "akas": [
+        "tf:module.dr.aws_db_instance.dr_replica",
+        "acme-dr-payments"
+      ],
+      "provider": "aws",
+      "type": "AWS::RDS::DBInstance",
+      "kind": "database",
+      "category": "database",
+      "service": "rds",
+      "name": "dr_replica",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "us-east-1",
+        "zone": "us-east-1a"
+      },
+      "parentId": null,
+      "placement": {
+        "zone": "us-east-1a"
+      },
+      "state": "unknown",
+      "tags": {
+        "Name": "acme-dr-payments",
+        "env": "production",
+        "owner": "platform",
+        "service": "payments"
+      },
+      "network": {
+        "privateIps": [],
+        "publicIps": [],
+        "dnsNames": [
+          "acme-dr-payments.mnopqrstuvwx.us-east-1.rds.amazonaws.com"
+        ],
+        "ports": [
+          5432
+        ]
+      },
+      "exposure": "internal",
+      "raw": {
+        "identifier": "acme-dr-payments",
+        "engine": "postgres",
+        "engine_version": "16.4",
+        "instance_class": "db.r6g.large",
+        "allocated_storage": 500,
+        "availability_zone": "us-east-1a",
+        "multi_az": false,
+        "storage_encrypted": true,
+        "publicly_accessible": false,
+        "port": 5432
+      },
+      "rawHash": "68eff2d3ddd08522ac7ce1ecd08711ea32cda26daabd21a8b07850e1e1b90717",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "tgpph6z5udctphhjhv2qpf7im5",
+      "urn": "cm:aws:000000000000:eu-west-1:AWS::DynamoDB::Table:arn%3Aaws%3Adynamodb%3Aeu-west-1%3A000000000000%3Atable/sessions",
+      "nativeId": "arn:aws:dynamodb:eu-west-1:000000000000:table/sessions",
+      "akas": [
+        "tf:aws_dynamodb_table.sessions",
+        "sessions"
+      ],
+      "provider": "aws",
+      "type": "AWS::DynamoDB::Table",
+      "kind": "database",
+      "category": "database",
+      "service": "dynamodb",
+      "name": "sessions",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "eu-west-1"
+      },
+      "parentId": null,
+      "state": "unknown",
+      "tags": {
+        "Name": "sessions",
+        "env": "production",
+        "owner": "platform",
+        "service": "checkout"
+      },
+      "exposure": "unknown",
+      "raw": {},
+      "rawHash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "tjs4wpggencbjonf5suh4zi45y",
+      "urn": "cm:aws:000000000000:global:AWS::EC2::NatGateway:tf%3Aaws_nat_gateway.main[0]",
+      "nativeId": "tf:aws_nat_gateway.main[0]",
+      "akas": [
+        "nat-0000000062e2ac0ea"
+      ],
+      "provider": "aws",
+      "type": "AWS::EC2::NatGateway",
+      "kind": "nat_gateway",
+      "category": "networking",
+      "service": "ec2",
+      "name": "main[0]",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000"
+      },
+      "parentId": "msn5akbwj3ruekwq6k6eqmxu2g",
+      "placement": {
+        "subnetId": "msn5akbwj3ruekwq6k6eqmxu2g"
+      },
+      "state": "unknown",
+      "tags": {
+        "Name": "nat-a",
+        "env": "production",
+        "owner": "platform"
+      },
+      "network": {
+        "privateIps": [
+          "10.0.0.200"
+        ],
+        "publicIps": [
+          "52.18.0.10"
+        ],
+        "dnsNames": []
+      },
+      "exposure": "public",
+      "raw": {
+        "subnet_id": "subnet-000000001daa66d13",
+        "connectivity_type": "public"
+      },
+      "rawHash": "a5efbc4d1caf5f8b117b45336ba87c7ecc49c8cd260f10bb4e4ba82ddc574c25",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "tnnvr5qfxipzzez7dmmtvva3tv",
+      "urn": "cm:aws:000000000000:eu-west-1:AWS::EC2::SecurityGroup:arn%3Aaws%3Aec2%3Aeu-west-1%3A000000000000%3Asecurity-group/sg-00000000a81af14c1",
+      "nativeId": "arn:aws:ec2:eu-west-1:000000000000:security-group/sg-00000000a81af14c1",
+      "akas": [
+        "tf:aws_security_group.data",
+        "sg-00000000a81af14c1"
+      ],
+      "provider": "aws",
+      "type": "AWS::EC2::SecurityGroup",
+      "kind": "security_group",
+      "category": "security",
+      "service": "ec2",
+      "name": "data",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "eu-west-1"
+      },
+      "parentId": "w6iiypxgj3425w6bomeq5rjrsy",
+      "placement": {
+        "networkId": "w6iiypxgj3425w6bomeq5rjrsy"
+      },
+      "state": "unknown",
+      "tags": {
+        "Name": "acme-prod-data",
+        "env": "production",
+        "owner": "platform"
+      },
+      "exposure": "unknown",
+      "raw": {
+        "description": "Relational databases",
+        "vpc_id": "vpc-0000000009e3779b1",
+        "owner_id": "000000000000",
+        "ingress": [],
+        "egress": [
+          {
+            "from_port": 0,
+            "to_port": 0,
+            "protocol": "-1",
+            "cidr_blocks": [
+              "0.0.0.0/0"
+            ],
+            "security_groups": [],
+            "description": ""
+          }
+        ]
+      },
+      "rawHash": "62f3356d6e7665e710de40fdaa39b3cdf09e1441f200f7f5ae47e23f5d733333",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "tox3ocqjwlnqt7pfcyglczjo4x",
+      "urn": "cm:aws:000000000000:eu-west-1:AWS::EC2::Subnet:arn%3Aaws%3Aec2%3Aeu-west-1%3A000000000000%3Asubnet/subnet-00000000317156075",
+      "nativeId": "arn:aws:ec2:eu-west-1:000000000000:subnet/subnet-00000000317156075",
+      "akas": [
+        "tf:aws_subnet.public[1]",
+        "subnet-00000000317156075"
+      ],
+      "provider": "aws",
+      "type": "AWS::EC2::Subnet",
+      "kind": "subnet",
+      "category": "networking",
+      "service": "ec2",
+      "name": "public[1]",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "eu-west-1",
+        "zone": "eu-west-1b"
+      },
+      "parentId": "w6iiypxgj3425w6bomeq5rjrsy",
+      "placement": {
+        "networkId": "w6iiypxgj3425w6bomeq5rjrsy",
+        "zone": "eu-west-1b"
+      },
+      "state": "unknown",
+      "tags": {
+        "Name": "public-b",
+        "env": "production",
+        "owner": "platform",
+        "tier": "public"
+      },
+      "exposure": "unknown",
+      "raw": {
+        "availability_zone": "eu-west-1b",
+        "cidr_block": "10.0.1.0/24",
+        "map_public_ip_on_launch": true,
+        "owner_id": "000000000000",
+        "vpc_id": "vpc-0000000009e3779b1"
+      },
+      "rawHash": "f69e4cdd0632b58a541d2dab43f21c1ed786e805990346fa215f20f88239d0fd",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "tumg2u2m4aaefwmwsubh2b3p7b",
+      "urn": "cm:aws:000000000000:global:AWS::EC2::NatGateway:tf%3Aaws_nat_gateway.main[1]",
+      "nativeId": "tf:aws_nat_gateway.main[1]",
+      "akas": [
+        "nat-0000000076a99b44c"
+      ],
+      "provider": "aws",
+      "type": "AWS::EC2::NatGateway",
+      "kind": "nat_gateway",
+      "category": "networking",
+      "service": "ec2",
+      "name": "main[1]",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000"
+      },
+      "parentId": "tox3ocqjwlnqt7pfcyglczjo4x",
+      "placement": {
+        "subnetId": "tox3ocqjwlnqt7pfcyglczjo4x"
+      },
+      "state": "unknown",
+      "tags": {
+        "Name": "nat-b",
+        "env": "production",
+        "owner": "platform"
+      },
+      "network": {
+        "privateIps": [
+          "10.0.1.200"
+        ],
+        "publicIps": [
+          "52.18.1.10"
+        ],
+        "dnsNames": []
+      },
+      "exposure": "public",
+      "raw": {
+        "subnet_id": "subnet-00000000317156075",
+        "connectivity_type": "public"
+      },
+      "rawHash": "bfcd34593866e49550dbf162bac6c862d251aecb4911862998d41bf0d988bcd9",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "tyr75lqdc3pl6mra5mgohgzeb5",
+      "urn": "cm:aws:000000000000:eu-west-1:AWS::EC2::SecurityGroup:arn%3Aaws%3Aec2%3Aeu-west-1%3A000000000000%3Asecurity-group/sg-00000000c5c5581d4",
+      "nativeId": "arn:aws:ec2:eu-west-1:000000000000:security-group/sg-00000000c5c5581d4",
+      "akas": [
+        "tf:aws_security_group.eks",
+        "sg-00000000c5c5581d4"
+      ],
+      "provider": "aws",
+      "type": "AWS::EC2::SecurityGroup",
+      "kind": "security_group",
+      "category": "security",
+      "service": "ec2",
+      "name": "eks",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "eu-west-1"
+      },
+      "parentId": "w6iiypxgj3425w6bomeq5rjrsy",
+      "placement": {
+        "networkId": "w6iiypxgj3425w6bomeq5rjrsy"
+      },
+      "state": "unknown",
+      "tags": {
+        "Name": "acme-prod-eks",
+        "env": "production",
+        "owner": "platform"
+      },
+      "exposure": "unknown",
+      "raw": {
+        "description": "EKS worker nodes",
+        "vpc_id": "vpc-0000000009e3779b1",
+        "owner_id": "000000000000",
+        "ingress": [],
+        "egress": [
+          {
+            "from_port": 0,
+            "to_port": 0,
+            "protocol": "-1",
+            "cidr_blocks": [
+              "0.0.0.0/0"
+            ],
+            "security_groups": [],
+            "description": ""
+          }
+        ]
+      },
+      "rawHash": "b2a94c9fcce111f67111635e4fc347f34c369b3df4f4eb56917a7bc15cdac310",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "tzdnmiyfc57k4yjriaa6scqepy",
+      "urn": "cm:aws:000000000000:global:AWS::S3::Bucket:arn%3Aaws%3As3%3A%3A%3Aacme-prod-assets",
+      "nativeId": "arn:aws:s3:::acme-prod-assets",
+      "akas": [
+        "tf:aws_s3_bucket.assets",
+        "acme-prod-assets"
+      ],
+      "provider": "aws",
+      "type": "AWS::S3::Bucket",
+      "kind": "bucket",
+      "category": "storage",
+      "service": "s3",
+      "name": "assets",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000"
+      },
+      "parentId": null,
+      "state": "unknown",
+      "tags": {
+        "Name": "acme-prod-assets",
+        "env": "production",
+        "owner": "platform"
+      },
+      "exposure": "unknown",
+      "raw": {
+        "arn": "arn:aws:s3:::acme-prod-assets",
+        "bucket": "acme-prod-assets",
+        "region": "eu-west-1"
+      },
+      "rawHash": "c978da18fd53c92f8b32d7182ca593422c54a9afd0815fb961c59b7662f86b49",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "ugdlyaag6zi3u4vvdvvpypl4rl",
+      "urn": "cm:aws:000000000000:eu-west-1:AWS::ElasticLoadBalancingV2::TargetGroup:arn%3Aaws%3Aelasticloadbalancing%3Aeu-west-1%3A000000000000%3Atargetgroup/checkout/000000010afd9d5a",
+      "nativeId": "arn:aws:elasticloadbalancing:eu-west-1:000000000000:targetgroup/checkout/000000010afd9d5a",
+      "akas": [
+        "tf:aws_lb_target_group.checkout"
+      ],
+      "provider": "aws",
+      "type": "AWS::ElasticLoadBalancingV2::TargetGroup",
+      "kind": "target_group",
+      "category": "networking",
+      "service": "elbv2",
+      "name": "checkout",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "eu-west-1"
+      },
+      "parentId": "w6iiypxgj3425w6bomeq5rjrsy",
+      "placement": {
+        "networkId": "w6iiypxgj3425w6bomeq5rjrsy"
+      },
+      "state": "unknown",
+      "tags": {
+        "Name": "checkout",
+        "env": "production",
+        "owner": "platform",
+        "service": "checkout"
+      },
+      "network": {
+        "privateIps": [],
+        "publicIps": [],
+        "dnsNames": [],
+        "ports": [
+          8080
+        ]
+      },
+      "exposure": "unknown",
+      "raw": {
+        "port": 8080,
+        "protocol": "HTTP",
+        "target_type": "instance",
+        "vpc_id": "vpc-0000000009e3779b1"
+      },
+      "rawHash": "cc4ca7e50dcf451c4d910dbbef61e8a96ae90aee659a3a0fa9117463929eff26",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "ulp4rshyeeuewgc2z4wxy227ab",
+      "urn": "cm:aws:000000000000:global:AWS::S3::Bucket:arn%3Aaws%3As3%3A%3A%3Aacme-prod-uploads",
+      "nativeId": "arn:aws:s3:::acme-prod-uploads",
+      "akas": [
+        "tf:aws_s3_bucket.uploads",
+        "acme-prod-uploads"
+      ],
+      "provider": "aws",
+      "type": "AWS::S3::Bucket",
+      "kind": "bucket",
+      "category": "storage",
+      "service": "s3",
+      "name": "uploads",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000"
+      },
+      "parentId": null,
+      "state": "unknown",
+      "tags": {
+        "Name": "acme-prod-uploads",
+        "env": "production",
+        "owner": "platform"
+      },
+      "exposure": "unknown",
+      "raw": {
+        "arn": "arn:aws:s3:::acme-prod-uploads",
+        "bucket": "acme-prod-uploads",
+        "region": "eu-west-1"
+      },
+      "rawHash": "7a204d36be9aa8b4b99eecaefb5719861b3f01edb68ed3a8de0c98994fd8a755",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "vi2q5d4kjdi4lmiugafqdk7ksu",
+      "urn": "cm:aws:000000000000:eu-west-1:AWS::EKS::Nodegroup:arn%3Aaws%3Aeks%3Aeu-west-1%3A000000000000%3Anodegroup/acme-prod/workers/0000000278dde6c40",
+      "nativeId": "arn:aws:eks:eu-west-1:000000000000:nodegroup/acme-prod/workers/0000000278dde6c40",
+      "akas": [
+        "tf:aws_eks_node_group.workers",
+        "acme-prod:workers"
+      ],
+      "provider": "aws",
+      "type": "AWS::EKS::Nodegroup",
+      "kind": "node_pool",
+      "category": "compute",
+      "service": "eks",
+      "name": "workers",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "eu-west-1"
+      },
+      "parentId": "p7gd3mc4zg4xut3igz7xod2le4",
+      "state": "unknown",
+      "tags": {
+        "Name": "acme-prod-workers",
+        "env": "production",
+        "owner": "platform"
+      },
+      "exposure": "unknown",
+      "raw": {
+        "cluster_name": "acme-prod",
+        "node_group_name": "workers",
+        "instance_types": [
+          "m6i.large"
+        ],
+        "scaling_config": [
+          {
+            "desired_size": 3,
+            "min_size": 3,
+            "max_size": 6
+          }
+        ],
+        "capacity_type": "ON_DEMAND"
+      },
+      "rawHash": "1203741c8e312583a227428e6cc8b71fb76a18dd8cd3fdb8b1753f2013e98ef5",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "vj33bj2d3ar5adbysj4woisz7n",
+      "urn": "cm:aws:000000000000:eu-west-1:AWS::EC2::Instance:arn%3Aaws%3Aec2%3Aeu-west-1%3A000000000000%3Ainstance/i-00000001a935170bb",
+      "nativeId": "arn:aws:ec2:eu-west-1:000000000000:instance/i-00000001a935170bb",
+      "akas": [
+        "tf:aws_instance.checkout[1]",
+        "i-00000001a935170bb"
+      ],
+      "provider": "aws",
+      "type": "AWS::EC2::Instance",
+      "kind": "instance",
+      "category": "compute",
+      "service": "ec2",
+      "name": "checkout[1]",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "eu-west-1",
+        "zone": "eu-west-1c"
+      },
+      "parentId": "6jddbpamesin2bzymkqbyg7was",
+      "placement": {
+        "subnetId": "6jddbpamesin2bzymkqbyg7was",
+        "zone": "eu-west-1c"
+      },
+      "state": "unknown",
+      "tags": {
+        "Name": "checkout-1",
+        "env": "production",
+        "owner": "platform",
+        "service": "checkout",
+        "role": "workload"
+      },
+      "network": {
+        "privateIps": [
+          "10.0.12.23"
+        ],
+        "publicIps": [],
+        "dnsNames": [
+          "ip-10-0-12-23.eu-west-1.compute.internal"
+        ]
+      },
+      "exposure": "unknown",
+      "raw": {
+        "instance_type": "t3.medium",
+        "ami": "ami-0abcdef1234567890",
+        "availability_zone": "eu-west-1c",
+        "subnet_id": "subnet-000000004f1bbcd88",
+        "vpc_security_group_ids": [
+          "sg-000000009e3779b10"
+        ],
+        "monitoring": true,
+        "ebs_optimized": true
+      },
+      "rawHash": "e86347101816c4fdc023e8c2643236692704dd4bf1bc3fee647958e1d4953464",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "w6iiypxgj3425w6bomeq5rjrsy",
+      "urn": "cm:aws:000000000000:eu-west-1:AWS::EC2::VPC:arn%3Aaws%3Aec2%3Aeu-west-1%3A000000000000%3Avpc/vpc-0000000009e3779b1",
+      "nativeId": "arn:aws:ec2:eu-west-1:000000000000:vpc/vpc-0000000009e3779b1",
+      "akas": [
+        "tf:aws_vpc.main",
+        "vpc-0000000009e3779b1"
+      ],
+      "provider": "aws",
+      "type": "AWS::EC2::VPC",
+      "kind": "network",
+      "category": "networking",
+      "service": "ec2",
+      "name": "main",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "eu-west-1"
+      },
+      "parentId": null,
+      "state": "unknown",
+      "tags": {
+        "Name": "acme-prod",
+        "env": "production",
+        "owner": "platform"
+      },
+      "exposure": "unknown",
+      "raw": {
+        "cidr_block": "10.0.0.0/16",
+        "enable_dns_hostnames": true,
+        "enable_dns_support": true,
+        "instance_tenancy": "default",
+        "owner_id": "000000000000"
+      },
+      "rawHash": "2d8d6febc64ec9cc040195580baed2842a5d16bf2dcbb69d1a51820c8f5e23f4",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "whsuqsnniie7bo72aren4gwmre",
+      "urn": "cm:aws:000000000000:eu-west-1:AWS::EFS::FileSystem:arn%3Aaws%3Aelasticfilesystem%3Aeu-west-1%3A000000000000%3Afile-system/fs-00000002be162c017",
+      "nativeId": "arn:aws:elasticfilesystem:eu-west-1:000000000000:file-system/fs-00000002be162c017",
+      "akas": [
+        "tf:aws_efs_file_system.search_index",
+        "fs-00000002be162c017"
+      ],
+      "provider": "aws",
+      "type": "AWS::EFS::FileSystem",
+      "kind": "volume",
+      "category": "storage",
+      "service": "efs",
+      "name": "search_index",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "eu-west-1"
+      },
+      "parentId": null,
+      "state": "unknown",
+      "tags": {
+        "Name": "acme-prod-search-index",
+        "env": "production",
+        "owner": "platform",
+        "service": "search"
+      },
+      "exposure": "unknown",
+      "raw": {
+        "encrypted": true,
+        "performance_mode": "generalPurpose",
+        "throughput_mode": "elastic"
+      },
+      "rawHash": "a3b542a190885e8dbe6455c7cbf8ce6a0ba8ca498682c175f47c3c3929317335",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "wr66poeszmuiie34pz2aqh3vza",
+      "urn": "cm:aws:000000000000:us-east-1:AWS::ElasticLoadBalancingV2::LoadBalancer:arn%3Aaws%3Aelasticloadbalancing%3Aus-east-1%3A000000000000%3Aloadbalancer/app/acme-dr/000000030d31e8d9",
+      "nativeId": "arn:aws:elasticloadbalancing:us-east-1:000000000000:loadbalancer/app/acme-dr/000000030d31e8d9",
+      "akas": [
+        "tf:module.dr.aws_lb.dr",
+        "acme-dr-9876543210.us-east-1.elb.amazonaws.com"
+      ],
+      "provider": "aws",
+      "type": "AWS::ElasticLoadBalancingV2::LoadBalancer",
+      "kind": "load_balancer",
+      "category": "networking",
+      "service": "elbv2",
+      "name": "dr",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "us-east-1"
+      },
+      "parentId": "zgfskr7ld4aqhi5d3mjfdqdghs",
+      "placement": {
+        "networkId": "zgfskr7ld4aqhi5d3mjfdqdghs"
+      },
+      "state": "unknown",
+      "tags": {
+        "Name": "acme-dr",
+        "env": "production",
+        "owner": "platform",
+        "service": "web"
+      },
+      "network": {
+        "privateIps": [],
+        "publicIps": [],
+        "dnsNames": [
+          "acme-dr-9876543210.us-east-1.elb.amazonaws.com"
+        ]
+      },
+      "exposure": "public",
+      "raw": {
+        "dns_name": "acme-dr-9876543210.us-east-1.elb.amazonaws.com",
+        "vpc_id": "vpc-00000002e5a40a6db",
+        "security_groups": [
+          "sg-00000003034e713ee"
+        ]
+      },
+      "rawHash": "a933ab437d8e2e6ad42e783fa1799f22fa81d79de726bb1d9022f47a3b56ab92",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "wsslbzlkl7notngzvuw3tjy72h",
+      "urn": "cm:aws:000000000000:eu-west-1:AWS::EC2::Volume:arn%3Aaws%3Aec2%3Aeu-west-1%3A000000000000%3Avolume/vol-00000002d1dd1b379",
+      "nativeId": "arn:aws:ec2:eu-west-1:000000000000:volume/vol-00000002d1dd1b379",
+      "akas": [
+        "tf:aws_ebs_volume.data[1]",
+        "vol-00000002d1dd1b379"
+      ],
+      "provider": "aws",
+      "type": "AWS::EC2::Volume",
+      "kind": "volume",
+      "category": "storage",
+      "service": "ec2",
+      "name": "data[1]",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "eu-west-1",
+        "zone": "eu-west-1b"
+      },
+      "parentId": null,
+      "placement": {
+        "zone": "eu-west-1b"
+      },
+      "state": "unknown",
+      "tags": {
+        "Name": "acme-prod-data-1",
+        "env": "production",
+        "owner": "platform",
+        "service": "payments"
+      },
+      "exposure": "unknown",
+      "raw": {
+        "availability_zone": "eu-west-1b",
+        "size": 200,
+        "iops": 3000,
+        "encrypted": true
+      },
+      "rawHash": "2d81f504d496bcd2d6705cff6d1db938a5a05fb74488f2a969a939672012bc5c",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "wvfcrf7tkorhgt2pi6sr4fvcv4",
+      "urn": "cm:aws:000000000000:us-east-1:AWS::EC2::Instance:arn%3Aaws%3Aec2%3Aus-east-1%3A000000000000%3Ainstance/i-000000032adc4fab2",
+      "nativeId": "arn:aws:ec2:us-east-1:000000000000:instance/i-000000032adc4fab2",
+      "akas": [
+        "tf:module.dr.aws_instance.dr_web[1]",
+        "i-000000032adc4fab2"
+      ],
+      "provider": "aws",
+      "type": "AWS::EC2::Instance",
+      "kind": "instance",
+      "category": "compute",
+      "service": "ec2",
+      "name": "dr_web[1]",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "us-east-1",
+        "zone": "us-east-1b"
+      },
+      "parentId": "4n3lag3krqxn2lj6pnrfqudl3n",
+      "placement": {
+        "subnetId": "4n3lag3krqxn2lj6pnrfqudl3n",
+        "zone": "us-east-1b"
+      },
+      "state": "unknown",
+      "tags": {
+        "Name": "web-dr-1",
+        "env": "production",
+        "owner": "platform",
+        "service": "web",
+        "role": "standby"
+      },
+      "network": {
+        "privateIps": [
+          "10.90.1.20"
+        ],
+        "publicIps": [],
+        "dnsNames": []
+      },
+      "exposure": "unknown",
+      "raw": {
+        "instance_type": "t3.small",
+        "ami": "ami-0dr01234567890abc",
+        "availability_zone": "us-east-1b",
+        "subnet_id": "subnet-00000002f96af9a3d",
+        "vpc_security_group_ids": [
+          "sg-00000003034e713ee"
+        ],
+        "monitoring": false
+      },
+      "rawHash": "af87a31e9a78499b4d9497af89599a0c1f487111b847de8496a27a19031a665d",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "x43lfuhm5stwtb523hjz2krl4v",
+      "urn": "cm:aws:000000000000:eu-west-1:AWS::SQS::Queue:arn%3Aaws%3Asqs%3Aeu-west-1%3A000000000000%3Anotifications-dlq",
+      "nativeId": "arn:aws:sqs:eu-west-1:000000000000:notifications-dlq",
+      "akas": [
+        "tf:aws_sqs_queue.notifications_dlq",
+        "https://sqs.eu-west-1.amazonaws.com/000000000000/notifications-dlq"
+      ],
+      "provider": "aws",
+      "type": "AWS::SQS::Queue",
+      "kind": "queue",
+      "category": "messaging",
+      "service": "sqs",
+      "name": "notifications_dlq",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "eu-west-1"
+      },
+      "parentId": null,
+      "state": "unknown",
+      "tags": {
+        "Name": "notifications-dlq",
+        "env": "production",
+        "owner": "platform",
+        "service": "notifications"
+      },
+      "exposure": "unknown",
+      "raw": {
+        "fifo_queue": false,
+        "sqs_managed_sse_enabled": true
+      },
+      "rawHash": "1179e1b94ebe6e542986151c56d388a5061eb1a6b01c64ace00a302f6e774928",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "x7waie2hrpdjsvrscl6kyyxkop",
+      "urn": "cm:aws:000000000000:eu-west-1:AWS::EC2::Volume:arn%3Aaws%3Aec2%3Aeu-west-1%3A000000000000%3Avolume/vol-00000002dbc092d2a",
+      "nativeId": "arn:aws:ec2:eu-west-1:000000000000:volume/vol-00000002dbc092d2a",
+      "akas": [
+        "tf:aws_ebs_volume.data[2]",
+        "vol-00000002dbc092d2a"
+      ],
+      "provider": "aws",
+      "type": "AWS::EC2::Volume",
+      "kind": "volume",
+      "category": "storage",
+      "service": "ec2",
+      "name": "data[2]",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "eu-west-1",
+        "zone": "eu-west-1c"
+      },
+      "parentId": null,
+      "placement": {
+        "zone": "eu-west-1c"
+      },
+      "state": "unknown",
+      "tags": {
+        "Name": "acme-prod-data-2",
+        "env": "production",
+        "owner": "platform",
+        "service": "payments"
+      },
+      "exposure": "unknown",
+      "raw": {
+        "availability_zone": "eu-west-1c",
+        "size": 200,
+        "iops": 3000,
+        "encrypted": true
+      },
+      "rawHash": "0911fdf9ece528f47318c3521bf5d6561f9fc3e397771f0cf96cc4a94aa40408",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "xmfkaefg7ilgdlss22t63zpg7j",
+      "urn": "cm:aws:000000000000:eu-west-1:AWS::AutoScaling::AutoScalingGroup:arn%3Aaws%3Aautoscaling%3Aeu-west-1%3A000000000000%3AautoScalingGroup%3A000000021fdeb2507%3AautoScalingGroupName/notifications-asg",
+      "nativeId": "arn:aws:autoscaling:eu-west-1:000000000000:autoScalingGroup:000000021fdeb2507:autoScalingGroupName/notifications-asg",
+      "akas": [
+        "tf:aws_autoscaling_group.notifications",
+        "notifications-asg"
+      ],
+      "provider": "aws",
+      "type": "AWS::AutoScaling::AutoScalingGroup",
+      "kind": "instance_group",
+      "category": "compute",
+      "service": "autoscaling",
+      "name": "notifications",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "eu-west-1"
+      },
+      "parentId": null,
+      "state": "unknown",
+      "tags": {},
+      "exposure": "unknown",
+      "raw": {
+        "min_size": 2,
+        "max_size": 6,
+        "desired_capacity": 2,
+        "health_check_type": "ELB",
+        "vpc_zone_identifier": [
+          "subnet-00000000278dde6c4",
+          "subnet-000000003b54cda26",
+          "subnet-000000004f1bbcd88"
+        ],
+        "target_group_arns": [
+          "arn:aws:elasticloadbalancing:eu-west-1:000000000000:targetgroup/notifications/0000000128a8042b"
+        ],
+        "availability_zones": [
+          "eu-west-1a",
+          "eu-west-1b",
+          "eu-west-1c"
+        ]
+      },
+      "rawHash": "8d13541eb5d1f3a40df12ccb97432f6fb21506e9e9b66420eca4bba6b9ef2aeb",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "xwvr633jhbjcmgyjjv6s6mrnpb",
+      "urn": "cm:aws:000000000000:eu-west-1:AWS::SQS::Queue:arn%3Aaws%3Asqs%3Aeu-west-1%3A000000000000%3Asearch-index",
+      "nativeId": "arn:aws:sqs:eu-west-1:000000000000:search-index",
+      "akas": [
+        "tf:aws_sqs_queue.search_index",
+        "https://sqs.eu-west-1.amazonaws.com/000000000000/search-index"
+      ],
+      "provider": "aws",
+      "type": "AWS::SQS::Queue",
+      "kind": "queue",
+      "category": "messaging",
+      "service": "sqs",
+      "name": "search_index",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "eu-west-1"
+      },
+      "parentId": null,
+      "state": "unknown",
+      "tags": {
+        "Name": "search-index",
+        "env": "production",
+        "owner": "platform",
+        "service": "search"
+      },
+      "exposure": "unknown",
+      "raw": {
+        "fifo_queue": false,
+        "sqs_managed_sse_enabled": true
+      },
+      "rawHash": "1179e1b94ebe6e542986151c56d388a5061eb1a6b01c64ace00a302f6e774928",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "xzqn6cedznulia5thrqssyylyi",
+      "urn": "cm:aws:000000000000:global:AWS::Route53::RecordSet:tf%3Aaws_route53_record.www",
+      "nativeId": "tf:aws_route53_record.www",
+      "akas": [
+        "Z0123456789ABCDEFGHIJ_www_A"
+      ],
+      "provider": "aws",
+      "type": "AWS::Route53::RecordSet",
+      "kind": "dns_record",
+      "category": "dns",
+      "service": "route53",
+      "name": "www",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000"
+      },
+      "parentId": null,
+      "state": "unknown",
+      "tags": {},
+      "exposure": "unknown",
+      "raw": {
+        "name": "www.acme-cloud.example",
+        "type": "A",
+        "ttl": 60
+      },
+      "rawHash": "35f87b0d26e1ae52ac555e37794eec9e4f13475103c344f3c019eba894b9d3ae",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "ydzyem3litk7zm73m2vp3clwbg",
+      "urn": "cm:aws:000000000000:global:AWS::S3::Bucket:arn%3Aaws%3As3%3A%3A%3Aacme-dr-backups",
+      "nativeId": "arn:aws:s3:::acme-dr-backups",
+      "akas": [
+        "tf:module.dr.aws_s3_bucket.dr_backups",
+        "acme-dr-backups"
+      ],
+      "provider": "aws",
+      "type": "AWS::S3::Bucket",
+      "kind": "bucket",
+      "category": "storage",
+      "service": "s3",
+      "name": "dr_backups",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000"
+      },
+      "parentId": null,
+      "state": "unknown",
+      "tags": {
+        "Name": "acme-dr-backups",
+        "env": "production",
+        "owner": "platform"
+      },
+      "exposure": "unknown",
+      "raw": {
+        "arn": "arn:aws:s3:::acme-dr-backups",
+        "bucket": "acme-dr-backups",
+        "region": "us-east-1"
+      },
+      "rawHash": "be0453bac98986ad4abc92c5fc29bc4c6e2262dc7b5e0569080758f83bf3e984",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "ye6sdrs5smjwlqvitfkckpmk6k",
+      "urn": "cm:aws:000000000000:eu-west-1:AWS::EC2::Instance:arn%3Aaws%3Aec2%3Aeu-west-1%3A000000000000%3Ainstance/i-00000001c6df7ddce",
+      "nativeId": "arn:aws:ec2:eu-west-1:000000000000:instance/i-00000001c6df7ddce",
+      "akas": [
+        "tf:aws_instance.payments[0]",
+        "i-00000001c6df7ddce"
+      ],
+      "provider": "aws",
+      "type": "AWS::EC2::Instance",
+      "kind": "instance",
+      "category": "compute",
+      "service": "ec2",
+      "name": "payments[0]",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "eu-west-1",
+        "zone": "eu-west-1c"
+      },
+      "parentId": "6jddbpamesin2bzymkqbyg7was",
+      "placement": {
+        "subnetId": "6jddbpamesin2bzymkqbyg7was",
+        "zone": "eu-west-1c"
+      },
+      "state": "unknown",
+      "tags": {
+        "Name": "payments-0",
+        "env": "production",
+        "owner": "platform",
+        "service": "payments",
+        "role": "workload"
+      },
+      "network": {
+        "privateIps": [
+          "10.0.12.24"
+        ],
+        "publicIps": [],
+        "dnsNames": [
+          "ip-10-0-12-24.eu-west-1.compute.internal"
+        ]
+      },
+      "exposure": "unknown",
+      "raw": {
+        "instance_type": "t3.medium",
+        "ami": "ami-0abcdef1234567890",
+        "availability_zone": "eu-west-1c",
+        "subnet_id": "subnet-000000004f1bbcd88",
+        "vpc_security_group_ids": [
+          "sg-000000009e3779b10"
+        ],
+        "monitoring": true,
+        "ebs_optimized": true
+      },
+      "rawHash": "e86347101816c4fdc023e8c2643236692704dd4bf1bc3fee647958e1d4953464",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "yj3flrq4qiga7qdvv6dkcvczjp",
+      "urn": "cm:aws:000000000000:eu-west-1:AWS::EC2::Instance:arn%3Aaws%3Aec2%3Aeu-west-1%3A000000000000%3Ainstance/i-000000020c17c31a5",
+      "nativeId": "arn:aws:ec2:eu-west-1:000000000000:instance/i-000000020c17c31a5",
+      "akas": [
+        "tf:aws_instance.search[1]",
+        "i-000000020c17c31a5"
+      ],
+      "provider": "aws",
+      "type": "AWS::EC2::Instance",
+      "kind": "instance",
+      "category": "compute",
+      "service": "ec2",
+      "name": "search[1]",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "eu-west-1",
+        "zone": "eu-west-1b"
+      },
+      "parentId": "fyl7hdzzel5imyelxzhjm2kz5i",
+      "placement": {
+        "subnetId": "fyl7hdzzel5imyelxzhjm2kz5i",
+        "zone": "eu-west-1b"
+      },
+      "state": "unknown",
+      "tags": {
+        "Name": "search-1",
+        "env": "production",
+        "owner": "platform",
+        "service": "search",
+        "role": "workload"
+      },
+      "network": {
+        "privateIps": [
+          "10.0.11.27"
+        ],
+        "publicIps": [],
+        "dnsNames": [
+          "ip-10-0-11-27.eu-west-1.compute.internal"
+        ]
+      },
+      "exposure": "unknown",
+      "raw": {
+        "instance_type": "t3.medium",
+        "ami": "ami-0abcdef1234567890",
+        "availability_zone": "eu-west-1b",
+        "subnet_id": "subnet-000000003b54cda26",
+        "vpc_security_group_ids": [
+          "sg-000000009e3779b10"
+        ],
+        "monitoring": true,
+        "ebs_optimized": true
+      },
+      "rawHash": "58ce6def2ca036cc49f9fa03c478e883336d7b1a3560afbb531b3bebae18629c",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "ym3dq7awkpbylh4n6wu4vftpnj",
+      "urn": "cm:aws:000000000000:global:AWS::CloudFront::Distribution:arn%3Aaws%3Acloudfront%3A%3A000000000000%3Adistribution/d111111abcdef8",
+      "nativeId": "arn:aws:cloudfront::000000000000:distribution/d111111abcdef8",
+      "akas": [
+        "tf:aws_cloudfront_distribution.web",
+        "d111111abcdef8"
+      ],
+      "provider": "aws",
+      "type": "AWS::CloudFront::Distribution",
+      "kind": "cdn",
+      "category": "networking",
+      "service": "cloudfront",
+      "name": "web",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000"
+      },
+      "parentId": null,
+      "state": "unknown",
+      "tags": {
+        "Name": "www.acme-cloud.example",
+        "env": "production",
+        "owner": "platform",
+        "service": "web"
+      },
+      "exposure": "unknown",
+      "raw": {
+        "arn": "arn:aws:cloudfront::000000000000:distribution/d111111abcdef8",
+        "id": "d111111abcdef8",
+        "domain_name": "d111111abcdef8.cloudfront.net",
+        "aliases": [
+          "www.acme-cloud.example"
+        ],
+        "enabled": true,
+        "price_class": "PriceClass_100",
+        "http_version": "http2and3"
+      },
+      "rawHash": "4ebd338e8a9eb24140878d6f4de8e17686109c0115bf6d4dbc09165f2fc136e1",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "zar73wxtdyi4dp7a7ouarb26bm",
+      "urn": "cm:aws:000000000000:eu-west-1:AWS::RDS::DBInstance:arn%3Aaws%3Ards%3Aeu-west-1%3A000000000000%3Adb%3Aacme-prod-payments-replica",
+      "nativeId": "arn:aws:rds:eu-west-1:000000000000:db:acme-prod-payments-replica",
+      "akas": [
+        "tf:aws_db_instance.payments_replica",
+        "acme-prod-payments-replica"
+      ],
+      "provider": "aws",
+      "type": "AWS::RDS::DBInstance",
+      "kind": "database",
+      "category": "database",
+      "service": "rds",
+      "name": "payments_replica",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "eu-west-1",
+        "zone": "eu-west-1a"
+      },
+      "parentId": null,
+      "placement": {
+        "zone": "eu-west-1a"
+      },
+      "state": "unknown",
+      "tags": {
+        "Name": "acme-prod-payments-replica",
+        "env": "production",
+        "owner": "platform",
+        "service": "payments"
+      },
+      "network": {
+        "privateIps": [],
+        "publicIps": [],
+        "dnsNames": [
+          "acme-prod-payments-replica.abcdefghijkl.eu-west-1.rds.amazonaws.com"
+        ],
+        "ports": [
+          5432
+        ]
+      },
+      "exposure": "internal",
+      "raw": {
+        "identifier": "acme-prod-payments-replica",
+        "engine": "postgres",
+        "engine_version": "16.4",
+        "instance_class": "db.r6g.large",
+        "allocated_storage": 500,
+        "availability_zone": "eu-west-1a",
+        "multi_az": false,
+        "storage_encrypted": true,
+        "publicly_accessible": false,
+        "port": 5432
+      },
+      "rawHash": "3b0394b3738111e5f8c234ba88946c1f8d027314679947d8620d6e986b9ca9a4",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "zbdbyk3ylquddwrp5a7a7xafoa",
+      "urn": "cm:aws:000000000000:eu-west-1:AWS::DynamoDB::Table:arn%3Aaws%3Adynamodb%3Aeu-west-1%3A000000000000%3Atable/checkout-idempotency",
+      "nativeId": "arn:aws:dynamodb:eu-west-1:000000000000:table/checkout-idempotency",
+      "akas": [
+        "tf:aws_dynamodb_table.checkout_idempotency",
+        "checkout-idempotency"
+      ],
+      "provider": "aws",
+      "type": "AWS::DynamoDB::Table",
+      "kind": "database",
+      "category": "database",
+      "service": "dynamodb",
+      "name": "checkout_idempotency",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "eu-west-1"
+      },
+      "parentId": null,
+      "state": "unknown",
+      "tags": {
+        "Name": "checkout-idempotency",
+        "env": "production",
+        "owner": "platform",
+        "service": "checkout"
+      },
+      "exposure": "unknown",
+      "raw": {},
+      "rawHash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "zdauk34x67mcvx4s7lkipothli",
+      "urn": "cm:aws:000000000000:eu-west-1:AWS::Kinesis::Stream:arn%3Aaws%3Akinesis%3Aeu-west-1%3A000000000000%3Astream/acme-prod-events",
+      "nativeId": "arn:aws:kinesis:eu-west-1:000000000000:stream/acme-prod-events",
+      "akas": [
+        "tf:aws_kinesis_stream.events"
+      ],
+      "provider": "aws",
+      "type": "AWS::Kinesis::Stream",
+      "kind": "stream",
+      "category": "messaging",
+      "service": "kinesis",
+      "name": "events",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "eu-west-1"
+      },
+      "parentId": null,
+      "state": "unknown",
+      "tags": {
+        "Name": "acme-prod-events",
+        "env": "production",
+        "owner": "platform",
+        "service": "payments"
+      },
+      "exposure": "unknown",
+      "raw": {},
+      "rawHash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "zgfskr7ld4aqhi5d3mjfdqdghs",
+      "urn": "cm:aws:000000000000:us-east-1:AWS::EC2::VPC:arn%3Aaws%3Aec2%3Aus-east-1%3A000000000000%3Avpc/vpc-00000002e5a40a6db",
+      "nativeId": "arn:aws:ec2:us-east-1:000000000000:vpc/vpc-00000002e5a40a6db",
+      "akas": [
+        "tf:module.dr.aws_vpc.dr",
+        "vpc-00000002e5a40a6db"
+      ],
+      "provider": "aws",
+      "type": "AWS::EC2::VPC",
+      "kind": "network",
+      "category": "networking",
+      "service": "ec2",
+      "name": "dr",
+      "scope": {
+        "provider": "aws",
+        "account": "000000000000",
+        "region": "us-east-1"
+      },
+      "parentId": null,
+      "state": "unknown",
+      "tags": {
+        "Name": "acme-dr",
+        "env": "production",
+        "owner": "platform"
+      },
+      "exposure": "unknown",
+      "raw": {
+        "cidr_block": "10.90.0.0/16",
+        "enable_dns_hostnames": true,
+        "enable_dns_support": true,
+        "instance_tenancy": "default",
+        "owner_id": "000000000000"
+      },
+      "rawHash": "80078ca20d16dbdb147b459d00e0c5bf43b64d93b20def186a784753c5e105c8",
+      "provenance": {
+        "source": "terraform-state",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "key": "depends_on|2z6owtsthwpfuawqzwk76ivq3o|k76gry5yo3dypkaslxdmeffo2m",
+      "type": "depends_on",
+      "from": "2z6owtsthwpfuawqzwk76ivq3o",
+      "to": "k76gry5yo3dypkaslxdmeffo2m",
+      "confidence": "declared",
+      "source": "terraform-state"
+    },
+    {
+      "key": "depends_on|54jeq7svtgvfbj4ialdzwa3e4f|vi2q5d4kjdi4lmiugafqdk7ksu",
+      "type": "depends_on",
+      "from": "54jeq7svtgvfbj4ialdzwa3e4f",
+      "to": "vi2q5d4kjdi4lmiugafqdk7ksu",
+      "confidence": "declared",
+      "source": "terraform-state"
+    },
+    {
+      "key": "depends_on|5pdey3k64v3c7vawrasja7h4os|jva3y2ekvjoqecic5egfbadkhe",
+      "type": "depends_on",
+      "from": "5pdey3k64v3c7vawrasja7h4os",
+      "to": "jva3y2ekvjoqecic5egfbadkhe",
+      "confidence": "declared",
+      "source": "terraform-state"
+    },
+    {
+      "key": "depends_on|7cxm6acsjafbyvgfzg2zshi4os|jva3y2ekvjoqecic5egfbadkhe",
+      "type": "depends_on",
+      "from": "7cxm6acsjafbyvgfzg2zshi4os",
+      "to": "jva3y2ekvjoqecic5egfbadkhe",
+      "confidence": "declared",
+      "source": "terraform-state"
+    },
+    {
+      "key": "depends_on|7sbe6a3xpbdmpghhvuc7k7enwc|jva3y2ekvjoqecic5egfbadkhe",
+      "type": "depends_on",
+      "from": "7sbe6a3xpbdmpghhvuc7k7enwc",
+      "to": "jva3y2ekvjoqecic5egfbadkhe",
+      "confidence": "declared",
+      "source": "terraform-state"
+    },
+    {
+      "key": "depends_on|ajjeuhio6ag4b5owvhxikefpio|vi2q5d4kjdi4lmiugafqdk7ksu",
+      "type": "depends_on",
+      "from": "ajjeuhio6ag4b5owvhxikefpio",
+      "to": "vi2q5d4kjdi4lmiugafqdk7ksu",
+      "confidence": "declared",
+      "source": "terraform-state"
+    },
+    {
+      "key": "depends_on|ateupfojzvikcchrw5ur4z4szl|io6dci2zyluiadthnrdunqxh4n",
+      "type": "depends_on",
+      "from": "ateupfojzvikcchrw5ur4z4szl",
+      "to": "io6dci2zyluiadthnrdunqxh4n",
+      "confidence": "declared",
+      "source": "terraform-state"
+    },
+    {
+      "key": "depends_on|btslbitdtmx6rkos3775qusbvq|jva3y2ekvjoqecic5egfbadkhe",
+      "type": "depends_on",
+      "from": "btslbitdtmx6rkos3775qusbvq",
+      "to": "jva3y2ekvjoqecic5egfbadkhe",
+      "confidence": "declared",
+      "source": "terraform-state"
+    },
+    {
+      "key": "depends_on|dgzjomtdu4xtxgxg6lobnrrnxb|56xwt72zfs34p4n2viqu3njff2",
+      "type": "depends_on",
+      "from": "dgzjomtdu4xtxgxg6lobnrrnxb",
+      "to": "56xwt72zfs34p4n2viqu3njff2",
+      "confidence": "declared",
+      "source": "terraform-state"
+    },
+    {
+      "key": "depends_on|gantrwhuy3nwhceml6eaubi3vb|amfrekq3tpoctzmcagdk3sqlnz",
+      "type": "depends_on",
+      "from": "gantrwhuy3nwhceml6eaubi3vb",
+      "to": "amfrekq3tpoctzmcagdk3sqlnz",
+      "confidence": "declared",
+      "source": "terraform-state"
+    },
+    {
+      "key": "depends_on|j7ud2jntkaudwcsyx2cvv3viif|56xwt72zfs34p4n2viqu3njff2",
+      "type": "depends_on",
+      "from": "j7ud2jntkaudwcsyx2cvv3viif",
+      "to": "56xwt72zfs34p4n2viqu3njff2",
+      "confidence": "declared",
+      "source": "terraform-state"
+    },
+    {
+      "key": "depends_on|jbw2f6uqkdf7aypmr7payd4aat|vi2q5d4kjdi4lmiugafqdk7ksu",
+      "type": "depends_on",
+      "from": "jbw2f6uqkdf7aypmr7payd4aat",
+      "to": "vi2q5d4kjdi4lmiugafqdk7ksu",
+      "confidence": "declared",
+      "source": "terraform-state"
+    },
+    {
+      "key": "depends_on|lhmhoou474hgz5jnmvp6b4yvwf|56xwt72zfs34p4n2viqu3njff2",
+      "type": "depends_on",
+      "from": "lhmhoou474hgz5jnmvp6b4yvwf",
+      "to": "56xwt72zfs34p4n2viqu3njff2",
+      "confidence": "declared",
+      "source": "terraform-state"
+    },
+    {
+      "key": "depends_on|mnzppczjthrnnjtqj25hgus2tn|6fjjgonjleh46x5eat6q53urdb",
+      "type": "depends_on",
+      "from": "mnzppczjthrnnjtqj25hgus2tn",
+      "to": "6fjjgonjleh46x5eat6q53urdb",
+      "confidence": "declared",
+      "source": "terraform-state"
+    },
+    {
+      "key": "depends_on|ndbpt24dxf7o7igrbxwvnovzxc|vi2q5d4kjdi4lmiugafqdk7ksu",
+      "type": "depends_on",
+      "from": "ndbpt24dxf7o7igrbxwvnovzxc",
+      "to": "vi2q5d4kjdi4lmiugafqdk7ksu",
+      "confidence": "declared",
+      "source": "terraform-state"
+    },
+    {
+      "key": "depends_on|nx3xkbtbzexrgc75uyk5ouxneq|bvhrmno76hqjjg5r5xrjhe4xud",
+      "type": "depends_on",
+      "from": "nx3xkbtbzexrgc75uyk5ouxneq",
+      "to": "bvhrmno76hqjjg5r5xrjhe4xud",
+      "confidence": "declared",
+      "source": "terraform-state"
+    },
+    {
+      "key": "depends_on|nzep7c2zs57mzpsdokhqdegthl|jva3y2ekvjoqecic5egfbadkhe",
+      "type": "depends_on",
+      "from": "nzep7c2zs57mzpsdokhqdegthl",
+      "to": "jva3y2ekvjoqecic5egfbadkhe",
+      "confidence": "declared",
+      "source": "terraform-state"
+    },
+    {
+      "key": "depends_on|qitxtl4ixpa677qaxpz3blzcih|m64uf2kphunvwwn55fg6ofj4af",
+      "type": "depends_on",
+      "from": "qitxtl4ixpa677qaxpz3blzcih",
+      "to": "m64uf2kphunvwwn55fg6ofj4af",
+      "confidence": "declared",
+      "source": "terraform-state"
+    },
+    {
+      "key": "depends_on|tjs4wpggencbjonf5suh4zi45y|bzi63f3ezksezj6jmdli4isjt7",
+      "type": "depends_on",
+      "from": "tjs4wpggencbjonf5suh4zi45y",
+      "to": "bzi63f3ezksezj6jmdli4isjt7",
+      "confidence": "declared",
+      "source": "terraform-state"
+    },
+    {
+      "key": "depends_on|tumg2u2m4aaefwmwsubh2b3p7b|rtydfssryz3qg3kc23fa4m3dme",
+      "type": "depends_on",
+      "from": "tumg2u2m4aaefwmwsubh2b3p7b",
+      "to": "rtydfssryz3qg3kc23fa4m3dme",
+      "confidence": "declared",
+      "source": "terraform-state"
+    },
+    {
+      "key": "depends_on|xmfkaefg7ilgdlss22t63zpg7j|5h36vhfqu6molq4lwimzzhc2j6",
+      "type": "depends_on",
+      "from": "xmfkaefg7ilgdlss22t63zpg7j",
+      "to": "5h36vhfqu6molq4lwimzzhc2j6",
+      "confidence": "declared",
+      "source": "terraform-state"
+    },
+    {
+      "key": "depends_on|xzqn6cedznulia5thrqssyylyi|jva3y2ekvjoqecic5egfbadkhe",
+      "type": "depends_on",
+      "from": "xzqn6cedznulia5thrqssyylyi",
+      "to": "jva3y2ekvjoqecic5egfbadkhe",
+      "confidence": "declared",
+      "source": "terraform-state"
+    },
+    {
+      "key": "routes_to|26rxeclgj26tmdmr4wfetzbcc6|ye6sdrs5smjwlqvitfkckpmk6k",
+      "type": "routes_to",
+      "from": "26rxeclgj26tmdmr4wfetzbcc6",
+      "to": "ye6sdrs5smjwlqvitfkckpmk6k",
+      "confidence": "declared",
+      "source": "terraform-state",
+      "attrs": {
+        "port": 8080
+      }
+    },
+    {
+      "key": "routes_to|2z6owtsthwpfuawqzwk76ivq3o|26rxeclgj26tmdmr4wfetzbcc6",
+      "type": "routes_to",
+      "from": "2z6owtsthwpfuawqzwk76ivq3o",
+      "to": "26rxeclgj26tmdmr4wfetzbcc6",
+      "confidence": "declared",
+      "source": "terraform-state"
+    },
+    {
+      "key": "routes_to|6hewkw4q7dpapz2ssxgzejg5cn|s4oyuzhwoidsl3lax2dozihagq",
+      "type": "routes_to",
+      "from": "6hewkw4q7dpapz2ssxgzejg5cn",
+      "to": "s4oyuzhwoidsl3lax2dozihagq",
+      "confidence": "declared",
+      "source": "terraform-state"
+    },
+    {
+      "key": "routes_to|75tt55uyhnn7pfu2xvx4l3ly24|laok2s5k775dgfwwf2ghvc6g3x",
+      "type": "routes_to",
+      "from": "75tt55uyhnn7pfu2xvx4l3ly24",
+      "to": "laok2s5k775dgfwwf2ghvc6g3x",
+      "confidence": "declared",
+      "source": "terraform-state",
+      "attrs": {
+        "port": 8080
+      }
+    },
+    {
+      "key": "routes_to|ateupfojzvikcchrw5ur4z4szl|ugdlyaag6zi3u4vvdvvpypl4rl",
+      "type": "routes_to",
+      "from": "ateupfojzvikcchrw5ur4z4szl",
+      "to": "ugdlyaag6zi3u4vvdvvpypl4rl",
+      "confidence": "declared",
+      "source": "terraform-state"
+    },
+    {
+      "key": "routes_to|gantrwhuy3nwhceml6eaubi3vb|75tt55uyhnn7pfu2xvx4l3ly24",
+      "type": "routes_to",
+      "from": "gantrwhuy3nwhceml6eaubi3vb",
+      "to": "75tt55uyhnn7pfu2xvx4l3ly24",
+      "confidence": "declared",
+      "source": "terraform-state"
+    },
+    {
+      "key": "routes_to|k7clyke3ckgork5erigexxgozf|lpylzuctg7hiipilu7d6pepvyx",
+      "type": "routes_to",
+      "from": "k7clyke3ckgork5erigexxgozf",
+      "to": "lpylzuctg7hiipilu7d6pepvyx",
+      "confidence": "declared",
+      "source": "terraform-state",
+      "attrs": {
+        "port": 8080
+      }
+    },
+    {
+      "key": "routes_to|larxk4kphrhqzrexxt5l6fnqbw|sjrcowvgcmkyrt4hpqsniydntt",
+      "type": "routes_to",
+      "from": "larxk4kphrhqzrexxt5l6fnqbw",
+      "to": "sjrcowvgcmkyrt4hpqsniydntt",
+      "confidence": "declared",
+      "source": "terraform-state",
+      "attrs": {
+        "port": 8080
+      }
+    },
+    {
+      "key": "routes_to|mnzppczjthrnnjtqj25hgus2tn|rzkoigcewgab6u7iol7nrf5ucy",
+      "type": "routes_to",
+      "from": "mnzppczjthrnnjtqj25hgus2tn",
+      "to": "rzkoigcewgab6u7iol7nrf5ucy",
+      "confidence": "declared",
+      "source": "terraform-state"
+    },
+    {
+      "key": "routes_to|qitxtl4ixpa677qaxpz3blzcih|larxk4kphrhqzrexxt5l6fnqbw",
+      "type": "routes_to",
+      "from": "qitxtl4ixpa677qaxpz3blzcih",
+      "to": "larxk4kphrhqzrexxt5l6fnqbw",
+      "confidence": "declared",
+      "source": "terraform-state"
+    },
+    {
+      "key": "routes_to|rzkoigcewgab6u7iol7nrf5ucy|bmk2gc7pix7wg6ae25wmomyci6",
+      "type": "routes_to",
+      "from": "rzkoigcewgab6u7iol7nrf5ucy",
+      "to": "bmk2gc7pix7wg6ae25wmomyci6",
+      "confidence": "declared",
+      "source": "terraform-state",
+      "attrs": {
+        "port": 8080
+      }
+    },
+    {
+      "key": "routes_to|s4oyuzhwoidsl3lax2dozihagq|larxk4kphrhqzrexxt5l6fnqbw",
+      "type": "routes_to",
+      "from": "s4oyuzhwoidsl3lax2dozihagq",
+      "to": "larxk4kphrhqzrexxt5l6fnqbw",
+      "confidence": "declared",
+      "source": "terraform-state"
+    },
+    {
+      "key": "routes_to|ugdlyaag6zi3u4vvdvvpypl4rl|gujiimnhib5qx36kxmvfa6guov",
+      "type": "routes_to",
+      "from": "ugdlyaag6zi3u4vvdvvpypl4rl",
+      "to": "gujiimnhib5qx36kxmvfa6guov",
+      "confidence": "declared",
+      "source": "terraform-state",
+      "attrs": {
+        "port": 8080
+      }
+    },
+    {
+      "key": "routes_to|xmfkaefg7ilgdlss22t63zpg7j|k7clyke3ckgork5erigexxgozf",
+      "type": "routes_to",
+      "from": "xmfkaefg7ilgdlss22t63zpg7j",
+      "to": "k7clyke3ckgork5erigexxgozf",
+      "confidence": "declared",
+      "source": "terraform-state"
+    },
+    {
+      "key": "secured_by|54jeq7svtgvfbj4ialdzwa3e4f|tyr75lqdc3pl6mra5mgohgzeb5",
+      "type": "secured_by",
+      "from": "54jeq7svtgvfbj4ialdzwa3e4f",
+      "to": "tyr75lqdc3pl6mra5mgohgzeb5",
+      "confidence": "declared",
+      "source": "terraform-state"
+    },
+    {
+      "key": "secured_by|56xwt72zfs34p4n2viqu3njff2|mddukkh2542in4usw736g53dkx",
+      "type": "secured_by",
+      "from": "56xwt72zfs34p4n2viqu3njff2",
+      "to": "mddukkh2542in4usw736g53dkx",
+      "confidence": "declared",
+      "source": "terraform-state"
+    },
+    {
+      "key": "secured_by|5bxsccjfg7jci6u36cy3b5rf6v|ghryzbxeddjabhpwqc5u7ptmt7",
+      "type": "secured_by",
+      "from": "5bxsccjfg7jci6u36cy3b5rf6v",
+      "to": "ghryzbxeddjabhpwqc5u7ptmt7",
+      "confidence": "declared",
+      "source": "terraform-state"
+    },
+    {
+      "key": "secured_by|5h36vhfqu6molq4lwimzzhc2j6|ghryzbxeddjabhpwqc5u7ptmt7",
+      "type": "secured_by",
+      "from": "5h36vhfqu6molq4lwimzzhc2j6",
+      "to": "ghryzbxeddjabhpwqc5u7ptmt7",
+      "confidence": "declared",
+      "source": "terraform-state"
+    },
+    {
+      "key": "secured_by|6fjjgonjleh46x5eat6q53urdb|ghryzbxeddjabhpwqc5u7ptmt7",
+      "type": "secured_by",
+      "from": "6fjjgonjleh46x5eat6q53urdb",
+      "to": "ghryzbxeddjabhpwqc5u7ptmt7",
+      "confidence": "declared",
+      "source": "terraform-state"
+    },
+    {
+      "key": "secured_by|6hewkw4q7dpapz2ssxgzejg5cn|cnmgrzp7mhazyuzwi27zbscaa4",
+      "type": "secured_by",
+      "from": "6hewkw4q7dpapz2ssxgzejg5cn",
+      "to": "cnmgrzp7mhazyuzwi27zbscaa4",
+      "confidence": "declared",
+      "source": "terraform-state"
+    },
+    {
+      "key": "secured_by|ajjeuhio6ag4b5owvhxikefpio|tyr75lqdc3pl6mra5mgohgzeb5",
+      "type": "secured_by",
+      "from": "ajjeuhio6ag4b5owvhxikefpio",
+      "to": "tyr75lqdc3pl6mra5mgohgzeb5",
+      "confidence": "declared",
+      "source": "terraform-state"
+    },
+    {
+      "key": "secured_by|amfrekq3tpoctzmcagdk3sqlnz|ghryzbxeddjabhpwqc5u7ptmt7",
+      "type": "secured_by",
+      "from": "amfrekq3tpoctzmcagdk3sqlnz",
+      "to": "ghryzbxeddjabhpwqc5u7ptmt7",
+      "confidence": "declared",
+      "source": "terraform-state"
+    },
+    {
+      "key": "secured_by|b2s2zhhuccdg7boklyacflnoaz|ghryzbxeddjabhpwqc5u7ptmt7",
+      "type": "secured_by",
+      "from": "b2s2zhhuccdg7boklyacflnoaz",
+      "to": "ghryzbxeddjabhpwqc5u7ptmt7",
+      "confidence": "declared",
+      "source": "terraform-state"
+    },
+    {
+      "key": "secured_by|bmk2gc7pix7wg6ae25wmomyci6|ghryzbxeddjabhpwqc5u7ptmt7",
+      "type": "secured_by",
+      "from": "bmk2gc7pix7wg6ae25wmomyci6",
+      "to": "ghryzbxeddjabhpwqc5u7ptmt7",
+      "confidence": "declared",
+      "source": "terraform-state"
+    },
+    {
+      "key": "secured_by|bphashsdsjh63mm3fwupnrljvg|afgiuoc2ymci5g4pas2aztq7vx",
+      "type": "secured_by",
+      "from": "bphashsdsjh63mm3fwupnrljvg",
+      "to": "afgiuoc2ymci5g4pas2aztq7vx",
+      "confidence": "declared",
+      "source": "terraform-state"
+    },
+    {
+      "key": "secured_by|dgzjomtdu4xtxgxg6lobnrrnxb|mddukkh2542in4usw736g53dkx",
+      "type": "secured_by",
+      "from": "dgzjomtdu4xtxgxg6lobnrrnxb",
+      "to": "mddukkh2542in4usw736g53dkx",
+      "confidence": "declared",
+      "source": "terraform-state"
+    },
+    {
+      "key": "secured_by|ghryzbxeddjabhpwqc5u7ptmt7|cnmgrzp7mhazyuzwi27zbscaa4",
+      "type": "secured_by",
+      "from": "ghryzbxeddjabhpwqc5u7ptmt7",
+      "to": "cnmgrzp7mhazyuzwi27zbscaa4",
+      "confidence": "declared",
+      "source": "terraform-state",
+      "attrs": {
+        "port": 8080,
+        "protocol": "tcp",
+        "rule": "ingress"
+      }
+    },
+    {
+      "key": "secured_by|gujiimnhib5qx36kxmvfa6guov|ghryzbxeddjabhpwqc5u7ptmt7",
+      "type": "secured_by",
+      "from": "gujiimnhib5qx36kxmvfa6guov",
+      "to": "ghryzbxeddjabhpwqc5u7ptmt7",
+      "confidence": "declared",
+      "source": "terraform-state"
+    },
+    {
+      "key": "secured_by|i2fpxh6doo47osbgsdhpjbh4iy|ghryzbxeddjabhpwqc5u7ptmt7",
+      "type": "secured_by",
+      "from": "i2fpxh6doo47osbgsdhpjbh4iy",
+      "to": "ghryzbxeddjabhpwqc5u7ptmt7",
+      "confidence": "declared",
+      "source": "terraform-state"
+    },
+    {
+      "key": "secured_by|io6dci2zyluiadthnrdunqxh4n|ghryzbxeddjabhpwqc5u7ptmt7",
+      "type": "secured_by",
+      "from": "io6dci2zyluiadthnrdunqxh4n",
+      "to": "ghryzbxeddjabhpwqc5u7ptmt7",
+      "confidence": "declared",
+      "source": "terraform-state"
+    },
+    {
+      "key": "secured_by|j7ud2jntkaudwcsyx2cvv3viif|mddukkh2542in4usw736g53dkx",
+      "type": "secured_by",
+      "from": "j7ud2jntkaudwcsyx2cvv3viif",
+      "to": "mddukkh2542in4usw736g53dkx",
+      "confidence": "declared",
+      "source": "terraform-state"
+    },
+    {
+      "key": "secured_by|jbw2f6uqkdf7aypmr7payd4aat|tyr75lqdc3pl6mra5mgohgzeb5",
+      "type": "secured_by",
+      "from": "jbw2f6uqkdf7aypmr7payd4aat",
+      "to": "tyr75lqdc3pl6mra5mgohgzeb5",
+      "confidence": "declared",
+      "source": "terraform-state"
+    },
+    {
+      "key": "secured_by|k76gry5yo3dypkaslxdmeffo2m|ghryzbxeddjabhpwqc5u7ptmt7",
+      "type": "secured_by",
+      "from": "k76gry5yo3dypkaslxdmeffo2m",
+      "to": "ghryzbxeddjabhpwqc5u7ptmt7",
+      "confidence": "declared",
+      "source": "terraform-state"
+    },
+    {
+      "key": "secured_by|laok2s5k775dgfwwf2ghvc6g3x|ghryzbxeddjabhpwqc5u7ptmt7",
+      "type": "secured_by",
+      "from": "laok2s5k775dgfwwf2ghvc6g3x",
+      "to": "ghryzbxeddjabhpwqc5u7ptmt7",
+      "confidence": "declared",
+      "source": "terraform-state"
+    },
+    {
+      "key": "secured_by|lhmhoou474hgz5jnmvp6b4yvwf|mddukkh2542in4usw736g53dkx",
+      "type": "secured_by",
+      "from": "lhmhoou474hgz5jnmvp6b4yvwf",
+      "to": "mddukkh2542in4usw736g53dkx",
+      "confidence": "declared",
+      "source": "terraform-state"
+    },
+    {
+      "key": "secured_by|lpylzuctg7hiipilu7d6pepvyx|ghryzbxeddjabhpwqc5u7ptmt7",
+      "type": "secured_by",
+      "from": "lpylzuctg7hiipilu7d6pepvyx",
+      "to": "ghryzbxeddjabhpwqc5u7ptmt7",
+      "confidence": "declared",
+      "source": "terraform-state"
+    },
+    {
+      "key": "secured_by|m64uf2kphunvwwn55fg6ofj4af|ghryzbxeddjabhpwqc5u7ptmt7",
+      "type": "secured_by",
+      "from": "m64uf2kphunvwwn55fg6ofj4af",
+      "to": "ghryzbxeddjabhpwqc5u7ptmt7",
+      "confidence": "declared",
+      "source": "terraform-state"
+    },
+    {
+      "key": "secured_by|mddukkh2542in4usw736g53dkx|ghryzbxeddjabhpwqc5u7ptmt7",
+      "type": "secured_by",
+      "from": "mddukkh2542in4usw736g53dkx",
+      "to": "ghryzbxeddjabhpwqc5u7ptmt7",
+      "confidence": "declared",
+      "source": "terraform-state",
+      "attrs": {
+        "port": 6379,
+        "protocol": "tcp",
+        "rule": "ingress"
+      }
+    },
+    {
+      "key": "secured_by|ndbpt24dxf7o7igrbxwvnovzxc|tyr75lqdc3pl6mra5mgohgzeb5",
+      "type": "secured_by",
+      "from": "ndbpt24dxf7o7igrbxwvnovzxc",
+      "to": "tyr75lqdc3pl6mra5mgohgzeb5",
+      "confidence": "declared",
+      "source": "terraform-state"
+    },
+    {
+      "key": "secured_by|ohaf62vq7dmdfjxtdr5c73mcsv|tnnvr5qfxipzzez7dmmtvva3tv",
+      "type": "secured_by",
+      "from": "ohaf62vq7dmdfjxtdr5c73mcsv",
+      "to": "tnnvr5qfxipzzez7dmmtvva3tv",
+      "confidence": "declared",
+      "source": "terraform-state"
+    },
+    {
+      "key": "secured_by|p7gd3mc4zg4xut3igz7xod2le4|tyr75lqdc3pl6mra5mgohgzeb5",
+      "type": "secured_by",
+      "from": "p7gd3mc4zg4xut3igz7xod2le4",
+      "to": "tyr75lqdc3pl6mra5mgohgzeb5",
+      "confidence": "declared",
+      "source": "terraform-state"
+    },
+    {
+      "key": "secured_by|qktkmz7abmaj4yvtk76gnrv4im|ghryzbxeddjabhpwqc5u7ptmt7",
+      "type": "secured_by",
+      "from": "qktkmz7abmaj4yvtk76gnrv4im",
+      "to": "ghryzbxeddjabhpwqc5u7ptmt7",
+      "confidence": "declared",
+      "source": "terraform-state"
+    },
+    {
+      "key": "secured_by|sjrcowvgcmkyrt4hpqsniydntt|ghryzbxeddjabhpwqc5u7ptmt7",
+      "type": "secured_by",
+      "from": "sjrcowvgcmkyrt4hpqsniydntt",
+      "to": "ghryzbxeddjabhpwqc5u7ptmt7",
+      "confidence": "declared",
+      "source": "terraform-state"
+    },
+    {
+      "key": "secured_by|tdotksdza7cq6bi2y7ntg4dyss|afgiuoc2ymci5g4pas2aztq7vx",
+      "type": "secured_by",
+      "from": "tdotksdza7cq6bi2y7ntg4dyss",
+      "to": "afgiuoc2ymci5g4pas2aztq7vx",
+      "confidence": "declared",
+      "source": "terraform-state"
+    },
+    {
+      "key": "secured_by|tnnvr5qfxipzzez7dmmtvva3tv|ghryzbxeddjabhpwqc5u7ptmt7",
+      "type": "secured_by",
+      "from": "tnnvr5qfxipzzez7dmmtvva3tv",
+      "to": "ghryzbxeddjabhpwqc5u7ptmt7",
+      "confidence": "declared",
+      "source": "terraform-state",
+      "attrs": {
+        "port": 5432,
+        "protocol": "tcp",
+        "rule": "ingress"
+      }
+    },
+    {
+      "key": "secured_by|tyr75lqdc3pl6mra5mgohgzeb5|ghryzbxeddjabhpwqc5u7ptmt7",
+      "type": "secured_by",
+      "from": "tyr75lqdc3pl6mra5mgohgzeb5",
+      "to": "ghryzbxeddjabhpwqc5u7ptmt7",
+      "confidence": "declared",
+      "source": "terraform-state",
+      "attrs": {
+        "port": 10250,
+        "protocol": "tcp",
+        "rule": "ingress"
+      }
+    },
+    {
+      "key": "secured_by|vj33bj2d3ar5adbysj4woisz7n|ghryzbxeddjabhpwqc5u7ptmt7",
+      "type": "secured_by",
+      "from": "vj33bj2d3ar5adbysj4woisz7n",
+      "to": "ghryzbxeddjabhpwqc5u7ptmt7",
+      "confidence": "declared",
+      "source": "terraform-state"
+    },
+    {
+      "key": "secured_by|wr66poeszmuiie34pz2aqh3vza|afgiuoc2ymci5g4pas2aztq7vx",
+      "type": "secured_by",
+      "from": "wr66poeszmuiie34pz2aqh3vza",
+      "to": "afgiuoc2ymci5g4pas2aztq7vx",
+      "confidence": "declared",
+      "source": "terraform-state"
+    },
+    {
+      "key": "secured_by|wvfcrf7tkorhgt2pi6sr4fvcv4|afgiuoc2ymci5g4pas2aztq7vx",
+      "type": "secured_by",
+      "from": "wvfcrf7tkorhgt2pi6sr4fvcv4",
+      "to": "afgiuoc2ymci5g4pas2aztq7vx",
+      "confidence": "declared",
+      "source": "terraform-state"
+    },
+    {
+      "key": "secured_by|ye6sdrs5smjwlqvitfkckpmk6k|ghryzbxeddjabhpwqc5u7ptmt7",
+      "type": "secured_by",
+      "from": "ye6sdrs5smjwlqvitfkckpmk6k",
+      "to": "ghryzbxeddjabhpwqc5u7ptmt7",
+      "confidence": "declared",
+      "source": "terraform-state"
+    },
+    {
+      "key": "secured_by|yj3flrq4qiga7qdvv6dkcvczjp|ghryzbxeddjabhpwqc5u7ptmt7",
+      "type": "secured_by",
+      "from": "yj3flrq4qiga7qdvv6dkcvczjp",
+      "to": "ghryzbxeddjabhpwqc5u7ptmt7",
+      "confidence": "declared",
+      "source": "terraform-state"
+    },
+    {
+      "key": "secured_by|zar73wxtdyi4dp7a7ouarb26bm|tnnvr5qfxipzzez7dmmtvva3tv",
+      "type": "secured_by",
+      "from": "zar73wxtdyi4dp7a7ouarb26bm",
+      "to": "tnnvr5qfxipzzez7dmmtvva3tv",
+      "confidence": "declared",
+      "source": "terraform-state"
+    }
+  ],
+  "stats": {
+    "resources": 114,
+    "relationships": 74,
+    "byKind": {
+      "bucket": 7,
+      "cache": 4,
+      "cdn": 2,
+      "container_cluster": 1,
+      "database": 6,
+      "dns_record": 6,
+      "dns_zone": 1,
+      "function": 6,
+      "iam_user": 1,
+      "instance": 18,
+      "instance_group": 6,
+      "internet_gateway": 1,
+      "ip_address": 3,
+      "load_balancer": 2,
+      "nat_gateway": 3,
+      "network": 2,
+      "node_pool": 2,
+      "queue": 8,
+      "security_group": 7,
+      "stream": 1,
+      "subnet": 8,
+      "target_group": 7,
+      "unknown": 7,
+      "volume": 5
+    }
+  }
+}

@@ -1,0 +1,557 @@
+{
+  "schema": "cloudmap.snapshot/v1",
+  "id": "dfcceff1a3257172664b28d36b7bc06fb1a03ca81caa4d207f6bd07de20c3495",
+  "takenAt": "2026-09-01T08:00:00.000Z",
+  "kind": "live",
+  "scopes": [
+    {
+      "provider": "kubernetes",
+      "externalId": "6f1d2c3b-4a5e-4f60-8b7c-9d0e1f2a3b4c",
+      "name": "shop-eu",
+      "platform": "eks"
+    }
+  ],
+  "coverage": [
+    {
+      "provider": "kubernetes",
+      "service": "core",
+      "status": "ok",
+      "rows": 5
+    },
+    {
+      "provider": "kubernetes",
+      "service": "apps",
+      "status": "ok",
+      "rows": 2
+    },
+    {
+      "provider": "kubernetes",
+      "service": "networking.k8s.io",
+      "status": "ok",
+      "rows": 1
+    }
+  ],
+  "resources": [
+    {
+      "id": "qohcc5ii7ucn3kjvfho7fhqgzi",
+      "urn": "cm:kubernetes:6f1d2c3b-4a5e-4f60-8b7c-9d0e1f2a3b4c:global:cm::Cluster:shop-eu",
+      "nativeId": "6f1d2c3b-4a5e-4f60-8b7c-9d0e1f2a3b4c",
+      "akas": [
+        "arn:aws:eks:eu-west-1:123456789012:cluster/shop-eu"
+      ],
+      "provider": "kubernetes",
+      "type": "cm::Cluster",
+      "kind": "container_cluster",
+      "category": "compute",
+      "service": "cm",
+      "name": "shop-eu",
+      "scope": {
+        "provider": "kubernetes",
+        "account": "6f1d2c3b-4a5e-4f60-8b7c-9d0e1f2a3b4c"
+      },
+      "parentId": null,
+      "state": "running",
+      "tags": {},
+      "exposure": "none",
+      "raw": {
+        "version": "v1.31.2",
+        "platform": "linux/arm64"
+      },
+      "rawHash": "18aaa37a0918deac0d761e13b41b2770f66464b068a35768263bdde664ed303f",
+      "provenance": {
+        "source": "k8s-api",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "5wde6ws5bnqphxdklgjqlu6zdk",
+      "urn": "cm:kubernetes:6f1d2c3b-4a5e-4f60-8b7c-9d0e1f2a3b4c:global:v1/Namespace:shop",
+      "nativeId": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+      "akas": [],
+      "provider": "kubernetes",
+      "type": "v1/Namespace",
+      "kind": "k8s_namespace",
+      "category": "management",
+      "service": "core",
+      "name": "shop",
+      "scope": {
+        "provider": "kubernetes",
+        "account": "6f1d2c3b-4a5e-4f60-8b7c-9d0e1f2a3b4c"
+      },
+      "parentId": "qohcc5ii7ucn3kjvfho7fhqgzi",
+      "state": "running",
+      "stateRaw": "Active",
+      "tags": {
+        "team": "checkout"
+      },
+      "exposure": "none",
+      "raw": {
+        "metadata": {
+          "name": "shop",
+          "labels": {
+            "team": "checkout"
+          }
+        },
+        "status": {
+          "phase": "Active"
+        }
+      },
+      "rawHash": "eb144e7407b6505f3b0acbf86c6e97fb45a68450fc51450b2c188e3e949468c4",
+      "provenance": {
+        "source": "k8s-api",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "ibdd6keoqe4nudyenaeapydqg4",
+      "urn": "cm:kubernetes:6f1d2c3b-4a5e-4f60-8b7c-9d0e1f2a3b4c:global:v1/Node:ip-10-0-1-10.eu-west-1.compute.internal",
+      "nativeId": "b2c3d4e5-f6a7-4b8c-9d0e-1f2a3b4c5d6e",
+      "akas": [
+        "aws:///eu-west-1a/i-0abc123def456789a",
+        "i-0abc123def456789a",
+        "10.0.1.10"
+      ],
+      "provider": "kubernetes",
+      "type": "v1/Node",
+      "kind": "k8s_node",
+      "category": "compute",
+      "service": "core",
+      "name": "ip-10-0-1-10.eu-west-1.compute.internal",
+      "scope": {
+        "provider": "kubernetes",
+        "account": "6f1d2c3b-4a5e-4f60-8b7c-9d0e1f2a3b4c",
+        "zone": "eu-west-1a"
+      },
+      "parentId": "qohcc5ii7ucn3kjvfho7fhqgzi",
+      "state": "running",
+      "stateRaw": "Ready",
+      "tags": {
+        "topology.kubernetes.io/zone": "eu-west-1a",
+        "eks.amazonaws.com/nodegroup": "general"
+      },
+      "network": {
+        "privateIps": [
+          "10.0.1.10"
+        ],
+        "publicIps": [],
+        "dnsNames": [
+          "ip-10-0-1-10.eu-west-1.compute.internal"
+        ]
+      },
+      "exposure": "none",
+      "size": {
+        "cpu": 2,
+        "memoryMb": 3968
+      },
+      "raw": {
+        "spec": {
+          "providerID": "aws:///eu-west-1a/i-0abc123def456789a"
+        },
+        "status": {
+          "nodeInfo": {
+            "kubeletVersion": "v1.31.2",
+            "osImage": "Bottlerocket OS 1.26.1"
+          },
+          "conditions": [
+            {
+              "type": "Ready",
+              "status": "True"
+            }
+          ]
+        }
+      },
+      "rawHash": "5977c040d93b3699fc7db1f687d75caaaab0f059620891fbd636bc66e04c3aa7",
+      "provenance": {
+        "source": "k8s-api",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "5ux6aczj2gf3d5ijf4dropvlm6",
+      "urn": "cm:kubernetes:6f1d2c3b-4a5e-4f60-8b7c-9d0e1f2a3b4c:global:apps/v1/Deployment:shop/web",
+      "nativeId": "1b2c3d4e-5f60-4718-9a2b-3c4d5e6f7a8b",
+      "akas": [],
+      "provider": "kubernetes",
+      "type": "apps/v1/Deployment",
+      "kind": "k8s_workload",
+      "category": "compute",
+      "service": "apps",
+      "name": "web",
+      "scope": {
+        "provider": "kubernetes",
+        "account": "6f1d2c3b-4a5e-4f60-8b7c-9d0e1f2a3b4c"
+      },
+      "parentId": "5wde6ws5bnqphxdklgjqlu6zdk",
+      "state": "running",
+      "stateRaw": "Available",
+      "tags": {
+        "app.kubernetes.io/name": "web",
+        "app.kubernetes.io/part-of": "shop"
+      },
+      "exposure": "none",
+      "raw": {
+        "spec": {
+          "replicas": 1,
+          "selector": {
+            "matchLabels": {
+              "app": "web"
+            }
+          }
+        },
+        "status": {
+          "replicas": 1,
+          "readyReplicas": 1,
+          "availableReplicas": 1
+        }
+      },
+      "rawHash": "bba69ce8a463529bed742668b153679f2a6c1b67ede7a5e81e33e12026b81304",
+      "provenance": {
+        "source": "k8s-api",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "6xcpfphwhoilobxuvepd2sbrp5",
+      "urn": "cm:kubernetes:6f1d2c3b-4a5e-4f60-8b7c-9d0e1f2a3b4c:global:apps/v1/ReplicaSet:shop/web-7d9f8c6b5",
+      "nativeId": "2c3d4e5f-6a7b-4c8d-9e0f-1a2b3c4d5e6f",
+      "akas": [],
+      "provider": "kubernetes",
+      "type": "apps/v1/ReplicaSet",
+      "kind": "k8s_workload",
+      "category": "compute",
+      "service": "apps",
+      "name": "web-7d9f8c6b5",
+      "scope": {
+        "provider": "kubernetes",
+        "account": "6f1d2c3b-4a5e-4f60-8b7c-9d0e1f2a3b4c"
+      },
+      "parentId": "5ux6aczj2gf3d5ijf4dropvlm6",
+      "state": "running",
+      "tags": {
+        "app.kubernetes.io/name": "web",
+        "pod-template-hash": "7d9f8c6b5"
+      },
+      "exposure": "none",
+      "raw": {
+        "spec": {
+          "replicas": 1
+        },
+        "status": {
+          "replicas": 1,
+          "readyReplicas": 1
+        }
+      },
+      "rawHash": "4e3fb29f391fda85df32f9539caefc44b940b3f2b6c00099e81fd1d6248508b5",
+      "provenance": {
+        "source": "k8s-api",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "ea62cp2achibxr65m3zfjn5ug7",
+      "urn": "cm:kubernetes:6f1d2c3b-4a5e-4f60-8b7c-9d0e1f2a3b4c:global:v1/Pod:shop/web-7d9f8c6b5-x2k9q",
+      "nativeId": "3c4d5e6f-7a8b-4c9d-8e0f-1a2b3c4d5e6f",
+      "akas": [
+        "10.244.1.17"
+      ],
+      "provider": "kubernetes",
+      "type": "v1/Pod",
+      "kind": "k8s_pod",
+      "category": "compute",
+      "service": "core",
+      "name": "web-7d9f8c6b5-x2k9q",
+      "scope": {
+        "provider": "kubernetes",
+        "account": "6f1d2c3b-4a5e-4f60-8b7c-9d0e1f2a3b4c",
+        "zone": "eu-west-1a"
+      },
+      "parentId": "6xcpfphwhoilobxuvepd2sbrp5",
+      "state": "running",
+      "stateRaw": "Running",
+      "tags": {
+        "app.kubernetes.io/name": "web",
+        "pod-template-hash": "7d9f8c6b5"
+      },
+      "network": {
+        "privateIps": [
+          "10.244.1.17"
+        ],
+        "publicIps": [],
+        "dnsNames": [],
+        "ports": [
+          8080
+        ]
+      },
+      "exposure": "none",
+      "size": {
+        "cpu": 0.5,
+        "memoryMb": 512
+      },
+      "raw": {
+        "spec": {
+          "nodeName": "ip-10-0-1-10.eu-west-1.compute.internal",
+          "serviceAccountName": "web"
+        },
+        "status": {
+          "phase": "Running",
+          "podIP": "10.244.1.17",
+          "hostIP": "10.0.1.10"
+        }
+      },
+      "rawHash": "77a65a089caca926790a50406d9086f5778efcc0667796155c211ba677374809",
+      "provenance": {
+        "source": "k8s-api",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "e3g7yy3otcltpuk2ln26ieods3",
+      "urn": "cm:kubernetes:6f1d2c3b-4a5e-4f60-8b7c-9d0e1f2a3b4c:global:cm::Container:shop/web-7d9f8c6b5-x2k9q/web",
+      "nativeId": "3c4d5e6f-7a8b-4c9d-8e0f-1a2b3c4d5e6f/web",
+      "akas": [
+        "containerd://9f8e7d6c5b4a39281706f5e4d3c2b1a0f9e8d7c6b5a4938271605f4e3d2c1b0a"
+      ],
+      "provider": "kubernetes",
+      "type": "cm::Container",
+      "kind": "container",
+      "category": "compute",
+      "service": "cm",
+      "name": "web",
+      "scope": {
+        "provider": "kubernetes",
+        "account": "6f1d2c3b-4a5e-4f60-8b7c-9d0e1f2a3b4c"
+      },
+      "parentId": "ea62cp2achibxr65m3zfjn5ug7",
+      "state": "running",
+      "stateRaw": "running",
+      "tags": {},
+      "exposure": "none",
+      "size": {
+        "cpu": 0.5,
+        "memoryMb": 512
+      },
+      "raw": {
+        "image": "registry.example.com/shop/web:1.42.0",
+        "imageID": "registry.example.com/shop/web@sha256:5e2b1c9d8f7a6b5c4d3e2f1a0b9c8d7e6f5a4b3c2d1e0f9a8b7c6d5e4f3a2b1c",
+        "ports": [
+          {
+            "containerPort": 8080,
+            "protocol": "TCP"
+          }
+        ]
+      },
+      "rawHash": "a0ef01ca566ceeadcac78d949bdc5e7d9bb29de3c114bf90f75e981b78eccf73",
+      "provenance": {
+        "source": "k8s-api",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "tepugzzm7hkxvt7ub2le3oakbx",
+      "urn": "cm:kubernetes:6f1d2c3b-4a5e-4f60-8b7c-9d0e1f2a3b4c:global:v1/Service:shop/web",
+      "nativeId": "4d5e6f7a-8b9c-4d0e-9f1a-2b3c4d5e6f7a",
+      "akas": [
+        "10.96.12.34",
+        "web.shop.svc.cluster.local"
+      ],
+      "provider": "kubernetes",
+      "type": "v1/Service",
+      "kind": "k8s_service",
+      "category": "networking",
+      "service": "core",
+      "name": "web",
+      "scope": {
+        "provider": "kubernetes",
+        "account": "6f1d2c3b-4a5e-4f60-8b7c-9d0e1f2a3b4c"
+      },
+      "parentId": "5wde6ws5bnqphxdklgjqlu6zdk",
+      "state": "available",
+      "tags": {
+        "app.kubernetes.io/name": "web"
+      },
+      "network": {
+        "privateIps": [
+          "10.96.12.34"
+        ],
+        "publicIps": [],
+        "dnsNames": [
+          "web.shop.svc.cluster.local"
+        ],
+        "ports": [
+          80
+        ]
+      },
+      "exposure": "internal",
+      "raw": {
+        "spec": {
+          "type": "ClusterIP",
+          "clusterIP": "10.96.12.34",
+          "ports": [
+            {
+              "port": 80,
+              "targetPort": 8080,
+              "protocol": "TCP"
+            }
+          ],
+          "selector": {
+            "app": "web"
+          }
+        }
+      },
+      "rawHash": "8df1f32504e88307c7fb5a4897b25b2891a7503b8815cfb520c3775e724e011e",
+      "provenance": {
+        "source": "k8s-api",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "knu3pa4u4i4qtlmkblpqcflnrb",
+      "urn": "cm:kubernetes:6f1d2c3b-4a5e-4f60-8b7c-9d0e1f2a3b4c:global:networking.k8s.io/v1/Ingress:shop/web",
+      "nativeId": "5e6f7a8b-9c0d-4e1f-8a2b-3c4d5e6f7a8b",
+      "akas": [
+        "shop.example.com",
+        "k8s-shop-web-1a2b3c4d5e-123456789.eu-west-1.elb.amazonaws.com"
+      ],
+      "provider": "kubernetes",
+      "type": "networking.k8s.io/v1/Ingress",
+      "kind": "k8s_ingress",
+      "category": "networking",
+      "service": "networking",
+      "name": "web",
+      "scope": {
+        "provider": "kubernetes",
+        "account": "6f1d2c3b-4a5e-4f60-8b7c-9d0e1f2a3b4c"
+      },
+      "parentId": "5wde6ws5bnqphxdklgjqlu6zdk",
+      "state": "available",
+      "tags": {
+        "app.kubernetes.io/name": "web"
+      },
+      "network": {
+        "privateIps": [],
+        "publicIps": [],
+        "dnsNames": [
+          "shop.example.com"
+        ],
+        "ports": [
+          443
+        ]
+      },
+      "exposure": "public",
+      "raw": {
+        "spec": {
+          "ingressClassName": "alb",
+          "rules": [
+            {
+              "host": "shop.example.com",
+              "http": {
+                "paths": [
+                  {
+                    "path": "/",
+                    "backend": {
+                      "service": {
+                        "name": "web",
+                        "port": {
+                          "number": 80
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "status": {
+          "loadBalancer": {
+            "ingress": [
+              {
+                "hostname": "k8s-shop-web-1a2b3c4d5e-123456789.eu-west-1.elb.amazonaws.com"
+              }
+            ]
+          }
+        }
+      },
+      "rawHash": "a4092ed65e973d8c6049ee98ca6a2317017241faf2fd0568c0e7a138b3842ef0",
+      "provenance": {
+        "source": "k8s-api",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "key": "member_of|6xcpfphwhoilobxuvepd2sbrp5|5ux6aczj2gf3d5ijf4dropvlm6",
+      "type": "member_of",
+      "from": "6xcpfphwhoilobxuvepd2sbrp5",
+      "to": "5ux6aczj2gf3d5ijf4dropvlm6",
+      "confidence": "authoritative",
+      "source": "k8s-api"
+    },
+    {
+      "key": "member_of|ea62cp2achibxr65m3zfjn5ug7|6xcpfphwhoilobxuvepd2sbrp5",
+      "type": "member_of",
+      "from": "ea62cp2achibxr65m3zfjn5ug7",
+      "to": "6xcpfphwhoilobxuvepd2sbrp5",
+      "confidence": "authoritative",
+      "source": "k8s-api"
+    },
+    {
+      "key": "runs_on|ea62cp2achibxr65m3zfjn5ug7|ibdd6keoqe4nudyenaeapydqg4",
+      "type": "runs_on",
+      "from": "ea62cp2achibxr65m3zfjn5ug7",
+      "to": "ibdd6keoqe4nudyenaeapydqg4",
+      "confidence": "authoritative",
+      "source": "k8s-api"
+    },
+    {
+      "key": "routes_to|tepugzzm7hkxvt7ub2le3oakbx|ea62cp2achibxr65m3zfjn5ug7",
+      "type": "routes_to",
+      "from": "tepugzzm7hkxvt7ub2le3oakbx",
+      "to": "ea62cp2achibxr65m3zfjn5ug7",
+      "confidence": "authoritative",
+      "source": "k8s-api",
+      "attrs": {
+        "port": 8080,
+        "protocol": "TCP"
+      }
+    },
+    {
+      "key": "routes_to|knu3pa4u4i4qtlmkblpqcflnrb|tepugzzm7hkxvt7ub2le3oakbx",
+      "type": "routes_to",
+      "from": "knu3pa4u4i4qtlmkblpqcflnrb",
+      "to": "tepugzzm7hkxvt7ub2le3oakbx",
+      "confidence": "authoritative",
+      "source": "k8s-api",
+      "attrs": {
+        "port": 80,
+        "path": "/"
+      }
+    },
+    {
+      "key": "exposes|knu3pa4u4i4qtlmkblpqcflnrb|5ux6aczj2gf3d5ijf4dropvlm6",
+      "type": "exposes",
+      "from": "knu3pa4u4i4qtlmkblpqcflnrb",
+      "to": "5ux6aczj2gf3d5ijf4dropvlm6",
+      "confidence": "inferred",
+      "source": "k8s-api",
+      "attrs": {
+        "rule": "ingress→service selector→workload"
+      }
+    }
+  ],
+  "stats": {
+    "resources": 9,
+    "relationships": 6,
+    "byKind": {
+      "container": 1,
+      "container_cluster": 1,
+      "k8s_ingress": 1,
+      "k8s_namespace": 1,
+      "k8s_node": 1,
+      "k8s_pod": 1,
+      "k8s_service": 1,
+      "k8s_workload": 2
+    }
+  }
+}

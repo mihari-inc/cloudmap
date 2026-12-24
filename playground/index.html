@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>cloudmap playground — drop a Terraform state, get a diagram</title>
+    <meta
+      name="description"
+      content="Drop a terraform.tfstate, a terraform show -json plan or a cloudmap blueprint and get a diagram. The file never leaves your browser."
+    />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231f6f5c'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="masthead">
+        <h1>Drop a file. Get a diagram.</h1>
+        <p class="lede">
+          A <code>terraform.tfstate</code>, a <code>terraform show -json</code> plan or a
+          <code>.blueprint.json</code>. Everything below runs in this tab —
+          <strong>the file never leaves your browser</strong>, and this page makes no network
+          request after it has loaded.
+        </p>
+      </header>
+
+      <form class="dropzone" id="dropzone" data-testid="dropzone">
+        <label class="dropzone__label" for="file">
+          <span class="dropzone__headline">Drop a file here</span>
+          <span class="dropzone__hint">or choose one — nothing is uploaded</span>
+        </label>
+        <input class="dropzone__input" id="file" data-testid="file-input" type="file" accept=".json,.tfstate,application/json" />
+      </form>
+
+      <p class="status" id="status" data-testid="status" role="status" aria-live="polite">Waiting for a file.</p>
+
+      <section class="redactions" id="redactions" data-testid="redactions" hidden>
+        <p class="redactions__headline" data-testid="redaction-headline"></p>
+        <ul class="redactions__list" data-testid="redaction-list"></ul>
+        <p class="redactions__aside" data-testid="redaction-aside"></p>
+      </section>
+
+      <section class="result" id="result" hidden>
+        <div class="result__actions">
+          <button class="button" id="download" data-testid="download" type="button">Download SVG</button>
+          <button class="button button--ghost" id="blueprint" data-testid="open-blueprint" type="button">Open as blueprint</button>
+        </div>
+        <div class="diagram" id="diagram" data-testid="diagram"></div>
+        <div class="authoring" id="authoring" hidden>
+          <p class="authoring__hint">
+            An authored <code>cloudmap.blueprint/v1</code> document: every box is stored, so editing one
+            moves it and nothing else re-flows. Change it and redraw.
+          </p>
+          <textarea class="editor" id="editor" data-testid="editor" spellcheck="false" aria-label="Blueprint document"></textarea>
+          <div class="result__actions">
+            <button class="button" id="redraw" data-testid="redraw" type="button">Redraw from the blueprint</button>
+            <button class="button button--ghost" id="save-blueprint" data-testid="save-blueprint" type="button">Save .blueprint.json</button>
+          </div>
+        </div>
+      </section>
+
+      <footer class="colophon">
+        <p>
+          MIT. Same engine as <code>npx @mihari/cloudmap-cli render</code>. No font, script,
+          style or beacon is fetched from anywhere but this origin.
+        </p>
+      </footer>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

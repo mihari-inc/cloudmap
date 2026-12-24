@@ -1,0 +1,238 @@
+/* SPDX-License-Identifier: MIT */
+
+/*
+ * Every colour is a token: nothing downstream writes a literal, so the dark scheme is
+ * one block of overrides rather than a second stylesheet. The font stack is the
+ * system's on purpose — docs/egress.md promises this origin fetches nothing, and a
+ * webfont would be the first thing to break that promise.
+ */
+:root {
+  color-scheme: light dark;
+
+  --ink: #11201c;
+  --ink-soft: #4a5b56;
+  --ink-faint: #74847f;
+  --ground: #f6f7f5;
+  --panel: #ffffff;
+  --line: #d9ded9;
+  --accent: #1f6f5c;
+  --accent-ink: #ffffff;
+  --alert: #8a3d12;
+  --alert-ground: #fdf3ea;
+  --alert-line: #e8c9a8;
+
+  --radius: 10px;
+  --gap: 1rem;
+  --page-max: 60rem;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #e7ece9;
+    --ink-soft: #a9b6b1;
+    --ink-faint: #7d8c87;
+    --ground: #101513;
+    --panel: #171f1c;
+    --line: #2b3733;
+    --accent: #5fbfa4;
+    --accent-ink: #0c1512;
+    --alert: #f0b483;
+    --alert-ground: #241a12;
+    --alert-line: #4a3323;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--font);
+  line-height: 1.5;
+}
+
+.page {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: clamp(1rem, 4vw, 3rem) clamp(0.75rem, 4vw, 2rem) 4rem;
+}
+
+.masthead h1 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.5rem, 6vw, 2.25rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.lede {
+  margin: 0 0 1.5rem;
+  max-width: 44rem;
+  color: var(--ink-soft);
+}
+
+code {
+  font-family: var(--mono);
+  font-size: 0.9em;
+}
+
+.dropzone {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 9rem;
+  padding: var(--gap);
+  border: 2px dashed var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  text-align: center;
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+
+.dropzone[data-hover='true'] {
+  border-color: var(--accent);
+}
+
+.dropzone__label {
+  display: grid;
+  gap: 0.25rem;
+  cursor: pointer;
+}
+
+.dropzone__headline {
+  font-weight: 600;
+}
+
+.dropzone__hint,
+.colophon {
+  color: var(--ink-faint);
+  font-size: 0.875rem;
+}
+
+/* Kept in the layout (not display:none) so a keyboard reaches it and a test can set it. */
+.dropzone__input {
+  position: absolute;
+  inset: auto 0 0.5rem 0;
+  margin: 0 auto;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.status {
+  margin: var(--gap) 0;
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+}
+
+.status[data-tone='error'] {
+  color: var(--alert);
+}
+
+.redactions {
+  margin-bottom: var(--gap);
+  padding: var(--gap);
+  border: 1px solid var(--alert-line);
+  border-radius: var(--radius);
+  background: var(--alert-ground);
+}
+
+.redactions__headline {
+  margin: 0 0 0.5rem;
+  font-weight: 650;
+  color: var(--alert);
+}
+
+.redactions__list {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+}
+
+.redactions__aside {
+  margin: 0.5rem 0 0;
+  font-size: 0.8125rem;
+  color: var(--ink-faint);
+}
+
+.result__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.button {
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.button--ghost {
+  background: transparent;
+  color: var(--accent);
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.diagram {
+  overflow: auto;
+  padding: var(--gap);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+.diagram svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-width: 18rem;
+}
+
+.authoring {
+  margin-top: var(--gap);
+}
+
+.authoring__hint {
+  margin: 0 0 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--ink-faint);
+}
+
+.editor {
+  display: block;
+  width: 100%;
+  height: 18rem;
+  margin: 0 0 0.75rem;
+  padding: var(--gap);
+  resize: vertical;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: var(--ink-soft);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+
+.colophon {
+  margin-top: 2.5rem;
+  border-top: 1px solid var(--line);
+  padding-top: 1rem;
+}

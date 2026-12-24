@@ -1,0 +1,37 @@
+{
+  "$comment": "Cost components of a Lambda function. Every component is usage-dependent: a function that is never invoked costs nothing, and an inventory cannot tell the two apart.",
+  "id": "aws.function",
+  "vendor": "aws",
+  "provider": "aws",
+  "kind": "function",
+  "service": "AWSLambda",
+  "components": [
+    {
+      "id": "lambda.requests",
+      "name": "Invocations",
+      "unit": "Requests",
+      "quantity": { "kind": "usage", "default": 1000000 },
+      "price": {
+        "kind": "lookup",
+        "service": "AWSLambda",
+        "productFamily": "Serverless",
+        "unit": "Requests",
+        "attributes": { "group": "AWS-Lambda-Requests" }
+      }
+    },
+    {
+      "id": "lambda.duration",
+      "name": "Duration",
+      "unit": "GB-Second",
+      "note": "Billed as memory x seconds; neither the invocation count nor the run time is observable.",
+      "quantity": { "kind": "usage", "default": 100000 },
+      "price": {
+        "kind": "lookup",
+        "service": "AWSLambda",
+        "productFamily": "Serverless",
+        "unit": "GB-Second",
+        "attributes": { "group": "AWS-Lambda-Duration" }
+      }
+    }
+  ]
+}

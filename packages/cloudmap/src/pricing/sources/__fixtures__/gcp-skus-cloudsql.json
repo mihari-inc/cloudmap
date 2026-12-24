@@ -1,0 +1,34 @@
+{
+  "skus": [
+    {
+      "name": "services/9662-B51E-5089/skus/1111-2222-3333",
+      "skuId": "1111-2222-3333",
+      "description": "Cloud SQL for PostgreSQL: Zonal - vCPU in Belgium",
+      "category": {
+        "serviceDisplayName": "Cloud SQL",
+        "resourceFamily": "ApplicationServices",
+        "resourceGroup": "SQLGen2InstancesN1Standard",
+        "usageType": "OnDemand"
+      },
+      "serviceRegions": ["europe-west1"],
+      "pricingInfo": [
+        {
+          "effectiveTime": "2026-08-01T00:00:00Z",
+          "pricingExpression": {
+            "usageUnit": "h",
+            "usageUnitDescription": "hour",
+            "baseUnit": "s",
+            "baseUnitConversionFactor": 3600,
+            "displayQuantity": 1,
+            "tieredRates": [
+              { "startUsageAmount": 0, "unitPrice": { "currencyCode": "USD", "units": "0", "nanos": 45000000 } }
+            ]
+          },
+          "currencyConversionRate": 1
+        }
+      ],
+      "serviceProviderName": "Google"
+    }
+  ],
+  "nextPageToken": ""
+}

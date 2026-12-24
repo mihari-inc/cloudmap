@@ -1,0 +1,31 @@
+{
+  "$comment": "Cost components of an EBS volume. gp3 includes 3000 IOPS and 125 MB/s at no charge; only provisioning beyond that is billed, and cloudmap does not see it.",
+  "id": "aws.volume",
+  "vendor": "aws",
+  "provider": "aws",
+  "kind": "volume",
+  "service": "AmazonEC2",
+  "components": [
+    {
+      "id": "ebs.storage",
+      "name": "Provisioned storage",
+      "unit": "GB-Mo",
+      "quantity": { "kind": "hint", "hint": "sizeGb", "usageDefault": 100 },
+      "price": {
+        "kind": "lookup",
+        "service": "AmazonEC2",
+        "productFamily": "Storage",
+        "unit": "GB-Mo",
+        "attributes": { "volumeApiName": { "hint": "volumeType" } }
+      }
+    },
+    {
+      "id": "ebs.baseline-iops",
+      "name": "Baseline IOPS included with gp3",
+      "unit": "IOPS-Mo",
+      "note": "The first 3000 IOPS of a gp3 volume carry no charge.",
+      "quantity": { "kind": "constant", "value": 3000 },
+      "price": { "kind": "free" }
+    }
+  ]
+}

@@ -1,0 +1,265 @@
+{
+  "version": 4,
+  "terraform_version": "1.11.2",
+  "serial": 17,
+  "lineage": "55555555-6666-7777-8888-999999999999",
+  "outputs": {},
+  "resources": [
+    {
+      "mode": "managed",
+      "type": "google_project",
+      "name": "prod",
+      "provider": "provider[\"registry.terraform.io/hashicorp/google\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "id": "projects/lantern-prod-01",
+            "project_id": "lantern-prod-01",
+            "name": "lantern-prod-01",
+            "number": "883294100292",
+            "folder_id": "folders/5566778899",
+            "labels": { "env": "prod" }
+          }
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "google_compute_network",
+      "name": "core",
+      "provider": "provider[\"registry.terraform.io/hashicorp/google\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "id": "projects/lantern-prod-01/global/networks/core",
+            "name": "core",
+            "project": "lantern-prod-01",
+            "auto_create_subnetworks": false,
+            "routing_mode": "REGIONAL",
+            "self_link": "https://www.googleapis.com/compute/v1/projects/lantern-prod-01/global/networks/core"
+          }
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "google_compute_subnetwork",
+      "name": "core_ew1",
+      "provider": "provider[\"registry.terraform.io/hashicorp/google\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "id": "projects/lantern-prod-01/regions/europe-west1/subnetworks/core-ew1",
+            "name": "core-ew1",
+            "project": "lantern-prod-01",
+            "region": "europe-west1",
+            "ip_cidr_range": "10.20.0.0/20",
+            "network": "projects/lantern-prod-01/global/networks/core",
+            "private_ip_google_access": true
+          },
+          "dependencies": ["google_compute_network.core"]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "google_compute_firewall",
+      "name": "allow_http",
+      "provider": "provider[\"registry.terraform.io/hashicorp/google\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "id": "projects/lantern-prod-01/global/firewalls/allow-http",
+            "name": "allow-http",
+            "project": "lantern-prod-01",
+            "network": "projects/lantern-prod-01/global/networks/core",
+            "direction": "INGRESS",
+            "source_ranges": ["0.0.0.0/0"],
+            "target_tags": ["http-server"]
+          },
+          "dependencies": ["google_compute_network.core"]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "google_compute_instance",
+      "name": "api",
+      "provider": "provider[\"registry.terraform.io/hashicorp/google\"]",
+      "instances": [
+        {
+          "schema_version": 6,
+          "attributes": {
+            "id": "projects/lantern-prod-01/zones/europe-west1-b/instances/api-01",
+            "name": "api-01",
+            "project": "lantern-prod-01",
+            "zone": "europe-west1-b",
+            "machine_type": "e2-standard-4",
+            "tags": ["http-server"],
+            "labels": { "env": "prod", "team": "platform" },
+            "network_interface": [
+              {
+                "network": "projects/lantern-prod-01/global/networks/core",
+                "subnetwork": "projects/lantern-prod-01/regions/europe-west1/subnetworks/core-ew1",
+                "network_ip": "10.20.0.11"
+              }
+            ]
+          },
+          "dependencies": ["google_compute_subnetwork.core_ew1"]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "google_container_cluster",
+      "name": "shop_eu",
+      "provider": "provider[\"registry.terraform.io/hashicorp/google\"]",
+      "instances": [
+        {
+          "schema_version": 2,
+          "attributes": {
+            "id": "projects/lantern-prod-01/locations/europe-west1/clusters/shop-eu",
+            "name": "shop-eu",
+            "project": "lantern-prod-01",
+            "location": "europe-west1",
+            "network": "projects/lantern-prod-01/global/networks/core",
+            "subnetwork": "projects/lantern-prod-01/regions/europe-west1/subnetworks/core-ew1",
+            "initial_node_count": 3
+          },
+          "dependencies": ["google_compute_subnetwork.core_ew1"]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "google_sql_database_instance",
+      "name": "orders",
+      "provider": "provider[\"registry.terraform.io/hashicorp/google\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "id": "orders-prod",
+            "name": "orders-prod",
+            "project": "lantern-prod-01",
+            "region": "europe-west1",
+            "database_version": "POSTGRES_16",
+            "settings": [{ "tier": "db-custom-2-7680", "availability_type": "REGIONAL" }]
+          }
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "google_storage_bucket",
+      "name": "artifacts",
+      "provider": "provider[\"registry.terraform.io/hashicorp/google\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "id": "lantern-prod-artifacts",
+            "name": "lantern-prod-artifacts",
+            "project": "lantern-prod-01",
+            "location": "EU",
+            "storage_class": "STANDARD",
+            "uniform_bucket_level_access": true,
+            "labels": { "env": "prod" }
+          }
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "google_pubsub_topic",
+      "name": "orders_events",
+      "provider": "provider[\"registry.terraform.io/hashicorp/google\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "id": "projects/lantern-prod-01/topics/orders-events",
+            "name": "orders-events",
+            "project": "lantern-prod-01"
+          }
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "google_dns_managed_zone",
+      "name": "public",
+      "provider": "provider[\"registry.terraform.io/hashicorp/google\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "id": "projects/lantern-prod-01/managedZones/lantern-example",
+            "name": "lantern-example",
+            "project": "lantern-prod-01",
+            "dns_name": "lantern.example.",
+            "visibility": "public"
+          }
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "google_service_account",
+      "name": "agent",
+      "provider": "provider[\"registry.terraform.io/hashicorp/google\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "id": "projects/lantern-prod-01/serviceAccounts/cloudmap-agent@lantern-prod-01.iam.gserviceaccount.com",
+            "account_id": "cloudmap-agent",
+            "project": "lantern-prod-01",
+            "email": "cloudmap-agent@lantern-prod-01.iam.gserviceaccount.com",
+            "display_name": "cloudmap agent"
+          }
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "google_secret_manager_secret",
+      "name": "agent_key",
+      "provider": "provider[\"registry.terraform.io/hashicorp/google\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "id": "projects/lantern-prod-01/secrets/cloudmap-agent-enrolment",
+            "secret_id": "cloudmap-agent-enrolment",
+            "project": "lantern-prod-01",
+            "labels": { "env": "prod" },
+            "replication": [{ "auto": [{}] }]
+          }
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "google_cloud_run_v2_service",
+      "name": "checkout",
+      "provider": "provider[\"registry.terraform.io/hashicorp/google\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "id": "projects/lantern-prod-01/locations/europe-west1/services/checkout",
+            "name": "checkout",
+            "project": "lantern-prod-01",
+            "location": "europe-west1",
+            "ingress": "INGRESS_TRAFFIC_INTERNAL_LOAD_BALANCER"
+          }
+        }
+      ]
+    }
+  ]
+}

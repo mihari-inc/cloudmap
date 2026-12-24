@@ -1,0 +1,197 @@
+{
+  "version": 4,
+  "terraform_version": "1.9.8",
+  "serial": 3,
+  "lineage": "55555555-6666-7777-8888-999999999999",
+  "outputs": {},
+  "resources": [
+    {
+      "mode": "managed",
+      "type": "aws_vpc",
+      "name": "main",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "arn": "arn:aws:ec2:eu-west-1:000000000000:vpc/vpc-0b1c2d3e4f5061728",
+            "id": "vpc-0b1c2d3e4f5061728",
+            "cidr_block": "10.20.0.0/16",
+            "enable_dns_hostnames": true,
+            "tags": {
+              "Name": "two-az"
+            },
+            "tags_all": {
+              "Name": "two-az"
+            }
+          },
+          "sensitive_attributes": [],
+          "private": "bnVsbA=="
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_subnet",
+      "name": "a0",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "arn": "arn:aws:ec2:eu-west-1:000000000000:subnet/subnet-0010000000000001",
+            "id": "subnet-0010000000000001",
+            "vpc_id": "vpc-0b1c2d3e4f5061728",
+            "availability_zone": "eu-west-1a",
+            "cidr_block": "10.20.1.0/24",
+            "map_public_ip_on_launch": false,
+            "tags": {
+              "Name": "private-eu-west-1a-0"
+            },
+            "tags_all": {
+              "Name": "private-eu-west-1a-0"
+            }
+          },
+          "sensitive_attributes": [],
+          "private": "bnVsbA=="
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_subnet",
+      "name": "a1",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "arn": "arn:aws:ec2:eu-west-1:000000000000:subnet/subnet-0020000000000002",
+            "id": "subnet-0020000000000002",
+            "vpc_id": "vpc-0b1c2d3e4f5061728",
+            "availability_zone": "eu-west-1a",
+            "cidr_block": "10.20.2.0/24",
+            "map_public_ip_on_launch": false,
+            "tags": {
+              "Name": "private-eu-west-1a-1"
+            },
+            "tags_all": {
+              "Name": "private-eu-west-1a-1"
+            }
+          },
+          "sensitive_attributes": [],
+          "private": "bnVsbA=="
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_subnet",
+      "name": "a2",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "arn": "arn:aws:ec2:eu-west-1:000000000000:subnet/subnet-0030000000000003",
+            "id": "subnet-0030000000000003",
+            "vpc_id": "vpc-0b1c2d3e4f5061728",
+            "availability_zone": "eu-west-1a",
+            "cidr_block": "10.20.3.0/24",
+            "map_public_ip_on_launch": false,
+            "tags": {
+              "Name": "private-eu-west-1a-2"
+            },
+            "tags_all": {
+              "Name": "private-eu-west-1a-2"
+            }
+          },
+          "sensitive_attributes": [],
+          "private": "bnVsbA=="
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_subnet",
+      "name": "b0",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "arn": "arn:aws:ec2:eu-west-1:000000000000:subnet/subnet-0040000000000004",
+            "id": "subnet-0040000000000004",
+            "vpc_id": "vpc-0b1c2d3e4f5061728",
+            "availability_zone": "eu-west-1b",
+            "cidr_block": "10.20.4.0/24",
+            "map_public_ip_on_launch": false,
+            "tags": {
+              "Name": "private-eu-west-1b-0"
+            },
+            "tags_all": {
+              "Name": "private-eu-west-1b-0"
+            }
+          },
+          "sensitive_attributes": [],
+          "private": "bnVsbA=="
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_subnet",
+      "name": "b1",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "arn": "arn:aws:ec2:eu-west-1:000000000000:subnet/subnet-0050000000000005",
+            "id": "subnet-0050000000000005",
+            "vpc_id": "vpc-0b1c2d3e4f5061728",
+            "availability_zone": "eu-west-1b",
+            "cidr_block": "10.20.5.0/24",
+            "map_public_ip_on_launch": false,
+            "tags": {
+              "Name": "private-eu-west-1b-1"
+            },
+            "tags_all": {
+              "Name": "private-eu-west-1b-1"
+            }
+          },
+          "sensitive_attributes": [],
+          "private": "bnVsbA=="
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_subnet",
+      "name": "b2",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "arn": "arn:aws:ec2:eu-west-1:000000000000:subnet/subnet-0060000000000006",
+            "id": "subnet-0060000000000006",
+            "vpc_id": "vpc-0b1c2d3e4f5061728",
+            "availability_zone": "eu-west-1b",
+            "cidr_block": "10.20.6.0/24",
+            "map_public_ip_on_launch": false,
+            "tags": {
+              "Name": "private-eu-west-1b-2"
+            },
+            "tags_all": {
+              "Name": "private-eu-west-1b-2"
+            }
+          },
+          "sensitive_attributes": [],
+          "private": "bnVsbA=="
+        }
+      ]
+    }
+  ],
+  "check_results": null
+}

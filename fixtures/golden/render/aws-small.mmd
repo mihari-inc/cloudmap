@@ -1,0 +1,22 @@
+architecture-beta
+    %% aws-small
+    %% snapshot: fixture-aws-small
+    group dejxrblawkadfi6xu7wtshlay5(cloud)["prod"]
+    group ws7vg37hjumjrvuyphrbo3p6q2(cloud)["eu-west-1"] in dejxrblawkadfi6xu7wtshlay5
+    group 35msqswk5amtursscnaoudux23(cloud)["prod-vpc"] in ws7vg37hjumjrvuyphrbo3p6q2
+    service dx6pu7xgem5zbkhkvyb2rg73us(server)["shop-web"] in 35msqswk5amtursscnaoudux23
+    service fucoj26qbc4gz5d5qfcw2w24tf(server)["web-sg"] in 35msqswk5amtursscnaoudux23
+    group o6offkrvuyj367jmujefsfdizp(cloud)["prod-private-b"] in 35msqswk5amtursscnaoudux23
+    service opg2gf7z5ucez3b7ap4qsycusx(database)["orders"] in o6offkrvuyj367jmujefsfdizp
+    service t76kzzbzrmwap2m6bf4bcykd5z(server)["web-2"] in o6offkrvuyj367jmujefsfdizp
+    group v54nu3hyv4yowdx75e6iggqb42(cloud)["prod-public-a"] in 35msqswk5amtursscnaoudux23
+    service 6ypuex6yd2m3vbyu73g3nnxfh5(server)["web-1"] in v54nu3hyv4yowdx75e6iggqb42
+    service dhciylseajwmzi6jlu26imjj7j(server)["shop-web"] in v54nu3hyv4yowdx75e6iggqb42
+    6ypuex6yd2m3vbyu73g3nnxfh5:B --> T:opg2gf7z5ucez3b7ap4qsycusx
+    dhciylseajwmzi6jlu26imjj7j:B --> T:opg2gf7z5ucez3b7ap4qsycusx{group}
+    dhciylseajwmzi6jlu26imjj7j:T --> B:dx6pu7xgem5zbkhkvyb2rg73us
+    dx6pu7xgem5zbkhkvyb2rg73us:B --> T:6ypuex6yd2m3vbyu73g3nnxfh5
+    dx6pu7xgem5zbkhkvyb2rg73us:B --> T:t76kzzbzrmwap2m6bf4bcykd5z
+    6ypuex6yd2m3vbyu73g3nnxfh5:T --> B:fucoj26qbc4gz5d5qfcw2w24tf
+    dhciylseajwmzi6jlu26imjj7j:T --> B:fucoj26qbc4gz5d5qfcw2w24tf
+    t76kzzbzrmwap2m6bf4bcykd5z:T --> B:fucoj26qbc4gz5d5qfcw2w24tf

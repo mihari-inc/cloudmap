@@ -1,0 +1,4 @@
+{
+  "ignoreRules": ["cjs-resolves-to-esm"],
+  "excludeEntrypoints": ["./schema/blueprint.v1.json", "./schema/snapshot.v1.json"]
+}

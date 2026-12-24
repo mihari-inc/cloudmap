@@ -1,0 +1,460 @@
+{
+  "$comment": "Scrub corpus: every string containing 'cm-planted-' is a planted secret that must never survive scrub(). Values are fake; keys mirror real AWS SDK, CloudFormation, Terraform (show -json and state v4) and Kubernetes shapes.",
+  "markerPrefix": "cm-planted-",
+  "cases": [
+    {
+      "name": "EC2 instance: UserData dropped, key rule before allowlist",
+      "provider": "aws",
+      "type": "AWS::EC2::Instance",
+      "raw": {
+        "InstanceType": "t3.medium",
+        "ImageId": "ami-0abcdef1234567890",
+        "UserData": "cm-planted-1",
+        "KeyName": "planted-keypair",
+        "Tags": [{ "Key": "env", "Value": "prod" }],
+        "SecurityGroups": [{ "GroupId": "sg-0123456789abcdef0", "GroupName": "web" }],
+        "Placement": { "AvailabilityZone": "eu-west-1a" }
+      },
+      "expectRaw": {
+        "InstanceType": "t3.medium",
+        "ImageId": "ami-0abcdef1234567890",
+        "KeyName": "planted-keypair",
+        "SecurityGroups": [{ "GroupId": "sg-0123456789abcdef0", "GroupName": "web" }],
+        "Placement": { "AvailabilityZone": "eu-west-1a" }
+      },
+      "expectRedactions": [
+        { "path": "UserData", "reason": "sensitive_key" },
+        { "path": "Tags", "reason": "not_allowlisted" }
+      ]
+    },
+    {
+      "name": "Lambda: Environment dropped entirely, variable values redacted first",
+      "provider": "aws",
+      "type": "AWS::Lambda::Function",
+      "raw": {
+        "FunctionName": "orders",
+        "Runtime": "nodejs22.x",
+        "MemorySize": 512,
+        "Timeout": 30,
+        "PackageType": "Zip",
+        "Architectures": ["arm64"],
+        "VpcConfig": { "SubnetIds": ["subnet-1"], "SecurityGroupIds": ["sg-1"] },
+        "Environment": { "Variables": { "DB_PASSWORD": "cm-planted-2", "API_KEY": "cm-planted-3", "LOG_LEVEL": "info" } },
+        "Role": "arn:aws:iam::123456789012:role/orders",
+        "KMSKeyArn": "arn:aws:kms:eu-west-1:123456789012:key/11111111-2222-3333-4444-555555555555"
+      },
+      "expectRaw": {
+        "FunctionName": "orders",
+        "Runtime": "nodejs22.x",
+        "MemorySize": 512,
+        "Timeout": 30,
+        "PackageType": "Zip",
+        "Architectures": ["arm64"],
+        "VpcConfig": { "SubnetIds": ["subnet-1"], "SecurityGroupIds": ["sg-1"] },
+        "Role": "arn:aws:iam::123456789012:role/orders",
+        "KMSKeyArn": "arn:aws:kms:eu-west-1:123456789012:key/11111111-2222-3333-4444-555555555555"
+      },
+      "expectRedactions": [
+        { "path": "Environment.Variables.DB_PASSWORD", "reason": "env_value" },
+        { "path": "Environment.Variables.API_KEY", "reason": "env_value" },
+        { "path": "Environment.Variables.LOG_LEVEL", "reason": "env_value" },
+        { "path": "Environment", "reason": "not_allowlisted" }
+      ]
+    },
+    {
+      "name": "ECS task definition: env/command/log options dropped, secrets[].valueFrom kept as a bare ARN",
+      "provider": "aws",
+      "type": "AWS::ECS::TaskDefinition",
+      "raw": {
+        "family": "web",
+        "networkMode": "awsvpc",
+        "requiresCompatibilities": ["FARGATE"],
+        "cpu": "256",
+        "memory": "512",
+        "executionRoleArn": "arn:aws:iam::123456789012:role/exec",
+        "taskRoleArn": "arn:aws:iam::123456789012:role/task",
+        "containerDefinitions": [
+          {
+            "name": "web",
+            "image": "registry.example.com/shop/web:1.42.0",
+            "cpu": 256,
+            "memory": 512,
+            "essential": true,
+            "portMappings": [{ "containerPort": 8080, "protocol": "tcp" }],
+            "environment": [
+              { "name": "DB_HOST", "value": "db.internal" },
+              { "name": "DB_PASS", "value": "cm-planted-4" }
+            ],
+            "secrets": [{ "name": "API_TOKEN", "valueFrom": "arn:aws:secretsmanager:eu-west-1:123456789012:secret:api-token-AbCdEf" }],
+            "command": ["--password=cm-planted-5"],
+            "entryPoint": ["/bin/sh"],
+            "logConfiguration": { "logDriver": "awsfirelens", "options": { "Name": "datadog", "apikey": "cm-planted-6" } },
+            "firelensConfiguration": { "type": "fluentbit", "options": { "enable-ecs-log-metadata": "true", "config-file-value": "cm-planted-7" } },
+            "dockerLabels": { "com.example.tags.env": "prod" },
+            "mountPoints": []
+          }
+        ]
+      },
+      "expectRaw": {
+        "family": "web",
+        "networkMode": "awsvpc",
+        "requiresCompatibilities": ["FARGATE"],
+        "cpu": "256",
+        "memory": "512",
+        "executionRoleArn": "arn:aws:iam::123456789012:role/exec",
+        "taskRoleArn": "arn:aws:iam::123456789012:role/task",
+        "containerDefinitions": [
+          {
+            "name": "web",
+            "image": "registry.example.com/shop/web:1.42.0",
+            "cpu": 256,
+            "memory": 512,
+            "essential": true,
+            "portMappings": [{ "containerPort": 8080, "protocol": "tcp" }],
+            "secrets": [{ "name": "API_TOKEN", "valueFrom": "arn:aws:secretsmanager:eu-west-1:123456789012:secret:api-token-AbCdEf" }],
+            "logConfiguration": { "logDriver": "awsfirelens" },
+            "firelensConfiguration": { "type": "fluentbit" },
+            "mountPoints": []
+          }
+        ]
+      },
+      "expectRedactions": [
+        { "path": "containerDefinitions[0].environment[1].value", "reason": "env_value" },
+        { "path": "containerDefinitions[0].environment", "reason": "not_allowlisted" },
+        { "path": "containerDefinitions[0].command", "reason": "not_allowlisted" },
+        { "path": "containerDefinitions[0].entryPoint", "reason": "not_allowlisted" },
+        { "path": "containerDefinitions[0].logConfiguration.options", "reason": "not_allowlisted" },
+        { "path": "containerDefinitions[0].firelensConfiguration.options", "reason": "not_allowlisted" },
+        { "path": "containerDefinitions[0].dockerLabels", "reason": "not_allowlisted" }
+      ]
+    },
+    {
+      "name": "terraform show -json: sensitive_values mirror applied to the sibling values object",
+      "provider": "aws",
+      "type": "AWS::RDS::DBInstance",
+      "allowlist": {
+        "AWS::RDS::DBInstance": {
+          "keep": [
+            "values.engine",
+            "values.engine_version",
+            "values.instance_class",
+            "values.allocated_storage",
+            "values.master_user_secret[].secret_arn",
+            "values.nested"
+          ]
+        }
+      },
+      "raw": {
+        "address": "aws_db_instance.orders",
+        "values": {
+          "engine": "postgres",
+          "engine_version": "16.3",
+          "instance_class": "db.m6g.large",
+          "allocated_storage": 100,
+          "password": "cm-planted-8",
+          "master_user_secret": [{ "secret_arn": "arn:aws:secretsmanager:eu-west-1:123456789012:secret:rds!db-1" }],
+          "parameter_group_name": "default.postgres16",
+          "tags": { "env": "prod" },
+          "nested": { "list": [{ "visible": "yes", "hidden": "cm-planted-9" }, { "visible": "also" }] }
+        },
+        "sensitive_values": {
+          "password": true,
+          "master_user_secret": [{ "secret_arn": false }],
+          "nested": { "list": [{ "hidden": true }, {}] },
+          "tags": {},
+          "absent": true
+        }
+      },
+      "expectRaw": {
+        "values": {
+          "engine": "postgres",
+          "engine_version": "16.3",
+          "instance_class": "db.m6g.large",
+          "allocated_storage": 100,
+          "master_user_secret": [{ "secret_arn": "arn:aws:secretsmanager:eu-west-1:123456789012:secret:rds!db-1" }],
+          "nested": { "list": [{ "visible": "yes" }, { "visible": "also" }] }
+        }
+      },
+      "expectRedactions": [
+        { "path": "values.password", "reason": "sensitive_path" },
+        { "path": "values.nested.list[0].hidden", "reason": "sensitive_path" },
+        { "path": "sensitive_values", "reason": "sensitive_path" },
+        { "path": "address", "reason": "not_allowlisted" },
+        { "path": "values.parameter_group_name", "reason": "not_allowlisted" },
+        { "path": "values.tags", "reason": "not_allowlisted" }
+      ]
+    },
+    {
+      "name": "tfstate v4: sensitive_attributes paths (get_attr + index) applied to the sibling attributes object",
+      "provider": "aws",
+      "type": "AWS::EC2::Instance",
+      "allowlist": {
+        "AWS::EC2::Instance": {
+          "keep": ["attributes.arn", "attributes.instance_type", "attributes.ami", "attributes.key_name", "attributes.root_block_device", "schema_version"]
+        }
+      },
+      "raw": {
+        "schema_version": 1,
+        "attributes": {
+          "arn": "arn:aws:ec2:eu-west-1:123456789012:instance/i-0abc123def456789a",
+          "instance_type": "t3.micro",
+          "ami": "ami-0abcdef1234567890",
+          "user_data": "cm-planted-10",
+          "key_name": "planted-keypair",
+          "password_hint": "cm-planted-11",
+          "root_block_device": [{ "volume_size": 8, "volume_type": "gp3" }]
+        },
+        "sensitive_attributes": [
+          [{ "type": "get_attr", "value": "password_hint" }],
+          [{ "type": "get_attr", "value": "root_block_device" }, { "type": "index", "value": 0 }, { "type": "get_attr", "value": "volume_size" }]
+        ]
+      },
+      "expectRaw": {
+        "schema_version": 1,
+        "attributes": {
+          "arn": "arn:aws:ec2:eu-west-1:123456789012:instance/i-0abc123def456789a",
+          "instance_type": "t3.micro",
+          "ami": "ami-0abcdef1234567890",
+          "key_name": "planted-keypair",
+          "root_block_device": [{ "volume_type": "gp3" }]
+        }
+      },
+      "expectRedactions": [
+        { "path": "attributes.password_hint", "reason": "sensitive_path" },
+        { "path": "attributes.root_block_device[0].volume_size", "reason": "sensitive_path" },
+        { "path": "sensitive_attributes", "reason": "sensitive_path" },
+        { "path": "attributes.user_data", "reason": "sensitive_key" }
+      ]
+    },
+    {
+      "name": "keep-all type: nested arrays, secret patterns, connection strings, bearer tokens, entropy under known keys",
+      "provider": "kubernetes",
+      "type": "cm::Cluster",
+      "raw": {
+        "name": "kind-cluster",
+        "matrix": [
+          [{ "token": "cm-planted-12", "label": "ok" }, "AKIAIOSFODNN7EXAMPLE"],
+          ["-----BEGIN RSA PRIVATE KEY-----\ncm-planted-13\n-----END RSA PRIVATE KEY-----", 42, null, true],
+          []
+        ],
+        "endpoints": [
+          "postgres://admin:cm-planted-14@db.internal:5432/app",
+          "jdbc:postgresql://db.internal/app?user=app&password=cm-planted-15",
+          "Server=tcp:x.database.windows.net;AccountKey=cm-planted-16abcdefghijkl;",
+          "https://public.example.com/health"
+        ],
+        "headers": { "Authorization": "Bearer cm-planted-17.eyJhbGciOiJIUzI1NiJ9.sig", "Accept": "application/json" },
+        "slack": "xoxb-1234567890-cm-planted-18",
+        "github": "ghp_cmplanted19abcdefghijklmnopqrstuvwxyz",
+        "gitlab": "glpat-cmplanted20abcdefghijklmn",
+        "google": "AIzacmplanted21abcdefghijklmnopqrstuvwxyz1",
+        "asia_key": "ASIAIOSFODNN7EXAMPLE",
+        "api_key": "cm-planted-22-Zq9!xK2#pL8@vN4$wR7%tY3^",
+        "api_key_low_entropy": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "api_key_short": "Zq9!xK2#pL8@vN4",
+        "description": "Zq9!xK2#pL8@vN4$wR7%tY3^uI6&oP1*aS5(dF8)gH2-jK4=lZ7+",
+        "credentials_list": ["cm-planted-23-Zq9!xK2#pL8@vN4$wR7%tY3^", "short"],
+        "count": 3
+      },
+      "expectRaw": {
+        "name": "kind-cluster",
+        "matrix": [
+          [{ "label": "ok" }, "[REDACTED]"],
+          ["[REDACTED]", 42, null, true],
+          []
+        ],
+        "endpoints": ["[REDACTED]", "[REDACTED]", "[REDACTED]", "https://public.example.com/health"],
+        "headers": { "Authorization": "[REDACTED]", "Accept": "application/json" },
+        "slack": "[REDACTED]",
+        "github": "[REDACTED]",
+        "gitlab": "[REDACTED]",
+        "google": "[REDACTED]",
+        "asia_key": "[REDACTED]",
+        "api_key": "[REDACTED]",
+        "api_key_low_entropy": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "api_key_short": "Zq9!xK2#pL8@vN4",
+        "description": "Zq9!xK2#pL8@vN4$wR7%tY3^uI6&oP1*aS5(dF8)gH2-jK4=lZ7+",
+        "credentials_list": ["[REDACTED]", "short"],
+        "count": 3
+      },
+      "expectRedactions": [
+        { "path": "matrix[0][0].token", "reason": "sensitive_key" },
+        { "path": "matrix[0][1]", "reason": "secret_pattern" },
+        { "path": "matrix[1][0]", "reason": "secret_pattern" },
+        { "path": "endpoints[0]", "reason": "secret_pattern" },
+        { "path": "endpoints[1]", "reason": "secret_pattern" },
+        { "path": "endpoints[2]", "reason": "secret_pattern" },
+        { "path": "headers.Authorization", "reason": "secret_pattern" },
+        { "path": "slack", "reason": "secret_pattern" },
+        { "path": "github", "reason": "secret_pattern" },
+        { "path": "gitlab", "reason": "secret_pattern" },
+        { "path": "google", "reason": "secret_pattern" },
+        { "path": "asia_key", "reason": "secret_pattern" },
+        { "path": "api_key", "reason": "high_entropy" },
+        { "path": "credentials_list[0]", "reason": "high_entropy" }
+      ]
+    },
+    {
+      "name": "Kubernetes Pod: env/args/command/volumes/imagePullSecrets/managedFields dropped, annotations prefix-filtered",
+      "provider": "kubernetes",
+      "type": "v1/Pod",
+      "raw": {
+        "metadata": {
+          "name": "web-7d9f8c6b5-abcde",
+          "namespace": "shop",
+          "uid": "4f9c1e1a-1111-2222-3333-444444444444",
+          "labels": { "app": "web" },
+          "annotations": {
+            "kubectl.kubernetes.io/last-applied-configuration": "{\"spec\":{\"cm-planted-24\":1}}",
+            "service.beta.kubernetes.io/aws-load-balancer-type": "nlb",
+            "prometheus.io/scrape": "true"
+          },
+          "managedFields": [{ "manager": "kubectl", "fieldsV1": { "f:cm-planted-25": {} } }],
+          "creationTimestamp": "2026-01-01T00:00:00Z",
+          "ownerReferences": [{ "kind": "ReplicaSet", "uid": "rs-1" }]
+        },
+        "spec": {
+          "nodeName": "ip-10-0-1-10.eu-west-1.compute.internal",
+          "serviceAccountName": "web",
+          "containers": [
+            {
+              "name": "web",
+              "image": "registry.example.com/shop/web:1.42.0",
+              "ports": [{ "containerPort": 8080 }],
+              "resources": { "limits": { "cpu": "1" } },
+              "env": [
+                { "name": "DB_PASSWORD", "valueFrom": { "secretKeyRef": { "name": "cm-planted-26", "key": "password" } } },
+                { "name": "FEATURE_FLAG", "value": "cm-planted-27" }
+              ],
+              "args": ["--password=cm-planted-28"],
+              "command": ["/app"]
+            }
+          ],
+          "volumes": [{ "name": "creds", "secret": { "secretName": "cm-planted-29" } }],
+          "imagePullSecrets": [{ "name": "cm-planted-30" }]
+        },
+        "status": {
+          "phase": "Running",
+          "podIP": "10.244.1.17",
+          "hostIP": "10.0.1.10",
+          "containerStatuses": [{ "name": "web", "image": "registry.example.com/shop/web:1.42.0", "imageID": "sha256:abc", "containerID": "containerd://abc", "ready": true }]
+        }
+      },
+      "expectRaw": {
+        "metadata": {
+          "name": "web-7d9f8c6b5-abcde",
+          "namespace": "shop",
+          "uid": "4f9c1e1a-1111-2222-3333-444444444444",
+          "labels": { "app": "web" },
+          "annotations": { "service.beta.kubernetes.io/aws-load-balancer-type": "nlb" },
+          "creationTimestamp": "2026-01-01T00:00:00Z",
+          "ownerReferences": [{ "kind": "ReplicaSet", "uid": "rs-1" }]
+        },
+        "spec": {
+          "nodeName": "ip-10-0-1-10.eu-west-1.compute.internal",
+          "serviceAccountName": "web",
+          "containers": [
+            {
+              "name": "web",
+              "image": "registry.example.com/shop/web:1.42.0",
+              "ports": [{ "containerPort": 8080 }],
+              "resources": { "limits": { "cpu": "1" } }
+            }
+          ]
+        },
+        "status": {
+          "phase": "Running",
+          "podIP": "10.244.1.17",
+          "hostIP": "10.0.1.10",
+          "containerStatuses": [{ "name": "web", "image": "registry.example.com/shop/web:1.42.0", "imageID": "sha256:abc", "containerID": "containerd://abc" }]
+        }
+      },
+      "expectRedactions": [
+        { "path": "spec.containers[0].env[1].value", "reason": "env_value" },
+        { "path": "spec.containers[0].env[0].valueFrom.secretKeyRef", "reason": "sensitive_key" },
+        { "path": "spec.volumes[0].secret", "reason": "sensitive_key" },
+        { "path": "spec.imagePullSecrets", "reason": "sensitive_key" },
+        { "path": "spec.containers[0].env", "reason": "not_allowlisted" },
+        { "path": "spec.containers[0].args", "reason": "not_allowlisted" },
+        { "path": "spec.containers[0].command", "reason": "not_allowlisted" },
+        { "path": "spec.volumes", "reason": "not_allowlisted" },
+        { "path": "metadata.managedFields", "reason": "not_allowlisted" },
+        { "path": "metadata.annotations.kubectl.kubernetes.io/last-applied-configuration", "reason": "not_allowlisted" },
+        { "path": "metadata.annotations.prometheus.io/scrape", "reason": "not_allowlisted" },
+        { "path": "status.containerStatuses[0].ready", "reason": "not_allowlisted" }
+      ]
+    },
+    {
+      "name": "StorageClass: parameters keys kept, values redacted",
+      "provider": "kubernetes",
+      "type": "storage.k8s.io/v1/StorageClass",
+      "raw": {
+        "provisioner": "ebs.csi.aws.com",
+        "parameters": { "type": "gp3", "encrypted": "true", "kmsKeyId": "cm-planted-31" },
+        "reclaimPolicy": "Delete",
+        "volumeBindingMode": "WaitForFirstConsumer"
+      },
+      "expectRaw": {
+        "provisioner": "ebs.csi.aws.com",
+        "parameters": { "type": "[REDACTED]", "encrypted": "[REDACTED]", "kmsKeyId": "[REDACTED]" },
+        "reclaimPolicy": "Delete",
+        "volumeBindingMode": "WaitForFirstConsumer"
+      },
+      "expectRedactions": [
+        { "path": "parameters.type", "reason": "not_allowlisted" },
+        { "path": "parameters.encrypted", "reason": "not_allowlisted" },
+        { "path": "parameters.kmsKeyId", "reason": "not_allowlisted" }
+      ]
+    },
+    {
+      "name": "unknown type keeps nothing raw",
+      "provider": "gcp",
+      "type": "compute.googleapis.com/Instance",
+      "raw": { "machine_type": "e2-medium", "metadata": { "items": [{ "key": "startup-script", "value": "cm-planted-32" }] } },
+      "expectRaw": {},
+      "expectRedactions": [
+        { "path": "machine_type", "reason": "not_allowlisted" },
+        { "path": "metadata", "reason": "not_allowlisted" }
+      ]
+    },
+    {
+      "name": "keep-all type: inline sensitive_values without a sibling values object",
+      "provider": "kubernetes",
+      "type": "cm::Container",
+      "raw": { "image": "registry.example.com/shop/web:1.42.0", "token_value": "cm-planted-33", "password": "cm-planted-34", "sensitive_values": { "password": true, "other": true } },
+      "expectRaw": { "image": "registry.example.com/shop/web:1.42.0" },
+      "expectRedactions": [
+        { "path": "password", "reason": "sensitive_path" },
+        { "path": "sensitive_values", "reason": "sensitive_path" },
+        { "path": "token_value", "reason": "sensitive_key" }
+      ]
+    },
+    {
+      "name": "keep-all type: sensitive_attributes with index steps, array leaves nulled, malformed entries ignored",
+      "provider": "kubernetes",
+      "type": "cm::Container",
+      "raw": {
+        "attributes": { "list": [["a", "cm-planted-35"]], "obj": { "k": "v" }, "scalar": 1 },
+        "sensitive_attributes": [
+          [{ "type": "get_attr", "value": "list" }, { "type": "index", "value": 0 }, { "type": "index", "value": 1 }],
+          "not-an-array",
+          [{ "type": "bogus", "value": "x" }],
+          [{ "type": "get_attr", "value": "missing" }, { "type": "get_attr", "value": "deeper" }],
+          [{ "type": "index", "value": 0 }],
+          [{ "type": "get_attr", "value": "obj" }, { "type": "index", "value": 0 }],
+          [{ "type": "get_attr", "value": "scalar" }, { "type": "get_attr", "value": "deeper" }],
+          [{ "type": "get_attr", "value": 12 }],
+          [{ "type": "get_attr", "value": "list" }, { "type": "index", "value": "zero" }],
+          [{ "type": "get_attr", "value": "list" }, { "type": "index", "value": 1.5 }],
+          ["not-an-object-step"],
+          []
+        ]
+      },
+      "expectRaw": { "attributes": { "list": [["a", null]], "obj": { "k": "v" }, "scalar": 1 } },
+      "expectRedactions": [
+        { "path": "attributes.list[0][1]", "reason": "sensitive_path" },
+        { "path": "sensitive_attributes", "reason": "sensitive_path" }
+      ]
+    }
+  ]
+}

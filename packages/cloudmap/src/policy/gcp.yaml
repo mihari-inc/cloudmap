@@ -1,0 +1,28 @@
+# Least-privilege read access for the cloudmap Google Cloud agent.
+#
+# Two predefined roles, granted to the agent's service account on the
+# organization (or the folder) it discovers:
+#
+#   roles/cloudasset.viewer  Read Cloud Asset Inventory: search and list the
+#                            asset metadata of the scope. It carries no read of
+#                            any resource body, object, row or log line.
+#   roles/browser            Read the resource hierarchy: the organization, its
+#                            folders and its projects, with their display names.
+#                            Without it the tree comes back as bare numbers.
+#
+# Neither role reaches a data plane. No storage.objects.get, no
+# bigquery.tables.getData, no logging.logEntries.list, no secretmanager
+# .versions.access. The agent reads the shape of the estate and nothing in it.
+#
+# A custom role is deliberately not shipped: the two predefined roles are
+# reviewed by Google, they change under review, and every permission they carry
+# is a read of inventory metadata.
+#
+# Grant with:
+#   gcloud organizations add-iam-policy-binding ORG_ID \
+#     --member="serviceAccount:AGENT_SA" --role="roles/cloudasset.viewer"
+#   gcloud organizations add-iam-policy-binding ORG_ID \
+#     --member="serviceAccount:AGENT_SA" --role="roles/browser"
+roles:
+  - roles/cloudasset.viewer
+  - roles/browser

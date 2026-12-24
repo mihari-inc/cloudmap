@@ -1,0 +1,173 @@
+{
+  "scene": {
+    "bands": [
+      {
+        "containerId": "35msqswk5amtursscnaoudux23",
+        "rect": {
+          "h": 92,
+          "w": 148,
+          "x": 20,
+          "y": 50
+        },
+        "zone": "eu-west-1a"
+      }
+    ],
+    "bounds": {
+      "h": 254,
+      "w": 484,
+      "x": 0,
+      "y": 0
+    },
+    "edges": [
+      {
+        "confidence": "declared",
+        "from": "6ypuex6yd2m3vbyu73g3nnxfh5",
+        "id": "depends_on|6ypuex6yd2m3vbyu73g3nnxfh5|cftfnjhlu2qwnbolie53sppjbc",
+        "kind": "depends_on",
+        "points": [
+          [
+            94,
+            96
+          ],
+          [
+            270,
+            38
+          ]
+        ],
+        "to": "cftfnjhlu2qwnbolie53sppjbc"
+      },
+      {
+        "confidence": "declared",
+        "from": "dmvj47gmk7ae25nzbjpw2saakg",
+        "id": "depends_on|dmvj47gmk7ae25nzbjpw2saakg|6ypuex6yd2m3vbyu73g3nnxfh5",
+        "kind": "depends_on",
+        "points": [
+          [
+            418,
+            38
+          ],
+          [
+            94,
+            96
+          ]
+        ],
+        "to": "6ypuex6yd2m3vbyu73g3nnxfh5"
+      }
+    ],
+    "nodes": [
+      {
+        "badges": [
+          {
+            "kind": "tag",
+            "label": "env=prod"
+          }
+        ],
+        "depth": 0,
+        "icon": "cb:virtual-private-cloud",
+        "id": "35msqswk5amtursscnaoudux23",
+        "kind": "network",
+        "label": "main",
+        "parentId": null,
+        "rect": {
+          "h": 162,
+          "w": 188,
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "badges": [
+          {
+            "kind": "tag",
+            "label": "env=prod"
+          }
+        ],
+        "depth": 1,
+        "icon": "cb:virtual-machine",
+        "id": "6ypuex6yd2m3vbyu73g3nnxfh5",
+        "kind": "instance",
+        "label": "web[0]",
+        "parentId": "35msqswk5amtursscnaoudux23",
+        "rect": {
+          "h": 76,
+          "w": 132,
+          "x": 28,
+          "y": 58
+        }
+      },
+      {
+        "badges": [],
+        "depth": 0,
+        "icon": "lu:box",
+        "id": "cftfnjhlu2qwnbolie53sppjbc",
+        "kind": "unknown",
+        "label": "name",
+        "parentId": null,
+        "rect": {
+          "h": 76,
+          "w": 132,
+          "x": 204,
+          "y": 0
+        }
+      },
+      {
+        "badges": [],
+        "depth": 0,
+        "icon": "k8s:deploy",
+        "id": "dmvj47gmk7ae25nzbjpw2saakg",
+        "kind": "k8s_workload",
+        "label": "web",
+        "parentId": null,
+        "rect": {
+          "h": 76,
+          "w": 132,
+          "x": 352,
+          "y": 0
+        }
+      },
+      {
+        "badges": [
+          {
+            "kind": "tag",
+            "label": "env=prod"
+          }
+        ],
+        "depth": 0,
+        "icon": "lu:box",
+        "id": "hy74tgkh4xb6trfqesesslyqk2",
+        "kind": "unknown",
+        "label": "batch-1",
+        "parentId": null,
+        "rect": {
+          "h": 76,
+          "w": 132,
+          "x": 0,
+          "y": 178
+        }
+      },
+      {
+        "badges": [
+          {
+            "kind": "tag",
+            "label": "env=prod"
+          }
+        ],
+        "depth": 0,
+        "icon": "cb:virtual-machine",
+        "id": "yhgfhfmlzunoefnabkshmwcyvq",
+        "kind": "unknown",
+        "label": "vm-legacy-01",
+        "parentId": null,
+        "rect": {
+          "h": 76,
+          "w": 132,
+          "x": 148,
+          "y": 178
+        }
+      }
+    ],
+    "projection": "2d"
+  },
+  "schema": "cloudmap.scene/v1",
+  "snapshot": "fixture-mixed-declared"
+}

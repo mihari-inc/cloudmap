@@ -1,0 +1,17 @@
+{
+  "services": [
+    {
+      "name": "services/6F81-5844-456A",
+      "serviceId": "6F81-5844-456A",
+      "displayName": "Compute Engine",
+      "businessEntityName": "business-entities/GCP"
+    },
+    {
+      "name": "services/9662-B51E-5089",
+      "serviceId": "9662-B51E-5089",
+      "displayName": "Cloud SQL",
+      "businessEntityName": "business-entities/GCP"
+    }
+  ],
+  "nextPageToken": "SERVICES-PAGE-2"
+}

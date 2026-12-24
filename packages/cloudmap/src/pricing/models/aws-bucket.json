@@ -1,0 +1,36 @@
+{
+  "$comment": "Cost components of an S3 bucket. Stored bytes are knowable only when a normalizer filled the storage_gb hint; requests never are.",
+  "id": "aws.bucket",
+  "vendor": "aws",
+  "provider": "aws",
+  "kind": "bucket",
+  "service": "AmazonS3",
+  "components": [
+    {
+      "id": "s3.storage",
+      "name": "Stored data (Standard)",
+      "unit": "GB-Mo",
+      "quantity": { "kind": "hint", "hint": "storageGb", "usageDefault": 50 },
+      "price": {
+        "kind": "lookup",
+        "service": "AmazonS3",
+        "productFamily": "Storage",
+        "unit": "GB-Mo",
+        "attributes": { "storageClass": "General Purpose" }
+      }
+    },
+    {
+      "id": "s3.requests",
+      "name": "PUT, COPY, POST and LIST requests",
+      "unit": "Requests",
+      "quantity": { "kind": "usage", "default": 1000000 },
+      "price": {
+        "kind": "lookup",
+        "service": "AmazonS3",
+        "productFamily": "API Request",
+        "unit": "Requests",
+        "attributes": { "group": "S3-API-Tier1" }
+      }
+    }
+  ]
+}

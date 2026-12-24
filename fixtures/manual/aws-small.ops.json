@@ -1,0 +1,113 @@
+[
+  {
+    "op": "node.rename",
+    "field": "label",
+    "nodeId": "opg2gf7z5ucez3b7ap4qsycusx",
+    "label": "orders (first draft)",
+    "opId": "rename-orders",
+    "version": 1,
+    "versionNonce": 7,
+    "updated": 1788249600000,
+    "isDeleted": false,
+    "actor": "ana"
+  },
+  {
+    "op": "node.rename",
+    "field": "label",
+    "nodeId": "opg2gf7z5ucez3b7ap4qsycusx",
+    "label": "orders - migrating to Aurora",
+    "opId": "rename-orders",
+    "version": 2,
+    "versionNonce": 7,
+    "updated": 1788253200000,
+    "isDeleted": false,
+    "actor": "ana"
+  },
+  {
+    "op": "pin.set",
+    "field": "pin",
+    "nodeId": "dhciylseajwmzi6jlu26imjj7j",
+    "pin": { "x": 120, "y": 40 },
+    "opId": "pin-shop-web",
+    "version": 1,
+    "versionNonce": 11,
+    "updated": 1788249600000,
+    "isDeleted": false,
+    "actor": "ana"
+  },
+  {
+    "op": "note.add",
+    "field": "note",
+    "nodeId": "6ypuex6yd2m3vbyu73g3nnxfh5",
+    "noteId": "n1",
+    "body": "still on the old AMI; the rebuild is waiting on the network team",
+    "opId": "note-web-1",
+    "version": 1,
+    "versionNonce": 3,
+    "updated": 1788249600000,
+    "isDeleted": false,
+    "actor": "ana"
+  },
+  {
+    "op": "node.hide",
+    "field": "hidden",
+    "nodeId": "fucoj26qbc4gz5d5qfcw2w24tf",
+    "hidden": true,
+    "opId": "hide-web-sg",
+    "version": 1,
+    "versionNonce": 5,
+    "updated": 1788249600000,
+    "isDeleted": false,
+    "actor": "ana"
+  },
+  {
+    "op": "node.add",
+    "field": "label",
+    "nodeId": "dxnc2jnf4noebq2igpfghhosk3",
+    "label": "planned cache",
+    "kind": "cache",
+    "parentId": "o6offkrvuyj367jmujefsfdizp",
+    "opId": "add-cache",
+    "version": 1,
+    "versionNonce": 13,
+    "updated": 1788249600000,
+    "isDeleted": false,
+    "actor": "ana"
+  },
+  {
+    "op": "edge.add",
+    "relType": "manual:depends_on",
+    "from": "dxnc2jnf4noebq2igpfghhosk3",
+    "to": "opg2gf7z5ucez3b7ap4qsycusx",
+    "opId": "edge-cache-orders",
+    "version": 1,
+    "versionNonce": 17,
+    "updated": 1788249600000,
+    "isDeleted": false,
+    "actor": "ana"
+  },
+  {
+    "op": "cost.assume",
+    "field": "costAssumption",
+    "nodeId": "dxnc2jnf4noebq2igpfghhosk3",
+    "costAssumption": { "monthlyEstimate": 120, "currency": "EUR" },
+    "opId": "cost-cache",
+    "version": 1,
+    "versionNonce": 19,
+    "updated": 1788249600000,
+    "isDeleted": false,
+    "actor": "ana"
+  },
+  {
+    "op": "node.rename",
+    "field": "label",
+    "nodeId": "t76kzzbzrmwap2m6bf4bcykd5z",
+    "label": "web-2 (to be retired)",
+    "opId": "rename-web-2",
+    "version": 2,
+    "versionNonce": 23,
+    "updated": 1788253200000,
+    "isDeleted": true,
+    "actor": "ana"
+  }
+]

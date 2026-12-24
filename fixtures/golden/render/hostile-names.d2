@@ -1,0 +1,48 @@
+# hostile-names
+# snapshot: fixture-hostile-names
+direction: right
+hostilecontainer: {
+  label: "\"><script>alert(1)</script>"
+  nampersand: {
+    label: "R&D & <ops> &amp; &#x3C;"
+  }
+  nanchor: {
+    label: "<a href=\"https://example.invalid\">click</a>"
+  }
+  nbidioverride: {
+    label: "safeevilisolate"
+  }
+  ncdata: {
+    label: "]]><!--comment-->"
+  }
+  ncontrolchars: {
+    label: "tab here nul escape[31m"
+  }
+  ncssurl: {
+    label: "url(javascript:alert(1))"
+  }
+  neventhandler: {
+    label: "x\" onload=\"alert(1)"
+  }
+  njavascripturl: {
+    label: "javascript:alert(document.cookie)"
+  }
+  nlong4k: {
+    label: "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA…"
+  }
+  nnewlines: {
+    label: "line one line two line three"
+  }
+  nquotes: {
+    label: "it's a \"quoted\" name"
+  }
+  nscripttag: {
+    label: "\"><script>alert(1)</script>"
+  }
+  nunicode: {
+    label: "prod-eu éè 日本 🚀"
+  }
+}
+hostilecontainer.nscripttag -> hostilecontainer.njavascripturl: "it's a \"quoted\" name" {
+  style.stroke-dash: 3
+}

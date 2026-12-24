@@ -1,0 +1,122 @@
+# syntax=docker/dockerfile:1
+# SPDX-License-Identifier: MIT
+#
+# The image of the Kubernetes agent, `ghcr.io/mihari-inc/cloudmap`: what the
+# `cloudmap` container of the mihari-collector chart runs.
+#
+# Build it from the root of this repository:
+#   docker build -f Dockerfile.agent -t ghcr.io/mihari-inc/cloudmap:<version> .
+# and check it with `sh scripts/agent-image-test.sh <image>`.
+#
+# WHAT IT HOLDS. The CLI, the engine and the Kubernetes provider, built from
+# this checkout, with the production dependencies the lockfile pins. No cloud
+# provider package and no cloud SDK: the agent of an AWS, Azure or Google Cloud
+# account runs on that cloud's own compute, from what `deploy/` holds.
+#
+# WHAT IT LEAVES OUT. A shell, a package manager, `env`: the last stage is a
+# distroless image. The chart runs it as uid 65532 with a read-only root
+# filesystem and every capability dropped, and `scripts/agent-image-test.sh`
+# runs it under exactly those constraints.
+
+# Both by digest: the tag says which image was meant, the digest is what is
+# pulled. Renovate moves the two together.
+ARG BUILD_IMAGE=node:24-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
+ARG RUNTIME_IMAGE=gcr.io/distroless/nodejs22-debian12:nonroot@sha256:13593b7570658e8477de39e2f4a1dd25db2f836d68a0ba771251572d23bb4f8e
+
+# ── build ────────────────────────────────────────────────────────────────────
+# Node 24 here, 22 at run time: `.npmrc` sets engine-strict and a development
+# dependency of the workspace needs 24 to install; the packages target 22.13.
+# On the builder's own platform: what it produces is JavaScript, the same for
+# every platform the image is published for, so it runs once and never under
+# emulation.
+FROM --platform=$BUILDPLATFORM ${BUILD_IMAGE} AS build
+WORKDIR /src
+RUN corepack enable
+
+# The lockfile decides what is installed, and no dependency runs a lifecycle
+# script but esbuild (pnpm-workspace.yaml). `agent-image` is the workspace
+# package that says what the image holds; only it, the packages it depends on
+# and the workspace root (the build tools) are installed.
+COPY pnpm-lock.yaml pnpm-workspace.yaml package.json .npmrc ./
+COPY agent-image/package.json agent-image/
+COPY packages/cloudmap/package.json packages/cloudmap/
+COPY packages/k8s/package.json packages/k8s/
+COPY packages/cli/package.json packages/cli/
+RUN pnpm install --frozen-lockfile --workspace-root --filter "@mihari/cloudmap-agent-image..."
+COPY . .
+RUN pnpm --filter "@mihari/cloudmap-agent-image^..." build
+# LICENSE, NOTICE, the third-party notices and the two manifests `doctor` and
+# `icons fetch` read: what `prepack` copies into a package before it is packed.
+RUN pnpm --filter "@mihari/cloudmap-agent-image^..." exec node ../../scripts/sync-legal.mjs
+
+# The three packages as they would be published, with their production
+# dependencies as the lockfile resolves them, in ONE tree: the CLI and the
+# provider then resolve the same engine. Two copies would be two sets of error
+# classes and registries, and an error the provider throws would not be one
+# the CLI recognises.
+RUN pnpm --filter @mihari/cloudmap-agent-image --prod deploy --legacy /opt/cloudmap
+# What Node never loads: type declarations and source maps, close to half of the
+# tree. Licence files stay where each package put them.
+RUN find /opt/cloudmap -type f \
+      \( -name '*.map' -o -name '*.d.ts' -o -name '*.d.mts' -o -name '*.d.cts' \) -delete
+# What in the tree is built for a CPU, none of it loaded by the agent: the PNG
+# renderer's binaries, an optional dependency of the engine installed for the
+# builder's platform, and the `prebuilds/` of the `bare-*` packages, which the
+# Kubernetes client's `tar-fs` brings for a runtime that is not Node. Without
+# them the tree is the same for every platform, and a scanner finds no binary.
+RUN rm -rf /opt/cloudmap/node_modules/.pnpm/@resvg+resvg-js* \
+ && find /opt/cloudmap -type d -name prebuilds -prune -exec rm -rf {} +
+# The CLI tarball carries `deploy/`, the templates that deploy the agent on a
+# cloud's own compute. An agent running in a cluster deploys nothing.
+RUN rm -rf "$(realpath /opt/cloudmap/node_modules/@mihari/cloudmap-cli)/deploy"
+# The licence, the notice and the third-party notices at one path a reader
+# finds, beside the copy each package carries.
+RUN cp LICENSE NOTICE THIRD_PARTY_LICENSES.md /opt/cloudmap/
+# No link may leave the tree: one that names what was just removed, or a path
+# of this build stage, would point at nothing in the image.
+RUN find /opt/cloudmap -type l | while read -r link; do \
+      case "$(realpath "$link" 2> /dev/null || echo gone)" in \
+        /opt/cloudmap | /opt/cloudmap/*) ;; \
+        *) rm -f "$link" ;; \
+      esac; \
+    done
+
+# The command the chart names. The image has no `env` for the `#!/usr/bin/env
+# node` of the package's own bin to find, so the launcher names the runtime's
+# node by its path. No extension: Node reads it as CommonJS, where `import()` is
+# how an ES module is loaded.
+#
+# It also answers the two signals a pod is stopped with. The agent is PID 1 in
+# its container, and the kernel gives PID 1 no default action for a signal it
+# does not handle: without these lines every rollout would wait out the pod's
+# grace period and then kill it. Nothing is lost by stopping at once: the next
+# start pushes again, and a sequence number is never reused.
+RUN printf '%s\n' '#!/nodejs/bin/node' \
+      "process.on('SIGTERM', () => process.exit(143));" \
+      "process.on('SIGINT', () => process.exit(130));" \
+      "import('/opt/cloudmap/node_modules/@mihari/cloudmap-cli/bin/cloudmap.mjs');" > /opt/cloudmap-launcher \
+ && chmod 0755 /opt/cloudmap-launcher
+
+# ── runtime ──────────────────────────────────────────────────────────────────
+FROM ${RUNTIME_IMAGE}
+
+ARG VERSION=0.0.0
+ARG REVISION=unknown
+LABEL org.opencontainers.image.title="cloudmap agent" \
+      org.opencontainers.image.description="Kubernetes inventory agent of the cloudmap engine: discovers a cluster read-only and pushes a signed snapshot" \
+      org.opencontainers.image.source="https://github.com/mihari-inc/cloudmap" \
+      org.opencontainers.image.licenses="MIT AND Apache-2.0" \
+      org.opencontainers.image.version="${VERSION}" \
+      org.opencontainers.image.revision="${REVISION}"
+
+# Owned by root, read by everyone: the agent cannot rewrite its own code.
+COPY --from=build --chown=0:0 /opt/cloudmap /opt/cloudmap
+COPY --from=build --chown=0:0 /opt/cloudmap-launcher /usr/local/bin/cloudmap
+
+ENV NODE_ENV=production
+USER 65532:65532
+# No entrypoint: the chart names its command (`cloudmap`) and its arguments, and
+# `docker run <image> cloudmap doctor` runs what it says. The base image's own
+# entrypoint is `node`, which would take `cloudmap` for a script to load.
+ENTRYPOINT []
+CMD ["cloudmap", "--help"]

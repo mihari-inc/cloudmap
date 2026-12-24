@@ -1,0 +1,18 @@
+{
+  "$comment": "The Azure built-in Reader role, verbatim. cloudmap defines no custom role: Reader is the narrowest built-in grant that covers an Azure Resource Graph read of the control plane, it is already audited by Microsoft, and a custom role would be one more thing for a customer to review. Assign it at the scope you want mapped (management group, subscription, or a single resource group) — the scope, not the role, is what limits the blast radius.",
+  "roleName": "Reader",
+  "roleDefinitionId": "acdd72a7-3385-48ef-bd42-f606fba81ae7",
+  "roleDefinitionResourceId": "/providers/Microsoft.Authorization/roleDefinitions/acdd72a7-3385-48ef-bd42-f606fba81ae7",
+  "type": "Microsoft.Authorization/roleDefinitions",
+  "roleType": "BuiltInRole",
+  "description": "View all resources, but does not allow you to make any changes.",
+  "assignableScopes": ["/"],
+  "permissions": [
+    {
+      "actions": ["*/read"],
+      "notActions": [],
+      "dataActions": [],
+      "notDataActions": []
+    }
+  ]
+}

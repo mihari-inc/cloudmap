@@ -1,0 +1,65 @@
+// SPDX-License-Identifier: MIT
+
+/** Category fallbacks for Azure ARM namespaces and GCP APIs (phase 0, before their registries land). */
+import type { KnownCategory } from '../model/kinds.js';
+
+/** ARM namespace (lower-cased) -> category. */
+export const AZURE_NAMESPACE_CATEGORIES: Readonly<Record<string, KnownCategory>> = Object.freeze({
+  'microsoft.compute': 'compute',
+  'microsoft.containerservice': 'compute',
+  'microsoft.web': 'compute',
+  'microsoft.app': 'compute',
+  'microsoft.batch': 'compute',
+  'microsoft.containerinstance': 'compute',
+  'microsoft.network': 'networking',
+  'microsoft.cdn': 'networking',
+  'microsoft.apimanagement': 'networking',
+  'microsoft.storage': 'storage',
+  'microsoft.sql': 'database',
+  'microsoft.dbforpostgresql': 'database',
+  'microsoft.dbformysql': 'database',
+  'microsoft.documentdb': 'database',
+  'microsoft.cache': 'database',
+  'microsoft.servicebus': 'messaging',
+  'microsoft.eventhub': 'messaging',
+  'microsoft.eventgrid': 'messaging',
+  'microsoft.keyvault': 'security',
+  'microsoft.security': 'security',
+  'microsoft.managedidentity': 'access_control',
+  'microsoft.authorization': 'access_control',
+  'microsoft.resources': 'management',
+  'microsoft.management': 'management',
+  'microsoft.operationalinsights': 'monitoring',
+  'microsoft.insights': 'monitoring',
+  'microsoft.containerregistry': 'devops',
+  'microsoft.devops': 'devops',
+  'microsoft.cognitiveservices': 'ai',
+  'microsoft.machinelearningservices': 'ai',
+});
+
+/** GCP API prefix (`compute` of `compute.googleapis.com/Instance`) -> category. */
+export const GCP_API_CATEGORIES: Readonly<Record<string, KnownCategory>> = Object.freeze({
+  compute: 'compute',
+  container: 'compute',
+  run: 'compute',
+  cloudfunctions: 'compute',
+  appengine: 'compute',
+  storage: 'storage',
+  sqladmin: 'database',
+  redis: 'database',
+  bigquery: 'database',
+  bigtableadmin: 'database',
+  spanner: 'database',
+  firestore: 'database',
+  pubsub: 'messaging',
+  dns: 'dns',
+  iam: 'access_control',
+  cloudkms: 'security',
+  secretmanager: 'security',
+  cloudresourcemanager: 'management',
+  logging: 'monitoring',
+  monitoring: 'monitoring',
+  artifactregistry: 'devops',
+  cloudbuild: 'devops',
+  aiplatform: 'ai',
+});

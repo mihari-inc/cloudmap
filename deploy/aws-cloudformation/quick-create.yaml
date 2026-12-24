@@ -1,0 +1,475 @@
+# SPDX-License-Identifier: MIT
+#
+# Mihari cloud map agent, as a one-click CloudFormation stack.
+#
+# THE RULE THIS TEMPLATE EXISTS TO OBEY: no parameter here ever carries an
+# ingest token. A quick-create link puts its parameters in the QUERY STRING, and
+# a query string lands in browser history, in `Referer` headers, in corporate
+# proxies, in the AWS console's own access logs, in `DescribeStacks` output and
+# in CloudTrail. What travels instead is a single-use enrolment code that is
+# worth nothing after one exchange and nothing after sixty minutes, and the
+# Lambda trades it for the real credential on its first run, over TLS, in a
+# request body.
+#
+# NO SHORT TAGS. `!Ref` and `!GetAtt` are CloudFormation-specific YAML tags that
+# a plain parser refuses, and this file is machine-checked by the test suite.
+# Everything is written in the long `Ref:` / `Fn::GetAtt:` form so that any YAML
+# reader, and any reviewer's linter, can read it.
+
+AWSTemplateFormatVersion: '2010-09-09'
+
+Description: >-
+  Mihari cloud map agent: a read-only inventory Lambda that pushes a topology
+  snapshot on a schedule. It holds no cloud credential of ours and we hold none
+  of yours.
+
+Metadata:
+  AWS::CloudFormation::Interface:
+    ParameterGroups:
+      - Label:
+          default: Enrolment (from the Install page; both fields expire in 60 minutes)
+        Parameters:
+          - IngestUrl
+          - EnrolmentCode
+          - StackNonce
+      - Label:
+          default: Discovery
+        Parameters:
+          - Scope
+          - ScopeName
+          - Regions
+          - ScheduleMinutes
+      - Label:
+          default: Agent artefact (pinned)
+        Parameters:
+          - AgentBucket
+          - AgentObjectKey
+          - AgentObjectVersion
+      - Label:
+          default: Sizing
+        Parameters:
+          - MemorySize
+          - TimeoutSeconds
+          - LogRetentionDays
+    ParameterLabels:
+      EnrolmentCode:
+        default: Enrolment code (single use)
+      StackNonce:
+        default: Stack nonce
+
+Parameters:
+  IngestUrl:
+    Type: String
+    Description: Base URL of the cloud map ingest API, exactly as the Install page prints it.
+    AllowedPattern: '^https://[^/]+/v1/ingest/cloudmap$'
+    ConstraintDescription: must be an https URL ending in /v1/ingest/cloudmap.
+
+  EnrolmentCode:
+    Type: String
+    NoEcho: true
+    Description: >-
+      Single-use code from the Install page. This is NOT an ingest token: it buys
+      one, once, and expires 60 minutes after it was minted.
+    AllowedPattern: '^[A-Za-z0-9_-]{43}$'
+    MinLength: 43
+    MaxLength: 43
+    ConstraintDescription: must be the 43-character code the Install page generated.
+
+  StackNonce:
+    Type: String
+    NoEcho: true
+    Description: >-
+      Nonce minted with that code. The exchange requires the pair, so a code read
+      off somebody's screen cannot be redeemed from a stack the reader controls.
+    AllowedPattern: '^[0-9a-f]{32}$'
+    MinLength: 32
+    MaxLength: 32
+    ConstraintDescription: must be the 32-character hex nonce the Install page generated.
+
+  Scope:
+    Type: String
+    Description: Whole account, or only what this role can see.
+    Default: account
+    AllowedValues:
+      - account
+      - self
+
+  ScopeName:
+    Type: String
+    Description: Display name of this scope on the map. Empty uses the account id.
+    Default: ''
+
+  Regions:
+    Type: String
+    Description: Comma-separated region list. Empty means every enabled region.
+    Default: ''
+
+  ScheduleMinutes:
+    Type: Number
+    Description: Minutes between discovery passes. The first pass runs during stack creation, not at the first tick.
+    Default: 15
+    MinValue: 5
+    MaxValue: 1440
+
+  AgentBucket:
+    Type: String
+    Description: Bucket holding the published agent bundle, in this region.
+    MinLength: 3
+
+  AgentObjectKey:
+    Type: String
+    Description: Key of the agent bundle in that bucket.
+    MinLength: 1
+
+  AgentObjectVersion:
+    Type: String
+    Description: >-
+      Version id of that object. It is REQUIRED and has no default: an unpinned
+      S3 object is code that can change under a stack that has already been
+      reviewed and approved. The Install page fills this in.
+    MinLength: 1
+
+  MemorySize:
+    Type: Number
+    Description: Lambda memory in MB.
+    Default: 1024
+    MinValue: 512
+    MaxValue: 10240
+
+  TimeoutSeconds:
+    Type: Number
+    Description: Lambda timeout. Above roughly 10k resources, use the Fargate variant instead.
+    Default: 900
+    MinValue: 60
+    MaxValue: 900
+
+  LogRetentionDays:
+    Type: Number
+    Description: Retention of the agent's log group.
+    Default: 30
+
+Resources:
+  # Created EMPTY: no SecretString and no GenerateSecretString, so the secret has
+  # no current version and therefore no value. The agent writes the token it
+  # exchanges into it on its first run, which is why its role needs
+  # PutSecretValue as well as GetSecretValue.
+  AgentSecret:
+    Type: AWS::SecretsManager::Secret
+    Properties:
+      Name:
+        Fn::Sub: '${AWS::StackName}/credentials'
+      Description: Ingest token and agent signing key, written by the cloud map agent itself.
+
+  AgentLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName:
+        Fn::Sub: '/aws/lambda/${AWS::StackName}-agent'
+      RetentionInDays:
+        Ref: LogRetentionDays
+
+  AgentRole:
+    Type: AWS::IAM::Role
+    Properties:
+      Description: Read-only inventory access for the Mihari cloud map agent.
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Sid: CloudmapAgentAssumedByLambda
+            Effect: Allow
+            Action:
+              - sts:AssumeRole
+            Principal:
+              Service:
+                - lambda.amazonaws.com
+      Policies:
+        # BEGIN generated from packages/cloudmap/src/policy/aws.json
+        # Regenerate with: node deploy/aws-cloudformation/sync-policy.mjs
+        - PolicyName: CloudmapInventoryRead
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Sid: "CloudmapInventoryRead"
+                Effect: "Allow"
+                Action:
+                  - "sts:GetCallerIdentity"
+                  - "tag:GetResources"
+                  - "ec2:DescribeRegions"
+                  - "ec2:DescribeInstances"
+                  - "ec2:DescribeVpcs"
+                  - "ec2:DescribeSubnets"
+                  - "ec2:DescribeRouteTables"
+                  - "ec2:DescribeInternetGateways"
+                  - "ec2:DescribeNatGateways"
+                  - "ec2:DescribeVpnGateways"
+                  - "ec2:DescribeNetworkInterfaces"
+                  - "ec2:DescribeSecurityGroups"
+                  - "ec2:DescribeVolumes"
+                  - "ec2:DescribeAddresses"
+                  - "ec2:DescribeVpcPeeringConnections"
+                  - "ec2:DescribeTransitGatewayAttachments"
+                  - "ec2:DescribeAvailabilityZones"
+                  - "ec2:DescribeLaunchTemplateVersions"
+                  - "ec2:DescribeNetworkAcls"
+                  - "ec2:DescribeVpcEndpoints"
+                  - "ec2:DescribeTransitGateways"
+                  - "ec2:DescribeVpnConnections"
+                  - "ec2:DescribeCustomerGateways"
+                  - "elasticloadbalancing:DescribeLoadBalancers"
+                  - "elasticloadbalancing:DescribeListeners"
+                  - "elasticloadbalancing:DescribeTargetGroups"
+                  - "elasticloadbalancing:DescribeTargetHealth"
+                  - "elasticloadbalancing:DescribeTags"
+                  - "autoscaling:DescribeAutoScalingGroups"
+                  - "ecs:ListClusters"
+                  - "ecs:DescribeClusters"
+                  - "ecs:ListServices"
+                  - "ecs:DescribeServices"
+                  - "ecs:ListTasks"
+                  - "ecs:DescribeTasks"
+                  - "ecs:DescribeTaskDefinition"
+                  - "eks:ListClusters"
+                  - "eks:DescribeCluster"
+                  - "eks:ListNodegroups"
+                  - "eks:DescribeNodegroup"
+                  - "rds:DescribeDBInstances"
+                  - "rds:DescribeDBClusters"
+                  - "rds:DescribeDBSubnetGroups"
+                  - "rds:ListTagsForResource"
+                  - "lambda:ListFunctions"
+                  - "lambda:GetFunctionConfiguration"
+                  - "lambda:ListTags"
+                  - "s3:ListAllMyBuckets"
+                  - "s3:GetBucketLocation"
+                  - "s3:GetBucketTagging"
+                  - "sqs:ListQueues"
+                  - "sqs:GetQueueAttributes"
+                  - "sqs:ListQueueTags"
+                  - "sns:ListTopics"
+                  - "sns:GetTopicAttributes"
+                  - "sns:ListTagsForResource"
+                  - "dynamodb:ListTables"
+                  - "dynamodb:DescribeTable"
+                  - "dynamodb:ListTagsOfResource"
+                  - "cloudfront:ListDistributions"
+                  - "cloudfront:GetDistribution"
+                  - "cloudfront:ListTagsForResource"
+                  - "route53:ListHostedZones"
+                  - "route53:ListResourceRecordSets"
+                  - "route53:GetHostedZone"
+                  - "route53:ListTagsForResource"
+                  - "elasticache:DescribeCacheClusters"
+                  - "elasticache:DescribeReplicationGroups"
+                  - "elasticache:DescribeCacheSubnetGroups"
+                  - "elasticache:ListTagsForResource"
+                  - "elasticfilesystem:DescribeFileSystems"
+                  - "elasticfilesystem:DescribeMountTargets"
+                  - "fsx:DescribeFileSystems"
+                  - "redshift:DescribeClusters"
+                  - "redshift:DescribeClusterSubnetGroups"
+                  - "es:ListDomainNames"
+                  - "es:DescribeDomains"
+                  - "kinesis:ListStreams"
+                  - "kinesis:DescribeStreamSummary"
+                  - "events:ListEventBuses"
+                  - "wafv2:ListWebACLs"
+                  - "wafv2:GetWebACL"
+                  - "wafv2:ListResourcesForWebACL"
+                  - "acm:ListCertificates"
+                  - "acm:DescribeCertificate"
+                  - "ecr:DescribeRepositories"
+                  - "directconnect:DescribeConnections"
+                Resource: "*"
+              - Sid: "CloudmapApiGatewayRead"
+                Effect: "Allow"
+                Action: "apigateway:GET"
+                Resource:
+                  - "arn:aws:apigateway:*::/apis"
+                  - "arn:aws:apigateway:*::/apis/*"
+                  - "arn:aws:apigateway:*::/restapis"
+                  - "arn:aws:apigateway:*::/restapis/*"
+                  - "arn:aws:apigateway:*::/domainnames"
+                  - "arn:aws:apigateway:*::/domainnames/*"
+                  - "arn:aws:apigateway:*::/tags/*"
+              - Sid: "CloudmapOptInRegionsOptional"
+                Effect: "Allow"
+                Action:
+                  - "account:ListRegions"
+                Resource: "*"
+              - Sid: "CloudmapSelfCheck"
+                Effect: "Allow"
+                Action:
+                  - "iam:SimulatePrincipalPolicy"
+                  - "iam:GetContextKeysForPrincipalPolicy"
+                  - "iam:GetRole"
+                Resource: "${aws:PrincipalArn}"
+        # END generated from packages/cloudmap/src/policy/aws.json
+        # THE CREDENTIAL STORE. Two actions, one resource, its own statement.
+        #
+        # GetSecretValue alone reads nothing useful here and cannot store what
+        # the enrolment exchange returns, so every later run would present the
+        # same already-spent code and be refused for ever. PutSecretValue is
+        # what makes the enrolment stick. It is a separate policy from the
+        # inventory document above because that document must stay byte-
+        # identical to the published one: nothing may ever be appended to it.
+        - PolicyName: CloudmapAgentCredentialStore
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Sid: CloudmapAgentCredentialStore
+                Effect: Allow
+                Action:
+                  - secretsmanager:GetSecretValue
+                  - secretsmanager:PutSecretValue
+                Resource:
+                  - Ref: AgentSecret
+        - PolicyName: CloudmapAgentOwnLogs
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Sid: CloudmapAgentOwnLogs
+                Effect: Allow
+                Action:
+                  - logs:CreateLogStream
+                  - logs:PutLogEvents
+                Resource:
+                  - Fn::Sub: '${AgentLogGroup.Arn}:*'
+
+  AgentFunction:
+    Type: AWS::Lambda::Function
+    DependsOn:
+      - AgentLogGroup
+    Properties:
+      FunctionName:
+        Fn::Sub: '${AWS::StackName}-agent'
+      Description: Reads this account's inventory and pushes a cloud map snapshot to Mihari.
+      Runtime: nodejs22.x
+      Handler: index.handler
+      Architectures:
+        - arm64
+      Role:
+        Fn::GetAtt:
+          - AgentRole
+          - Arn
+      MemorySize:
+        Ref: MemorySize
+      Timeout:
+        Ref: TimeoutSeconds
+      Code:
+        S3Bucket:
+          Ref: AgentBucket
+        S3Key:
+          Ref: AgentObjectKey
+        # PINNED. Without a version id the stack deploys whatever is at that key
+        # at the moment CloudFormation happens to read it.
+        S3ObjectVersion:
+          Ref: AgentObjectVersion
+      Environment:
+        Variables:
+          CLOUDMAP_INGEST_URL:
+            Ref: IngestUrl
+          CLOUDMAP_SECRET_ARN:
+            Ref: AgentSecret
+          CLOUDMAP_SCOPE:
+            Ref: Scope
+          CLOUDMAP_SCOPE_NAME:
+            Ref: ScopeName
+          CLOUDMAP_REGIONS:
+            Ref: Regions
+          # The pair, and only the pair. CloudFormation has no way to write a
+          # custom Secrets Manager staging label, so the envelope the Terraform
+          # modules leave in the secret is passed here instead. Both parameters
+          # are NoEcho, so DescribeStacks and the console show them as `****`,
+          # and both are inert the moment the first run spends them: a spent
+          # code is refused with the same 410 as an unknown one.
+          CLOUDMAP_ENROLMENT_CODE:
+            Ref: EnrolmentCode
+          CLOUDMAP_STACK_NONCE:
+            Ref: StackNonce
+
+  # THE FIRST RUN IS FIRED DURING STACK CREATION.
+  #
+  # CloudFormation invokes this Lambda with `{ "RequestType": "Create", ... }`
+  # and waits for it to answer on the pre-signed URL it supplies. Creating the
+  # role, the function and the schedule takes minutes and the schedule then
+  # waits fifteen more, so without this a customer whose stack has just finished
+  # creating opens the product and finds an empty map.
+  #
+  # The handler answers FAILED only when the ENROLMENT fails, because that means
+  # the stack can never work and the fix is a fresh link. A discovery that comes
+  # back partial is a normal outcome and must not roll back a working install.
+  FirstRun:
+    Type: AWS::CloudFormation::CustomResource
+    DependsOn:
+      - AgentRole
+    Properties:
+      ServiceToken:
+        Fn::GetAtt:
+          - AgentFunction
+          - Arn
+      # Changing the pinned artefact re-runs it as an Update.
+      AgentObjectVersion:
+        Ref: AgentObjectVersion
+
+  Schedule:
+    Type: AWS::Events::Rule
+    Properties:
+      Name:
+        Fn::Sub: '${AWS::StackName}-schedule'
+      Description: Runs the cloud map agent on the configured interval.
+      ScheduleExpression:
+        Fn::Sub: 'rate(${ScheduleMinutes} minutes)'
+      State: ENABLED
+      Targets:
+        - Id: agent
+          Arn:
+            Fn::GetAtt:
+              - AgentFunction
+              - Arn
+          Input: '{"source":"schedule"}'
+
+  SchedulePermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      Action: lambda:InvokeFunction
+      FunctionName:
+        Fn::GetAtt:
+          - AgentFunction
+          - Arn
+      Principal: events.amazonaws.com
+      SourceArn:
+        Fn::GetAtt:
+          - Schedule
+          - Arn
+
+Outputs:
+  FunctionArn:
+    Description: ARN of the agent Lambda.
+    Value:
+      Fn::GetAtt:
+        - AgentFunction
+        - Arn
+
+  RoleArn:
+    Description: ARN of the read-only role the agent runs as.
+    Value:
+      Fn::GetAtt:
+        - AgentRole
+        - Arn
+
+  SecretArn:
+    Description: ARN of the secret the agent keeps its credentials in. An address, not a credential.
+    Value:
+      Ref: AgentSecret
+
+  LogGroupName:
+    Description: Log group carrying the agent's own output, including its fingerprint.
+    Value:
+      Ref: AgentLogGroup
+
+  FirstRunStatus:
+    Description: Status of the discovery pass fired during stack creation.
+    Value:
+      Fn::GetAtt:
+        - FirstRun
+        - status

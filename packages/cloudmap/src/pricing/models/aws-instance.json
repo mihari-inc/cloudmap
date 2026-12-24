@@ -1,0 +1,43 @@
+{
+  "$comment": "Cost components of an EC2 instance. Component shape read from Infracost's cost components and from c3x's TOML resource files; no code and no data copied from either.",
+  "id": "aws.instance",
+  "vendor": "aws",
+  "provider": "aws",
+  "kind": "instance",
+  "service": "AmazonEC2",
+  "components": [
+    {
+      "id": "ec2.instance-hours",
+      "name": "Instance usage",
+      "unit": "Hrs",
+      "quantity": { "kind": "hours" },
+      "price": {
+        "kind": "lookup",
+        "service": "AmazonEC2",
+        "productFamily": "Compute Instance",
+        "unit": "Hrs",
+        "attributes": {
+          "instanceType": { "hint": "instanceType" },
+          "operatingSystem": "Linux",
+          "tenancy": "Shared",
+          "preInstalledSw": "NA",
+          "capacitystatus": "Used"
+        }
+      }
+    },
+    {
+      "id": "ec2.data-transfer-out",
+      "name": "Data transfer out to the internet",
+      "unit": "GB",
+      "note": "No inventory can see how much data left this instance.",
+      "quantity": { "kind": "usage", "default": 100 },
+      "price": {
+        "kind": "lookup",
+        "service": "AWSDataTransfer",
+        "productFamily": "Data Transfer",
+        "unit": "GB",
+        "attributes": { "transferType": "AWS Outbound" }
+      }
+    }
+  ]
+}

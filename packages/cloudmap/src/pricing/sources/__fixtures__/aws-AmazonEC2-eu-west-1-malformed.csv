@@ -1,0 +1,7 @@
+"FormatVersion","v1.0"
+"Disclaimer","This pricing list is for informational purposes only."
+"Publication Date","2026-09-01T00:00:00Z"
+"Version","20260901000000"
+"OfferCode","AmazonEC2"
+"SKU","OfferTermCode","RateCode","TermType","Unit","Currency","serviceCode","Region Code","Product Family","Instance Type","Operating System","Tenancy","Pre Installed S/W","CapacityStatus"
+"EC2T3MEDLIN","JRTCKXETXF","EC2T3MEDLIN.JRTCKXETXF.6YS6EN2CT7","OnDemand","Hrs","USD","AmazonEC2","eu-west-1","Compute Instance","t3.medium","Linux","Shared","NA","Used"

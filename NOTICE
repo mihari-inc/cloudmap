@@ -1,0 +1,87 @@
+Mihari Cloudmap
+Copyright 2026 Mihari
+
+This product includes software developed at Mihari (https://mihari.io).
+Licensed under the MIT License (see LICENSE), except the files and the works
+attributed below, which are under the Apache License, Version 2.0. Its full text
+is Appendix C of THIRD_PARTY_LICENSES.md.
+
+Mihari Cloudmap is not affiliated with AWS Cloud Map.
+
+--------------------------------------------------------------------------
+Apache-2.0 works present in, or adapted into, this repository
+--------------------------------------------------------------------------
+
+This section carries only the attribution of works whose code, rules or data
+are actually present in the tree; an entry is added in the change that brings
+the work in, never earlier. A source file adapted from one of these works keeps
+the Apache-2.0 identifier on its first line and says on its second that Mihari
+changed it.
+
+Kubernetes Icons Set
+    Copyright The Kubernetes Authors.
+    Source: https://github.com/kubernetes/community (icons/), commit
+    e7a51e1eac426c250fdd7a2cd7992733c04d1ecb; the SVG files are vendored
+    unmodified under packages/cloudmap/src/icons/k8s/ together with the
+    upstream LICENSE and a checksum manifest. The set is offered under a
+    choice of Apache-2.0 or CC-BY-4.0; this product uses the Apache-2.0
+    option. The build step (packages/cloudmap/scripts/gen-icons.mts)
+    derives the sprite bodies from these files by stripping editor metadata
+    only; the artwork itself is unchanged. The Kubernetes logo is a
+    registered trademark of The Linux Foundation, and use of it as a
+    trademark is subject to The Linux Foundation's Trademark Usage
+    Guidelines at https://www.linuxfoundation.org/trademark-usage/.
+
+Carbon Icons
+    Copyright 2015 IBM Corp.
+    Source: https://github.com/carbon-design-system/carbon (packages/icons),
+    through the @iconify-json/carbon package. The glyphs listed in
+    packages/cloudmap/src/icons/picks.ts are bundled in
+    packages/cloudmap/src/icons/tier1.generated.ts, artwork unchanged.
+
+AWS service specification
+    Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+    Source: https://github.com/cdklabs/awscdk-service-spec, through the
+    @aws-cdk/aws-service-spec package. The list of AWS resource types in
+    packages/cloudmap/src/registry/aws-types.json is generated from it.
+
+Workload Discovery on AWS
+    Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+    Source: https://github.com/aws-solutions/workload-discovery-on-aws
+    (source/backend/discovery). Changed by Mihari: the rules that say which
+    field of an AWS resource links it to another one were rewritten against the
+    responses of the AWS SDK, in packages/aws/src/handlers/ and
+    packages/aws/src/relations/resolve.ts. No upstream file is included. The
+    upstream NOTICE reads, for that code:
+
+        Workload Discovery on AWS
+
+        Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+        Licensed under the Apache License Version 2.0 (the "License"). You may
+        not use this file except in compliance with the License. A copy of the
+        License is located at http://www.apache.org/licenses/ or in the
+        "license" file accompanying this file. This file is distributed on an
+        "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, express or
+        implied. See the License for the specific language governing permissions
+        and limitations under the License.
+
+    The rest of that NOTICE lists npm dependencies this product does not use
+    through it.
+
+Headlamp
+    Copyright 2025 The Kubernetes Authors.
+    Source: https://github.com/kubernetes-sigs/headlamp
+    (frontend/src/components/resourceMap/sources/definitions/relations.tsx).
+    Changed by Mihari: the relationship rules were rewritten against this
+    product's own model, in packages/k8s/src/relations.ts. The upstream NOTICE
+    lists contributors who did not sign the CNCF contributor agreement; none of
+    them is an author of that file.
+
+KubeDiagrams
+    Copyright the KubeDiagrams authors.
+    Source: https://github.com/philippemerle/KubeDiagrams
+    (bin/kube-diagrams.yaml). Changed by Mihari: the relationship rules were
+    rewritten against this product's own model, in packages/k8s/src/relations.ts.
+
+MIT and ISC works are not listed in this file; their notices are carried in
+THIRD_PARTY_LICENSES.md.

@@ -1,0 +1,68 @@
+node_modules/
+dist/
+coverage/
+*.tgz
+.DS_Store
+*.log
+.vitest-cache/
+.tsbuildinfo
+*.tsbuildinfo
+.pnpm-store/
+
+# legal files are copied into each package at pack time (scripts/sync-legal.mjs)
+packages/*/LICENSE
+packages/*/NOTICE
+packages/*/THIRD_PARTY_LICENSES.md
+packages/*/tools.manifest.json
+packages/*/icons.manifest.json
+
+# scratch output of the pack smoke test
+.pack-smoke/
+
+# --- complete 2026-09-07 (pre-commit) ---
+.env
+.env.*
+!.env.example
+.pack-artefacts/
+.vitest-reports/
+*.pem
+*.key
+*.p12
+*.seed
+
+# fixtures/perf/synthetic-{2k,5k}.json and fixtures/perf/10k.json are NOT ignored:
+# src/layout/pipeline.test.ts, scripts/bench-budgets.mjs and docs/perf.md read them,
+# so a clean clone must have them. Regenerate them byte-for-byte with
+# `pnpm --filter @mihari/cloudmap run gen:synthetic`. The 10k estate is the one
+# written minified — 9.9 MB on one line against 13 MB indented.
+
+# Harnais de diagnostic jetables (voir docs/perf.md) — jamais versionnés.
+*.tmp.mts
+src/**/zzprobe*.ts
+
+# deploy/: the Lambda bundle is staged locally by the Terraform module, and
+# `terraform init` writes a provider tree beside the module. Neither is source.
+deploy/**/.build/
+deploy/**/.terraform/
+deploy/**/.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+# The importers' fixtures are invented estates, and the tests read them.
+!fixtures/tfstate/*.tfstate.json
+!fixtures/tfstate/*.tfstate.golden.json
+# Variable files were the gap: the Install page hands the operator an enrolment
+# code and a stack nonce in enrolment.auto.tfvars, inside this very clone. The
+# printed recipe deletes it after the apply, but a pair that has not been spent
+# yet is live, and an unignored file is one `git add .` away from a fork.
+*.tfvars
+*.tfvars.json
+# Generated from the engine's own role list (scripts/sync-gcp-roles.mjs), it is
+# what gives the module its roles: a published copy without it grants none.
+!deploy/gcp-cloud-run-job/roles.auto.tfvars.json
+# `deploy/` is copied into packages/cli at pack time (scripts/sync-legal.mjs)
+packages/cli/deploy/
+
+# Playwright's own output for the playground browser job: reports and traces, never source.
+playground/test-results/
+playground/playwright-report/
+playground/.playwright/

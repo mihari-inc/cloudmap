@@ -1,0 +1,56 @@
+{
+  "provider": {
+    "aws": [
+      {
+        "region": "eu-west-1"
+      }
+    ]
+  },
+  "resource": {
+    "aws_vpc": {
+      "main": [
+        {
+          "cidr_block": "10.0.0.0/16",
+          "tags": {
+            "Name": "main"
+          }
+        }
+      ]
+    },
+    "aws_subnet": {
+      "private": [
+        {
+          "for_each": "${var.subnet_cidrs}",
+          "vpc_id": "${aws_vpc.main.id}",
+          "cidr_block": "${each.value}"
+        }
+      ]
+    },
+    "aws_instance": {
+      "web": [
+        {
+          "count": "${var.web_count}",
+          "instance_type": "t3.micro",
+          "subnet_id": "${aws_subnet.private[\"a\"].id}"
+        }
+      ]
+    }
+  },
+  "data": {
+    "aws_ami": {
+      "ubuntu": [
+        {
+          "most_recent": true
+        }
+      ]
+    }
+  },
+  "module": {
+    "logging": [
+      {
+        "source": "./modules/logging",
+        "bucket": "logs"
+      }
+    ]
+  }
+}

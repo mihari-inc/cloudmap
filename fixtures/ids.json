@@ -1,0 +1,39 @@
+{
+  "$comment": "Identity test vectors of the cloudmap.snapshot/v1 contract: id = base32(sha256(providerId|typeKey|account|nativeId))[0:26], lower-case RFC 4648 alphabet, no padding. Loaded unchanged by the package tests and by downstream consumers.",
+  "vectors": [
+    {
+      "name": "aws-ec2-instance-arn",
+      "provider": "aws",
+      "type": "AWS::EC2::Instance",
+      "typeKey": "AWS::EC2::Instance",
+      "account": "123456789012",
+      "nativeId": "arn:aws:ec2:eu-west-1:123456789012:instance/i-0abc123def456789a",
+      "id": "6ypuex6yd2m3vbyu73g3nnxfh5",
+      "urn": "cm:aws:123456789012:eu-west-1:AWS::EC2::Instance:i-0abc123def456789a"
+    },
+    {
+      "name": "kubernetes-deployment-uid-two-api-versions",
+      "provider": "kubernetes",
+      "type": "apps/v1/Deployment",
+      "typeKey": "apps/Deployment",
+      "account": "6f1d2c3b-4a5e-4f60-8b7c-9d0e1f2a3b4c",
+      "nativeId": "1b2c3d4e-5f60-4718-9a2b-3c4d5e6f7a8b",
+      "id": "5ux6aczj2gf3d5ijf4dropvlm6",
+      "urn": "cm:kubernetes:6f1d2c3b-4a5e-4f60-8b7c-9d0e1f2a3b4c:global:apps/v1/Deployment:shop/web",
+      "alsoListedAs": [
+        "apps/v1/Deployment",
+        "apps/v1beta2/Deployment"
+      ]
+    },
+    {
+      "name": "terraform-unaliased-address",
+      "provider": "terraform",
+      "type": "terraform:random_pet",
+      "typeKey": "terraform:random_pet",
+      "account": "tf:9c1e6a2e-3b7f-4d1a-8e2b-5f6a7b8c9d0e",
+      "nativeId": "tf:random_pet.name",
+      "id": "cftfnjhlu2qwnbolie53sppjbc",
+      "urn": "cm:terraform:tf%3A9c1e6a2e-3b7f-4d1a-8e2b-5f6a7b8c9d0e:global:terraform:random_pet:random_pet.name"
+    }
+  ]
+}

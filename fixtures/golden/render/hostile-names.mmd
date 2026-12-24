@@ -1,0 +1,18 @@
+architecture-beta
+    %% hostile-names
+    %% snapshot: fixture-hostile-names
+    group hostilecontainer(cloud)["#34;#62;#60;script#62;alert(1)#60;/script#62;"]
+    service nampersand(server)["R#38;D #38; #60;ops#62; #38;amp; #38;#35;x3C;"] in hostilecontainer
+    service nanchor(server)["#60;a href=#34;https://example.invalid#34;#62;click#60;/a#62;"] in hostilecontainer
+    service nbidioverride(server)["safeevilisolate"] in hostilecontainer
+    service ncdata(server)["#93;#93;#62;#60;!--comment--#62;"] in hostilecontainer
+    service ncontrolchars(server)["tab here nul escape#91;31m"] in hostilecontainer
+    service ncssurl(server)["url(javascript:alert(1))"] in hostilecontainer
+    service neventhandler(server)["x#34; onload=#34;alert(1)"] in hostilecontainer
+    service njavascripturl(server)["javascript:alert(document.cookie)"] in hostilecontainer
+    service nlong4k(server)["AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA…"] in hostilecontainer
+    service nnewlines(server)["line one line two line three"] in hostilecontainer
+    service nquotes(server)["it's a #34;quoted#34; name"] in hostilecontainer
+    service nscripttag(server)["#34;#62;#60;script#62;alert(1)#60;/script#62;"] in hostilecontainer
+    service nunicode(server)["prod-eu éè 日本 🚀"] in hostilecontainer
+    nscripttag:R --> L:njavascripturl

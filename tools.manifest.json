@@ -1,0 +1,57 @@
+{
+  "schema": "cloudmap.tools/v1",
+  "comment": "Optional external binaries the CLI can use when they are present. Nothing here is required: `cloudmap doctor` reports a missing entry and still exits 0. Each platform carries the sha256 of the pinned binary for that platform, as extracted from the release archive the maintainer downloaded and checked; an empty string means the version is not pinned yet, and doctor reports the tool as unverified. Nothing in this repository ever downloads one of these binaries.",
+  "tools": [
+    {
+      "name": "hcl2json",
+      "description": "Converts HCL to JSON so raw .tf files can be read without running Terraform.",
+      "optional": true,
+      "usedBy": "cloudmap import hcl --dir <dir> --blueprint",
+      "version": "",
+      "source": "https://github.com/tmccombs/hcl2json",
+      "license": "MIT",
+      "pinning": "Maintainer action, not an automated one: download the release archive of the chosen version for each platform from `source`, check it, extract the binary, and record `sha256(binary)` here together with the version. While a platform's sha256 is empty the tool is UNVERIFIED there: `cloudmap doctor` says so, and `cloudmap import hcl` refuses to execute it unless the operator passes --allow-unverified-tool. A digest that is present but does not match is refused whatever the flags say.",
+      "platforms": {
+        "darwin-arm64": { "sha256": "" },
+        "darwin-x64": { "sha256": "" },
+        "linux-arm64": { "sha256": "" },
+        "linux-x64": { "sha256": "" },
+        "win32-x64": { "sha256": "" }
+      }
+    },
+    {
+      "name": "prowler",
+      "description": "Cloud posture scanner. Runs IN THE CUSTOMER'S ESTATE under the customer's own identity and writes OCSF; cloudmap only maps what it wrote. It never runs in Mihari's worker, and Mihari never holds a cloud credential.",
+      "optional": true,
+      "usedBy": "cloudmap posture --provider <aws|azure|gcp|kubernetes> [--source prowler]",
+      "version": "",
+      "source": "https://github.com/prowler-cloud/prowler",
+      "license": "Apache-2.0",
+      "pinning": "Maintainer action, not an automated one: download the standalone release archive of the chosen version for each platform from `source`, check it, extract the binary, and record `sha256(binary)` here together with the version. While a platform's sha256 is empty the tool is UNVERIFIED there: `cloudmap doctor` says so, and `cloudmap posture` refuses to execute it unless the operator passes --allow-unverified-tool. A digest that is present but does not match is refused whatever the flags say. NOTE: an operator who installed Prowler with pip or pipx runs a console script generated on their own machine, whose digest is theirs alone and can never match a pinned one; that install stays unverified by nature and always needs the opt-out.",
+      "platforms": {
+        "darwin-arm64": { "sha256": "" },
+        "darwin-x64": { "sha256": "" },
+        "linux-arm64": { "sha256": "" },
+        "linux-x64": { "sha256": "" },
+        "win32-x64": { "sha256": "" }
+      }
+    },
+    {
+      "name": "kubescape",
+      "description": "Kubernetes posture scanner, the optional second source. Runs IN THE CUSTOMER'S CLUSTER under the customer's own kubeconfig; its report is adapted into the same detection findings Prowler emits, so one mapper serves both.",
+      "optional": true,
+      "usedBy": "cloudmap posture --provider kubernetes --source kubescape",
+      "version": "",
+      "source": "https://github.com/kubescape/kubescape",
+      "license": "Apache-2.0",
+      "pinning": "Same as prowler: the maintainer downloads the release archive for each platform, checks it, and records sha256(binary) with the version. Empty means UNVERIFIED, and an unverified binary only runs behind --allow-unverified-tool.",
+      "platforms": {
+        "darwin-arm64": { "sha256": "" },
+        "darwin-x64": { "sha256": "" },
+        "linux-arm64": { "sha256": "" },
+        "linux-x64": { "sha256": "" },
+        "win32-x64": { "sha256": "" }
+      }
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "version": 3,
+  "deployment": {
+    "manifest": {
+      "time": "2026-09-08T00:00:00.000Z",
+      "magic": "cm-fixture",
+      "version": "v3.152.0"
+    },
+    "secrets_providers": {
+      "type": "passphrase",
+      "state": { "salt": "v1:cm:fixture" }
+    },
+    "resources": [
+      {
+        "urn": "urn:pulumi:prod::cm-estate::pulumi:pulumi:Stack::cm-estate-prod",
+        "custom": false,
+        "type": "pulumi:pulumi:Stack",
+        "outputs": {}
+      },
+      {
+        "urn": "urn:pulumi:prod::cm-estate::pulumi:providers:aws::default_6_66_0",
+        "custom": true,
+        "id": "0f1e2d3c-4b5a-6978-8796-a5b4c3d2e1f0",
+        "type": "pulumi:providers:aws",
+        "inputs": { "region": "eu-west-1", "version": "6.66.0" },
+        "outputs": { "region": "eu-west-1", "version": "6.66.0" },
+        "parent": "urn:pulumi:prod::cm-estate::pulumi:pulumi:Stack::cm-estate-prod"
+      },
+      {
+        "urn": "urn:pulumi:prod::cm-estate::aws:ec2/vpc:Vpc::main",
+        "custom": true,
+        "id": "vpc-0a1b2c3d4e5f60718",
+        "type": "aws:ec2/vpc:Vpc",
+        "inputs": { "cidrBlock": "10.30.0.0/16", "tags": { "Name": "cm-pulumi-vpc" } },
+        "outputs": {
+          "arn": "arn:aws:ec2:eu-west-1:000000000000:vpc/vpc-0a1b2c3d4e5f60718",
+          "id": "vpc-0a1b2c3d4e5f60718",
+          "cidrBlock": "10.30.0.0/16",
+          "enableDnsHostnames": true,
+          "tags": { "Name": "cm-pulumi-vpc" }
+        },
+        "parent": "urn:pulumi:prod::cm-estate::pulumi:pulumi:Stack::cm-estate-prod",
+        "provider": "urn:pulumi:prod::cm-estate::pulumi:providers:aws::default_6_66_0::0f1e2d3c-4b5a-6978-8796-a5b4c3d2e1f0"
+      },
+      {
+        "urn": "urn:pulumi:prod::cm-estate::aws:ec2/subnet:Subnet::public",
+        "custom": true,
+        "id": "subnet-0aa11bb22cc33dd44",
+        "type": "aws:ec2/subnet:Subnet",
+        "inputs": { "cidrBlock": "10.30.1.0/24", "vpcId": "vpc-0a1b2c3d4e5f60718" },
+        "outputs": {
+          "arn": "arn:aws:ec2:eu-west-1:000000000000:subnet/subnet-0aa11bb22cc33dd44",
+          "id": "subnet-0aa11bb22cc33dd44",
+          "cidrBlock": "10.30.1.0/24",
+          "availabilityZone": "eu-west-1a",
+          "mapPublicIpOnLaunch": true,
+          "vpcId": "vpc-0a1b2c3d4e5f60718"
+        },
+        "parent": "urn:pulumi:prod::cm-estate::pulumi:pulumi:Stack::cm-estate-prod",
+        "dependencies": ["urn:pulumi:prod::cm-estate::aws:ec2/vpc:Vpc::main"],
+        "propertyDependencies": {
+          "vpcId": ["urn:pulumi:prod::cm-estate::aws:ec2/vpc:Vpc::main"]
+        }
+      },
+      {
+        "urn": "urn:pulumi:prod::cm-estate::aws:ec2/securityGroup:SecurityGroup::app",
+        "custom": true,
+        "id": "sg-0c1d2e3f40516273",
+        "type": "aws:ec2/securityGroup:SecurityGroup",
+        "inputs": { "vpcId": "vpc-0a1b2c3d4e5f60718" },
+        "outputs": {
+          "arn": "arn:aws:ec2:eu-west-1:000000000000:security-group/sg-0c1d2e3f40516273",
+          "id": "sg-0c1d2e3f40516273",
+          "name": "cm-pulumi-app",
+          "description": "application tier",
+          "vpcId": "vpc-0a1b2c3d4e5f60718"
+        },
+        "parent": "urn:pulumi:prod::cm-estate::pulumi:pulumi:Stack::cm-estate-prod",
+        "dependencies": ["urn:pulumi:prod::cm-estate::aws:ec2/vpc:Vpc::main"],
+        "propertyDependencies": {
+          "vpcId": ["urn:pulumi:prod::cm-estate::aws:ec2/vpc:Vpc::main"]
+        }
+      },
+      {
+        "urn": "urn:pulumi:prod::cm-estate::aws:ec2/instance:Instance::app",
+        "custom": true,
+        "id": "i-0123456789abcdef0",
+        "type": "aws:ec2/instance:Instance",
+        "inputs": { "instanceType": "t3.small" },
+        "outputs": {
+          "arn": "arn:aws:ec2:eu-west-1:000000000000:instance/i-0123456789abcdef0",
+          "id": "i-0123456789abcdef0",
+          "instanceType": "t3.small",
+          "ami": "ami-0a1b2c3d4e5f60718",
+          "availabilityZone": "eu-west-1a",
+          "privateIp": "10.30.1.17",
+          "subnetId": "subnet-0aa11bb22cc33dd44",
+          "vpcSecurityGroupIds": ["sg-0c1d2e3f40516273"],
+          "tags": { "Name": "cm-pulumi-app" }
+        },
+        "parent": "urn:pulumi:prod::cm-estate::pulumi:pulumi:Stack::cm-estate-prod",
+        "dependencies": [
+          "urn:pulumi:prod::cm-estate::aws:ec2/subnet:Subnet::public",
+          "urn:pulumi:prod::cm-estate::aws:ec2/securityGroup:SecurityGroup::app"
+        ],
+        "propertyDependencies": {
+          "subnetId": ["urn:pulumi:prod::cm-estate::aws:ec2/subnet:Subnet::public"],
+          "vpcSecurityGroupIds": ["urn:pulumi:prod::cm-estate::aws:ec2/securityGroup:SecurityGroup::app"]
+        }
+      },
+      {
+        "urn": "urn:pulumi:prod::cm-estate::aws:rds/instance:Instance::app",
+        "custom": true,
+        "id": "cm-pulumi-app-db",
+        "type": "aws:rds/instance:Instance",
+        "inputs": { "engine": "postgres" },
+        "outputs": {
+          "arn": "arn:aws:rds:eu-west-1:000000000000:db:cm-pulumi-app-db",
+          "id": "cm-pulumi-app-db",
+          "engine": "postgres",
+          "instanceClass": "db.t3.micro",
+          "publiclyAccessible": false,
+          "status": "available",
+          "vpcSecurityGroupIds": ["sg-0c1d2e3f40516273"],
+          "password": {
+            "4dabf18193072939515e22adb298388d": "1b47061264138c4ac30d75fd1eb44270",
+            "ciphertext": "AAABAKxTd1nS9c2Zv0p3gYQwMbF4N7mJ1aVhQeR6TzXcLp8="
+          }
+        },
+        "parent": "urn:pulumi:prod::cm-estate::pulumi:pulumi:Stack::cm-estate-prod",
+        "dependencies": ["urn:pulumi:prod::cm-estate::aws:ec2/securityGroup:SecurityGroup::app"],
+        "propertyDependencies": {
+          "vpcSecurityGroupIds": ["urn:pulumi:prod::cm-estate::aws:ec2/securityGroup:SecurityGroup::app"]
+        },
+        "additionalSecretOutputs": ["password"]
+      },
+      {
+        "urn": "urn:pulumi:prod::cm-estate::aws:s3/bucketV2:BucketV2::assets",
+        "custom": true,
+        "id": "cm-pulumi-assets",
+        "type": "aws:s3/bucketV2:BucketV2",
+        "inputs": { "bucket": "cm-pulumi-assets" },
+        "outputs": {
+          "arn": "arn:aws:s3:::cm-pulumi-assets",
+          "id": "cm-pulumi-assets",
+          "bucket": "cm-pulumi-assets",
+          "tags": { "Name": "cm-pulumi-assets" }
+        },
+        "parent": "urn:pulumi:prod::cm-estate::pulumi:pulumi:Stack::cm-estate-prod"
+      }
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "Resources": {
+    "SecretBox": {
+      "Type": "AWS::EC2::Instance",
+      "Properties": {
+        "InstanceType": "t3.small",
+        "SubnetId": "subnet-0aa11bb22cc33dd44",
+        "UserData": "IyEvYmluL2Jhc2gKZXhwb3J0IFRPS0VOPWh1bnRlcjI=",
+        "KeyName": "deploy-keypair",
+        "Tags": [
+          { "Key": "Name", "Value": "secret-box" },
+          { "Key": "access_key", "Value": "AKIAIOSFODNN7EXAMPLE" }
+        ]
+      }
+    },
+    "LeakyDatabase": {
+      "Type": "AWS::RDS::DBInstance",
+      "Properties": {
+        "Engine": "postgres",
+        "DBInstanceClass": "db.t3.micro",
+        "MasterUserPassword": "hunter2",
+        "Endpoint": "postgres://admin:hunter2@db.internal:5432/app"
+      }
+    },
+    "DeployKey": {
+      "Type": "AWS::EC2::KeyPair",
+      "Properties": {
+        "KeyName": "deploy",
+        "PublicKeyMaterial": "-----BEGIN RSA PRIVATE KEY-----\ncm-planted\n-----END RSA PRIVATE KEY-----"
+      }
+    }
+  }
+}

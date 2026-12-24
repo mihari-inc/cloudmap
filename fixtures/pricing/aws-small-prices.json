@@ -1,0 +1,21 @@
+{
+  "$comment": "Price cache covering exactly the products of fixtures/snapshots/aws-small.json, as `cloudmap price sync` would have written it. Recorded on 2026-09-01: no test in this repository calls a pricing API.",
+  "version": 1,
+  "currency": "EUR",
+  "asOf": "2026-09-01T00:00:00Z",
+  "confidence": "static",
+  "prices": [
+    { "vendor": "aws", "service": "AmazonEC2", "productFamily": "Compute Instance", "region": "eu-west-1", "unit": "Hrs", "amount": 0.0456,
+      "attributes": { "instanceType": "t3.medium", "operatingSystem": "Linux", "tenancy": "Shared", "preInstalledSw": "NA", "capacitystatus": "Used" } },
+    { "vendor": "aws", "service": "AWSDataTransfer", "productFamily": "Data Transfer", "region": "eu-west-1", "unit": "GB", "amount": 0.09,
+      "attributes": { "transferType": "AWS Outbound" } },
+    { "vendor": "aws", "service": "AWSELB", "productFamily": "Load Balancer-Application", "region": "eu-west-1", "unit": "Hrs", "amount": 0.027,
+      "attributes": { "usagetype": "LoadBalancerUsage" } },
+    { "vendor": "aws", "service": "AWSELB", "productFamily": "Load Balancer-Application", "region": "eu-west-1", "unit": "LCU-Hrs", "amount": 0.008,
+      "attributes": { "usagetype": "LCUUsage" } },
+    { "vendor": "aws", "service": "AmazonRDS", "productFamily": "Database Instance", "region": "eu-west-1", "unit": "Hrs", "amount": 0.203,
+      "attributes": { "instanceType": "db.m6g.large", "databaseEngine": "PostgreSQL", "deploymentOption": "Single-AZ" } },
+    { "vendor": "aws", "service": "AmazonRDS", "productFamily": "Database Storage", "region": "eu-west-1", "unit": "GB-Mo", "amount": 0.127,
+      "attributes": { "volumeType": "General Purpose" } }
+  ]
+}

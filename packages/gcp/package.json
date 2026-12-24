@@ -1,0 +1,55 @@
+{
+  "name": "@mihari/cloudmap-gcp",
+  "version": "0.1.0",
+  "description": "Google Cloud discovery provider for @mihari/cloudmap (Cloud Asset Inventory). Not affiliated with AWS Cloud Map.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mihari-inc/cloudmap.git",
+    "directory": "packages/gcp"
+  },
+  "homepage": "https://github.com/mihari-inc/cloudmap#readme",
+  "bugs": "https://github.com/mihari-inc/cloudmap/issues",
+  "keywords": [
+    "cloudmap",
+    "gcp",
+    "topology"
+  ],
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "NOTICE",
+    "THIRD_PARTY_LICENSES.md"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "prepack": "node ../../scripts/sync-legal.mjs"
+  },
+  "dependencies": {
+    "@mihari/cloudmap": "workspace:*"
+  },
+  "optionalDependencies": {
+    "@google-cloud/asset": "7.0.1"
+  }
+}

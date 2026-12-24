@@ -1,0 +1,618 @@
+{
+  "$comment": "DO NOT EDIT — generated from the zod model in packages/cloudmap/src/model by scripts/gen-schema.mts (`pnpm --filter @mihari/cloudmap run gen:schema`); CI fails when this file drifts from the model. Breaking-change policy: cloudmap.snapshot/v1 is frozen and additive-only. New OPTIONAL fields may be added in a minor release; renaming or removing a field, changing a type, tightening an enum or changing the resource id recipe (sha256 → base32, 26 chars) requires a new schema id (cloudmap.snapshot/v2) and a new file. Servers accept v1 and v2 side by side for a 12-month deprecation window; the `schema` field is mandatory. Open unions (kind, category, relationship type, group key) are plain strings here on purpose.",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/mihari-inc/cloudmap/main/packages/cloudmap/schema/cloudmap.snapshot.v1.json",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "type": "string",
+      "const": "cloudmap.snapshot/v1"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "=== contentHash(snapshot); content-derived and deterministic"
+    },
+    "takenAt": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "live",
+        "declared"
+      ],
+      "description": "live = observed; declared = from IaC state/plan"
+    },
+    "ref": {
+      "description": "Deploy sha or tfstate serial+lineage for declared snapshots",
+      "type": "string"
+    },
+    "scopes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ScopeRef"
+      }
+    },
+    "coverage": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Coverage"
+      }
+    },
+    "resources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Resource"
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Relationship"
+      }
+    },
+    "stats": {
+      "$ref": "#/$defs/SnapshotStats"
+    }
+  },
+  "required": [
+    "schema",
+    "id",
+    "takenAt",
+    "kind",
+    "scopes",
+    "coverage",
+    "resources",
+    "relationships",
+    "stats"
+  ],
+  "title": "cloudmap snapshot v1",
+  "description": "A complete, self-describing picture of an estate at one instant",
+  "$defs": {
+    "ScopeRef": {
+      "type": "object",
+      "properties": {
+        "provider": {
+          "type": "string",
+          "enum": [
+            "aws",
+            "azure",
+            "gcp",
+            "kubernetes",
+            "terraform"
+          ],
+          "description": "Target cloud after alias resolution; terraform only for unaliased rows"
+        },
+        "externalId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Equals Scope.account"
+        },
+        "name": {
+          "type": "string"
+        },
+        "platform": {
+          "type": "string"
+        },
+        "region": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "provider",
+        "externalId"
+      ]
+    },
+    "Coverage": {
+      "type": "object",
+      "properties": {
+        "provider": {
+          "type": "string",
+          "enum": [
+            "aws",
+            "azure",
+            "gcp",
+            "kubernetes",
+            "terraform"
+          ],
+          "description": "Target cloud after alias resolution; terraform only for unaliased rows"
+        },
+        "region": {
+          "type": "string"
+        },
+        "service": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "ok",
+            "denied",
+            "throttled",
+            "timeout",
+            "truncated",
+            "unsupported"
+          ]
+        },
+        "rows": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "error": {
+          "description": "Human-readable failure; the field is `error`, never `message`",
+          "type": "string"
+        }
+      },
+      "required": [
+        "provider",
+        "service",
+        "status"
+      ]
+    },
+    "Resource": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z2-7]{26}$",
+          "description": "base32(sha256(providerId|typeKey|account|nativeId))[0:26]"
+        },
+        "urn": {
+          "type": "string",
+          "pattern": "^cm:[a-z]+:[^:]+:[^:]+:.+$",
+          "description": "cm:<provider>:<account|clusterUid>:<region|global>:<type>:<local>"
+        },
+        "nativeId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "ARN | lower-cased ARM id | GCP full resource name | k8s metadata.uid | tf:<address>"
+        },
+        "akas": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Cross-system aliases: instance id, ENI id, IPs, DNS names, providerID, host.id …"
+        },
+        "provider": {
+          "type": "string",
+          "enum": [
+            "aws",
+            "azure",
+            "gcp",
+            "kubernetes",
+            "terraform"
+          ],
+          "description": "Target cloud after alias resolution; terraform only for unaliased rows"
+        },
+        "type": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Provider-native type, verbatim"
+        },
+        "kind": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Open union. Documented kinds: organization, account, folder, resource_group, region, availability_zone, network, subnet, network_interface, ip_address, route_table, route, internet_gateway, nat_gateway, vpn_gateway, customer_gateway, transit_gateway, dx_connection, gateway, peering, security_group, network_acl, firewall_rule, load_balancer, target_group, cdn, api, dns_zone, dns_record, certificate, instance, instance_group, container_cluster, node_pool, k8s_node, k8s_namespace, k8s_workload, k8s_pod, k8s_service, k8s_ingress, container, function, database, cache, queue, topic, stream, bucket, volume, snapshot, image, registry, secret, key, iam_role, iam_user, iam_policy, unknown. Consumers treat other values as unknown."
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Open union. Documented categories: compute, storage, networking, database, messaging, security, access_control, dns, management, monitoring, devops, ai, unknown."
+        },
+        "service": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "parentId": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-z2-7]{26}$",
+              "description": "base32(sha256(providerId|typeKey|account|nativeId))[0:26]"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Exactly one parent → a tree"
+        },
+        "placement": {
+          "type": "object",
+          "properties": {
+            "networkId": {
+              "type": "string",
+              "pattern": "^[a-z2-7]{26}$",
+              "description": "base32(sha256(providerId|typeKey|account|nativeId))[0:26]"
+            },
+            "subnetId": {
+              "type": "string",
+              "pattern": "^[a-z2-7]{26}$",
+              "description": "base32(sha256(providerId|typeKey|account|nativeId))[0:26]"
+            },
+            "zone": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "running",
+            "stopped",
+            "pending",
+            "terminated",
+            "available",
+            "creating",
+            "deleting",
+            "error",
+            "unknown"
+          ]
+        },
+        "stateRaw": {
+          "type": "string"
+        },
+        "tags": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+        },
+        "network": {
+          "type": "object",
+          "properties": {
+            "privateIps": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "publicIps": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "dnsNames": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "ports": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 65535
+              }
+            }
+          },
+          "required": [
+            "privateIps",
+            "publicIps",
+            "dnsNames"
+          ]
+        },
+        "exposure": {
+          "type": "string",
+          "enum": [
+            "public",
+            "internal",
+            "none",
+            "unknown"
+          ]
+        },
+        "size": {
+          "type": "object",
+          "properties": {
+            "cpu": {
+              "type": "number",
+              "minimum": 0
+            },
+            "memoryMb": {
+              "type": "number",
+              "minimum": 0
+            },
+            "storageGb": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        },
+        "cost": {
+          "type": "object",
+          "properties": {
+            "hints": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "type": [
+                  "string",
+                  "number"
+                ]
+              }
+            },
+            "monthlyEstimate": {
+              "type": "number",
+              "minimum": 0
+            },
+            "currency": {
+              "type": "string",
+              "enum": [
+                "USD",
+                "EUR"
+              ]
+            },
+            "confidence": {
+              "type": "string",
+              "enum": [
+                "live",
+                "static",
+                "usage",
+                "free"
+              ]
+            }
+          },
+          "required": [
+            "hints"
+          ]
+        },
+        "raw": {
+          "description": "Allowlisted per type, ≤ 32 KB, scrubbed; never env values or user data"
+        },
+        "rawHash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "sha256 of the canonical JSON of raw"
+        },
+        "provenance": {
+          "type": "object",
+          "properties": {
+            "source": {
+              "type": "string",
+              "enum": [
+                "aws-sdk",
+                "aws-config",
+                "azure-arg",
+                "gcp-cai",
+                "k8s-api",
+                "terraform-state",
+                "terraform-plan",
+                "pulumi",
+                "cloudformation",
+                "otel",
+                "manual"
+              ]
+            },
+            "observedAt": {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+            },
+            "firstSeenAt": {
+              "description": "Server fact; never fabricated by a pusher",
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+            },
+            "lastSeenAt": {
+              "description": "Server fact; never fabricated by a pusher",
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+            }
+          },
+          "required": [
+            "source",
+            "observedAt"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "urn",
+        "nativeId",
+        "akas",
+        "provider",
+        "type",
+        "kind",
+        "category",
+        "service",
+        "name",
+        "scope",
+        "parentId",
+        "state",
+        "tags",
+        "exposure",
+        "raw",
+        "rawHash",
+        "provenance"
+      ]
+    },
+    "Scope": {
+      "type": "object",
+      "properties": {
+        "provider": {
+          "type": "string",
+          "enum": [
+            "aws",
+            "azure",
+            "gcp",
+            "kubernetes",
+            "terraform"
+          ],
+          "description": "Target cloud after alias resolution; terraform only for unaliased rows"
+        },
+        "account": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Account id, subscription id, project id or cluster uid"
+        },
+        "region": {
+          "type": "string",
+          "minLength": 1
+        },
+        "zone": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "provider",
+        "account"
+      ]
+    },
+    "Relationship": {
+      "type": "object",
+      "properties": {
+        "key": {
+          "type": "string",
+          "description": "`${type}|${from}|${to}`"
+        },
+        "type": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[^|]+$",
+          "description": "Open union. Documented types: contains, attached_to, member_of, runs_on, routes_to, secured_by, depends_on, exposes, peers_with, represents."
+        },
+        "from": {
+          "type": "string",
+          "pattern": "^[a-z2-7]{26}$",
+          "description": "base32(sha256(providerId|typeKey|account|nativeId))[0:26]"
+        },
+        "to": {
+          "type": "string",
+          "pattern": "^[a-z2-7]{26}$",
+          "description": "base32(sha256(providerId|typeKey|account|nativeId))[0:26]"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "authoritative",
+            "inferred",
+            "declared"
+          ]
+        },
+        "source": {
+          "type": "string",
+          "enum": [
+            "aws-sdk",
+            "aws-config",
+            "azure-arg",
+            "gcp-cai",
+            "k8s-api",
+            "terraform-state",
+            "terraform-plan",
+            "pulumi",
+            "cloudformation",
+            "otel",
+            "manual"
+          ]
+        },
+        "attrs": {
+          "type": "object",
+          "properties": {
+            "port": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 65535
+            },
+            "protocol": {
+              "type": "string"
+            },
+            "path": {
+              "type": "string"
+            },
+            "rule": {
+              "type": "string"
+            }
+          }
+        },
+        "provenance": {
+          "description": "Optional on the wire; never hashed",
+          "type": "object",
+          "properties": {
+            "observedAt": {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+            },
+            "firstSeenAt": {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+            },
+            "lastSeenAt": {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+            }
+          },
+          "required": [
+            "observedAt"
+          ]
+        }
+      },
+      "required": [
+        "key",
+        "type",
+        "from",
+        "to",
+        "confidence",
+        "source"
+      ]
+    },
+    "SnapshotStats": {
+      "type": "object",
+      "properties": {
+        "resources": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "relationships": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "byKind": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        }
+      },
+      "required": [
+        "resources",
+        "relationships",
+        "byKind"
+      ]
+    }
+  }
+}

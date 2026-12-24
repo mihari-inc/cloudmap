@@ -1,0 +1,222 @@
+[
+  {
+    "metadata": {
+      "event_code": "rds_instance_no_public_access",
+      "product": { "name": "Prowler", "vendor_name": "Prowler", "version": "5.0.0", "uid": "prowler" },
+      "version": "1.3.0"
+    },
+    "class_uid": 2004,
+    "class_name": "Detection Finding",
+    "category_uid": 2,
+    "category_name": "Findings",
+    "type_uid": 200401,
+    "activity_name": "Create",
+    "time": 1757894400,
+    "severity": "Critical",
+    "severity_id": 5,
+    "status": "New",
+    "status_code": "FAIL",
+    "status_detail": "RDS Instance orders is set as publicly accessible.",
+    "finding_info": {
+      "uid": "prowler-aws-rds_instance_no_public_access-123456789012-eu-west-1-orders-1757894400",
+      "title": "Ensure there are no Public Accessible RDS instances.",
+      "desc": "Ensure there are no Public Accessible RDS instances.",
+      "created_time": 1757894400,
+      "product_uid": "prowler",
+      "types": ["Software and Configuration Checks"]
+    },
+    "resources": [
+      {
+        "uid": "arn:aws:rds:eu-west-1:123456789012:db:orders",
+        "name": "orders",
+        "type": "AwsRdsDbInstance",
+        "region": "eu-west-1",
+        "cloud_partition": "aws",
+        "group": { "name": "rds" },
+        "labels": ["env=prod"],
+        "data": { "details": "" }
+      }
+    ],
+    "remediation": {
+      "desc": "Do not allow public access to the RDS instance: set PubliclyAccessible to false.",
+      "references": ["aws rds modify-db-instance --db-instance-identifier orders --no-publicly-accessible"]
+    },
+    "risk_details": "A publicly reachable database is one credential away from a breach.",
+    "cloud": {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "account": { "uid": "123456789012", "name": "prod" }
+    },
+    "unmapped": { "categories": ["internet-exposed"], "compliance": { "CIS-2.0": ["2.3.3"] } }
+  },
+  {
+    "metadata": {
+      "event_code": "ec2_securitygroup_allow_ingress_from_internet_to_port_22",
+      "product": { "name": "Prowler", "vendor_name": "Prowler", "version": "5.0.0", "uid": "prowler" },
+      "version": "1.3.0"
+    },
+    "class_uid": 2004,
+    "class_name": "Detection Finding",
+    "category_uid": 2,
+    "type_uid": 200401,
+    "time": 1757894400,
+    "severity": "High",
+    "severity_id": 4,
+    "status": "New",
+    "status_code": "FAIL",
+    "status_detail": "Security group sg-0123456789abcdef0 has SSH open to 0.0.0.0/0.",
+    "finding_info": {
+      "uid": "prowler-aws-ec2_securitygroup_allow_ingress_from_internet_to_port_22-123456789012-eu-west-1-sg-0123456789abcdef0-1757894400",
+      "title": "Ensure no security groups allow ingress from 0.0.0.0/0 to port 22.",
+      "desc": "Ensure no security groups allow ingress from 0.0.0.0/0 to port 22.",
+      "created_time": 1757894400,
+      "product_uid": "prowler"
+    },
+    "resources": [
+      {
+        "uid": "arn:aws:ec2:eu-west-1:123456789012:security-group/sg-0123456789abcdef0",
+        "name": "shop-web-sg",
+        "type": "AwsEc2SecurityGroup",
+        "region": "eu-west-1",
+        "cloud_partition": "aws",
+        "group": { "name": "ec2" },
+        "labels": []
+      }
+    ],
+    "remediation": {
+      "desc": "Restrict the ingress rule to the CIDR ranges that must reach port 22.",
+      "references": []
+    },
+    "cloud": {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "account": { "uid": "123456789012", "name": "prod" }
+    },
+    "unmapped": { "categories": ["network"] }
+  },
+  {
+    "metadata": {
+      "event_code": "ec2_instance_imdsv2_enabled",
+      "product": { "name": "Prowler", "vendor_name": "Prowler", "version": "5.0.0", "uid": "prowler" },
+      "version": "1.3.0"
+    },
+    "class_uid": 2004,
+    "category_uid": 2,
+    "type_uid": 200401,
+    "time": 1757894400,
+    "severity": "Medium",
+    "severity_id": 3,
+    "status": "Suppressed",
+    "status_code": "PASS",
+    "status_detail": "EC2 Instance i-0abc123def456789a has IMDSv2 enabled and required.",
+    "finding_info": {
+      "uid": "prowler-aws-ec2_instance_imdsv2_enabled-123456789012-eu-west-1-i-0abc123def456789a-1757894400",
+      "title": "Check if EC2 instances have IMDSv2 enabled and required.",
+      "created_time": 1757894400,
+      "product_uid": "prowler"
+    },
+    "resources": [
+      {
+        "uid": "arn:aws:ec2:eu-west-1:123456789012:instance/i-0abc123def456789a",
+        "name": "shop-web-1",
+        "type": "AwsEc2Instance",
+        "region": "eu-west-1",
+        "group": { "name": "ec2" }
+      }
+    ],
+    "cloud": { "provider": "aws", "region": "eu-west-1", "account": { "uid": "123456789012" } }
+  },
+  {
+    "metadata": {
+      "event_code": "elbv2_insecure_ssl_ciphers",
+      "product": { "name": "Prowler", "vendor_name": "Prowler", "version": "5.0.0", "uid": "prowler" },
+      "version": "1.3.0"
+    },
+    "class_uid": 2004,
+    "category_uid": 2,
+    "type_uid": 200401,
+    "time": 1757894400,
+    "severity": "Medium",
+    "severity_id": 3,
+    "status": "New",
+    "status_code": "FAIL",
+    "status_detail": "ELBv2 shop-web has listeners with insecure SSL protocols or ciphers.",
+    "finding_info": {
+      "uid": "prowler-aws-elbv2_insecure_ssl_ciphers-123456789012-eu-west-1-shop-web-1757894400",
+      "title": "Check if Elastic Load Balancers have insecure SSL ciphers.",
+      "created_time": 1757894400,
+      "product_uid": "prowler"
+    },
+    "resources": [
+      {
+        "uid": "arn:aws:elasticloadbalancing:eu-west-1:123456789012:loadbalancer/app/shop-web/50dc6c495c0c9188",
+        "name": "shop-web",
+        "type": "AwsElbv2LoadBalancer",
+        "region": "eu-west-1",
+        "group": { "name": "elbv2" }
+      }
+    ],
+    "remediation": { "desc": "Use a security policy that only negotiates TLS 1.2 or above.", "references": [] },
+    "cloud": { "provider": "aws", "region": "eu-west-1", "account": { "uid": "123456789012" } },
+    "unmapped": { "categories": ["encryption"] }
+  },
+  {
+    "metadata": {
+      "event_code": "s3_bucket_public_access",
+      "product": { "name": "Prowler", "vendor_name": "Prowler", "version": "5.0.0", "uid": "prowler" },
+      "version": "1.3.0"
+    },
+    "class_uid": 2004,
+    "category_uid": 2,
+    "type_uid": 200401,
+    "time": 1757894400,
+    "severity": "High",
+    "severity_id": 4,
+    "status": "New",
+    "status_code": "FAIL",
+    "status_detail": "S3 Bucket shop-backups is publicly accessible.",
+    "finding_info": {
+      "uid": "prowler-aws-s3_bucket_public_access-123456789012-eu-west-1-shop-backups-1757894400",
+      "title": "Ensure there are no S3 buckets open to the Internet.",
+      "created_time": 1757894400,
+      "product_uid": "prowler"
+    },
+    "resources": [
+      {
+        "uid": "arn:aws:s3:::shop-backups",
+        "name": "shop-backups",
+        "type": "AwsS3Bucket",
+        "region": "eu-west-1",
+        "group": { "name": "s3" }
+      }
+    ],
+    "remediation": { "desc": "Enable the bucket-level public access block.", "references": [] },
+    "cloud": { "provider": "aws", "region": "eu-west-1", "account": { "uid": "123456789012" } }
+  },
+  {
+    "metadata": {
+      "event_code": "iam_root_hardware_mfa_enabled",
+      "product": { "name": "Prowler", "vendor_name": "Prowler", "version": "5.0.0", "uid": "prowler" },
+      "version": "1.3.0"
+    },
+    "class_uid": 2004,
+    "category_uid": 2,
+    "type_uid": 200401,
+    "time": 1757894400,
+    "severity": "Medium",
+    "severity_id": 3,
+    "status": "Other",
+    "status_code": "MANUAL",
+    "status_detail": "Hardware MFA for the root account must be confirmed by an operator.",
+    "finding_info": {
+      "uid": "prowler-aws-iam_root_hardware_mfa_enabled-123456789012-us-east-1-root-1757894400",
+      "title": "Ensure hardware MFA is enabled for the root account.",
+      "created_time": 1757894400,
+      "product_uid": "prowler"
+    },
+    "resources": [
+      { "uid": "arn:aws:iam::123456789012:root", "name": "root", "type": "AwsIamUser", "region": "us-east-1", "group": { "name": "iam" } }
+    ],
+    "cloud": { "provider": "aws", "region": "us-east-1", "account": { "uid": "123456789012" } }
+  }
+]

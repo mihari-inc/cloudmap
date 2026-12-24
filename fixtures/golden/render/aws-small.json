@@ -1,0 +1,441 @@
+{
+  "scene": {
+    "bands": [
+      {
+        "containerId": "35msqswk5amtursscnaoudux23",
+        "rect": {
+          "h": 270,
+          "w": 204,
+          "x": 60,
+          "y": 242
+        },
+        "zone": "eu-west-1a"
+      },
+      {
+        "containerId": "35msqswk5amtursscnaoudux23",
+        "rect": {
+          "h": 178,
+          "w": 352,
+          "x": 60,
+          "y": 528
+        },
+        "zone": "eu-west-1b"
+      },
+      {
+        "containerId": "o6offkrvuyj367jmujefsfdizp",
+        "rect": {
+          "h": 92,
+          "w": 296,
+          "x": 88,
+          "y": 586
+        },
+        "zone": "eu-west-1b"
+      },
+      {
+        "containerId": "v54nu3hyv4yowdx75e6iggqb42",
+        "rect": {
+          "h": 92,
+          "w": 148,
+          "x": 88,
+          "y": 392
+        },
+        "zone": "eu-west-1a"
+      }
+    ],
+    "bounds": {
+      "h": 766,
+      "w": 472,
+      "x": 0,
+      "y": 0
+    },
+    "edges": [
+      {
+        "confidence": "inferred",
+        "from": "6ypuex6yd2m3vbyu73g3nnxfh5",
+        "id": "depends_on|6ypuex6yd2m3vbyu73g3nnxfh5|opg2gf7z5ucez3b7ap4qsycusx",
+        "kind": "depends_on",
+        "points": [
+          [
+            162,
+            438
+          ],
+          [
+            162,
+            632
+          ]
+        ],
+        "to": "opg2gf7z5ucez3b7ap4qsycusx"
+      },
+      {
+        "confidence": "authoritative",
+        "from": "dhciylseajwmzi6jlu26imjj7j",
+        "id": "member_of|dhciylseajwmzi6jlu26imjj7j|o6offkrvuyj367jmujefsfdizp",
+        "kind": "member_of",
+        "points": [
+          [
+            154,
+            338
+          ],
+          [
+            236,
+            617
+          ]
+        ],
+        "to": "o6offkrvuyj367jmujefsfdizp"
+      },
+      {
+        "confidence": "authoritative",
+        "from": "dhciylseajwmzi6jlu26imjj7j",
+        "id": "routes_to|dhciylseajwmzi6jlu26imjj7j|dx6pu7xgem5zbkhkvyb2rg73us",
+        "kind": "routes_to",
+        "points": [
+          [
+            154,
+            338
+          ],
+          [
+            126,
+            188
+          ]
+        ],
+        "to": "dx6pu7xgem5zbkhkvyb2rg73us"
+      },
+      {
+        "confidence": "authoritative",
+        "from": "dx6pu7xgem5zbkhkvyb2rg73us",
+        "id": "routes_to|dx6pu7xgem5zbkhkvyb2rg73us|6ypuex6yd2m3vbyu73g3nnxfh5",
+        "kind": "routes_to",
+        "points": [
+          [
+            126,
+            188
+          ],
+          [
+            162,
+            438
+          ]
+        ],
+        "to": "6ypuex6yd2m3vbyu73g3nnxfh5"
+      },
+      {
+        "confidence": "authoritative",
+        "from": "dx6pu7xgem5zbkhkvyb2rg73us",
+        "id": "routes_to|dx6pu7xgem5zbkhkvyb2rg73us|t76kzzbzrmwap2m6bf4bcykd5z",
+        "kind": "routes_to",
+        "points": [
+          [
+            126,
+            188
+          ],
+          [
+            310,
+            632
+          ]
+        ],
+        "to": "t76kzzbzrmwap2m6bf4bcykd5z"
+      },
+      {
+        "confidence": "authoritative",
+        "from": "6ypuex6yd2m3vbyu73g3nnxfh5",
+        "id": "secured_by|6ypuex6yd2m3vbyu73g3nnxfh5|fucoj26qbc4gz5d5qfcw2w24tf",
+        "kind": "secured_by",
+        "points": [
+          [
+            162,
+            438
+          ],
+          [
+            274,
+            188
+          ]
+        ],
+        "to": "fucoj26qbc4gz5d5qfcw2w24tf"
+      },
+      {
+        "confidence": "authoritative",
+        "from": "dhciylseajwmzi6jlu26imjj7j",
+        "id": "secured_by|dhciylseajwmzi6jlu26imjj7j|fucoj26qbc4gz5d5qfcw2w24tf",
+        "kind": "secured_by",
+        "points": [
+          [
+            154,
+            338
+          ],
+          [
+            274,
+            188
+          ]
+        ],
+        "to": "fucoj26qbc4gz5d5qfcw2w24tf"
+      },
+      {
+        "confidence": "authoritative",
+        "from": "t76kzzbzrmwap2m6bf4bcykd5z",
+        "id": "secured_by|t76kzzbzrmwap2m6bf4bcykd5z|fucoj26qbc4gz5d5qfcw2w24tf",
+        "kind": "secured_by",
+        "points": [
+          [
+            310,
+            632
+          ],
+          [
+            274,
+            188
+          ]
+        ],
+        "to": "fucoj26qbc4gz5d5qfcw2w24tf"
+      }
+    ],
+    "nodes": [
+      {
+        "badges": [
+          {
+            "kind": "tag",
+            "label": "env=prod"
+          }
+        ],
+        "depth": 2,
+        "icon": "cb:virtual-private-cloud",
+        "id": "35msqswk5amtursscnaoudux23",
+        "kind": "network",
+        "label": "prod-vpc",
+        "parentId": "ws7vg37hjumjrvuyphrbo3p6q2",
+        "rect": {
+          "h": 626,
+          "w": 392,
+          "x": 40,
+          "y": 100
+        },
+        "status": "ok"
+      },
+      {
+        "badges": [
+          {
+            "kind": "tag",
+            "label": "env=prod"
+          },
+          {
+            "kind": "exposure",
+            "label": "public",
+            "severity": "degraded"
+          }
+        ],
+        "depth": 4,
+        "icon": "cb:virtual-machine",
+        "id": "6ypuex6yd2m3vbyu73g3nnxfh5",
+        "kind": "instance",
+        "label": "web-1",
+        "parentId": "v54nu3hyv4yowdx75e6iggqb42",
+        "rect": {
+          "h": 76,
+          "w": 132,
+          "x": 96,
+          "y": 400
+        },
+        "status": "ok"
+      },
+      {
+        "badges": [
+          {
+            "kind": "tag",
+            "label": "env=prod"
+          }
+        ],
+        "depth": 0,
+        "icon": "lu:building",
+        "id": "dejxrblawkadfi6xu7wtshlay5",
+        "kind": "account",
+        "label": "prod",
+        "parentId": null,
+        "rect": {
+          "h": 766,
+          "w": 472,
+          "x": 0,
+          "y": 0
+        },
+        "status": "ok"
+      },
+      {
+        "badges": [
+          {
+            "kind": "tag",
+            "label": "env=prod"
+          },
+          {
+            "kind": "exposure",
+            "label": "public",
+            "severity": "degraded"
+          }
+        ],
+        "depth": 4,
+        "icon": "cb:load-balancer-vpc",
+        "id": "dhciylseajwmzi6jlu26imjj7j",
+        "kind": "load_balancer",
+        "label": "shop-web",
+        "parentId": "v54nu3hyv4yowdx75e6iggqb42",
+        "rect": {
+          "h": 76,
+          "w": 132,
+          "x": 88,
+          "y": 300
+        },
+        "status": "ok"
+      },
+      {
+        "badges": [
+          {
+            "kind": "tag",
+            "label": "env=prod"
+          }
+        ],
+        "depth": 3,
+        "icon": "lu:target",
+        "id": "dx6pu7xgem5zbkhkvyb2rg73us",
+        "kind": "target_group",
+        "label": "shop-web",
+        "parentId": "35msqswk5amtursscnaoudux23",
+        "rect": {
+          "h": 76,
+          "w": 132,
+          "x": 60,
+          "y": 150
+        },
+        "status": "ok"
+      },
+      {
+        "badges": [
+          {
+            "kind": "tag",
+            "label": "env=prod"
+          }
+        ],
+        "depth": 3,
+        "icon": "lu:shield",
+        "id": "fucoj26qbc4gz5d5qfcw2w24tf",
+        "kind": "security_group",
+        "label": "web-sg",
+        "parentId": "35msqswk5amtursscnaoudux23",
+        "rect": {
+          "h": 76,
+          "w": 132,
+          "x": 208,
+          "y": 150
+        },
+        "status": "ok"
+      },
+      {
+        "badges": [
+          {
+            "kind": "tag",
+            "label": "env=prod"
+          }
+        ],
+        "depth": 3,
+        "icon": "lu:network",
+        "id": "o6offkrvuyj367jmujefsfdizp",
+        "kind": "subnet",
+        "label": "prod-private-b",
+        "parentId": "35msqswk5amtursscnaoudux23",
+        "rect": {
+          "h": 162,
+          "w": 336,
+          "x": 68,
+          "y": 536
+        },
+        "status": "ok"
+      },
+      {
+        "badges": [
+          {
+            "kind": "tag",
+            "label": "env=prod"
+          },
+          {
+            "kind": "exposure",
+            "label": "internal",
+            "severity": "degraded"
+          }
+        ],
+        "depth": 4,
+        "icon": "cb:data-base",
+        "id": "opg2gf7z5ucez3b7ap4qsycusx",
+        "kind": "database",
+        "label": "orders",
+        "parentId": "o6offkrvuyj367jmujefsfdizp",
+        "rect": {
+          "h": 76,
+          "w": 132,
+          "x": 96,
+          "y": 594
+        },
+        "status": "ok"
+      },
+      {
+        "badges": [
+          {
+            "kind": "tag",
+            "label": "env=prod"
+          },
+          {
+            "kind": "exposure",
+            "label": "internal",
+            "severity": "degraded"
+          }
+        ],
+        "depth": 4,
+        "icon": "cb:virtual-machine",
+        "id": "t76kzzbzrmwap2m6bf4bcykd5z",
+        "kind": "instance",
+        "label": "web-2",
+        "parentId": "o6offkrvuyj367jmujefsfdizp",
+        "rect": {
+          "h": 76,
+          "w": 132,
+          "x": 244,
+          "y": 594
+        },
+        "status": "ok"
+      },
+      {
+        "badges": [
+          {
+            "kind": "tag",
+            "label": "env=prod"
+          }
+        ],
+        "depth": 3,
+        "icon": "lu:network",
+        "id": "v54nu3hyv4yowdx75e6iggqb42",
+        "kind": "subnet",
+        "label": "prod-public-a",
+        "parentId": "35msqswk5amtursscnaoudux23",
+        "rect": {
+          "h": 254,
+          "w": 188,
+          "x": 68,
+          "y": 250
+        },
+        "status": "ok"
+      },
+      {
+        "badges": [],
+        "depth": 1,
+        "icon": "lu:globe",
+        "id": "ws7vg37hjumjrvuyphrbo3p6q2",
+        "kind": "region",
+        "label": "eu-west-1",
+        "parentId": "dejxrblawkadfi6xu7wtshlay5",
+        "rect": {
+          "h": 696,
+          "w": 432,
+          "x": 20,
+          "y": 50
+        },
+        "status": "ok"
+      }
+    ],
+    "projection": "2d"
+  },
+  "schema": "cloudmap.scene/v1",
+  "snapshot": "fixture-aws-small"
+}

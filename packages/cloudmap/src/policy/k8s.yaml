@@ -1,0 +1,64 @@
+# Least-privilege RBAC for the cloudmap Kubernetes agent.
+#
+# The ClusterRole is read-only: get/list/watch on the inventory kinds only.
+# `secrets` and `configmaps` are never listed and never watched, so no RBAC
+# verb on them appears below and the agent cannot read them even by mistake.
+#
+# The single non-read rule is `create` on `selfsubjectrulesreviews`, the
+# subject-access review the agent runs against itself at start-up to refuse to
+# run when it holds write verbs it should not have. It creates no object: the
+# API server answers the review in the response body.
+#
+# Apply with: kubectl apply -f cloudmap-k8s-rbac.yaml
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: cloudmap-agent
+rules:
+  - apiGroups: [""]
+    resources: ["namespaces", "nodes", "pods", "services", "persistentvolumeclaims", "persistentvolumes"]
+    verbs: ["get", "list", "watch"]
+  - apiGroups: ["apps"]
+    resources: ["deployments", "statefulsets", "daemonsets", "replicasets"]
+    verbs: ["get", "list", "watch"]
+  - apiGroups: ["batch"]
+    resources: ["jobs", "cronjobs"]
+    verbs: ["get", "list", "watch"]
+  - apiGroups: ["discovery.k8s.io"]
+    resources: ["endpointslices"]
+    verbs: ["get", "list", "watch"]
+  - apiGroups: ["networking.k8s.io"]
+    resources: ["ingresses", "ingressclasses", "networkpolicies"]
+    verbs: ["get", "list", "watch"]
+  - apiGroups: ["storage.k8s.io"]
+    resources: ["storageclasses"]
+    verbs: ["get", "list", "watch"]
+  - apiGroups: ["autoscaling"]
+    resources: ["horizontalpodautoscalers"]
+    verbs: ["get", "list", "watch"]
+# Optional: drop this rule when the Gateway API CRDs are not installed.
+  - apiGroups: ["gateway.networking.k8s.io"]
+    resources: ["gateways", "httproutes"]
+    verbs: ["get", "list", "watch"]
+# Start-up self-check only. Creates no object.
+  - apiGroups: ["authorization.k8s.io"]
+    resources: ["selfsubjectrulesreviews"]
+    verbs: ["create"]
+---
+# The agent's Ed25519 keypair lives in one pre-created Secret that the chart
+# owns. The Role below is namespaced and pinned by `resourceNames` to that one
+# object, with get/update/patch and never `create`: Kubernetes cannot scope
+# `create` by `resourceNames` (the object name is unknown at authorization
+# time), so a `create` rule would let this ServiceAccount create arbitrary
+# Secrets in the namespace. The Secret is therefore created empty by the
+# installer and the agent writes its keypair into the existing object.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: cloudmap-agent-key
+  namespace: cloudmap
+rules:
+  - apiGroups: [""]
+    resources: ["secrets"]
+    resourceNames: ["cloudmap-agent-key"]
+    verbs: ["get", "update", "patch"]

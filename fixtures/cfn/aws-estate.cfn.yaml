@@ -1,0 +1,103 @@
+# SPDX-License-Identifier: MIT
+# Small AWS estate written the way a hand-authored SAM template is: short-form
+# intrinsics throughout, a DependsOn, and two AWS::Serverless::* types that only
+# the SAM alias table can place.
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Estate fixture of the cloudmap CloudFormation importer
+
+Parameters:
+  Environment:
+    Type: String
+    Default: prod
+
+Resources:
+  Vpc:
+    Type: AWS::EC2::VPC
+    Properties:
+      CidrBlock: 10.20.0.0/16
+      EnableDnsHostnames: true
+      Tags:
+        - Key: Name
+          Value: cm-cfn-vpc
+        - Key: Environment
+          Value: !Ref Environment
+
+  PublicSubnet:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref Vpc
+      CidrBlock: 10.20.1.0/24
+      AvailabilityZone: eu-west-1a
+      MapPublicIpOnLaunch: true
+
+  PrivateSubnet:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref Vpc
+      CidrBlock: 10.20.2.0/24
+      AvailabilityZone: eu-west-1b
+
+  AppSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: application tier
+      VpcId: !Ref Vpc
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 443
+          ToPort: 443
+          CidrIp: 0.0.0.0/0
+
+  AppInstance:
+    Type: AWS::EC2::Instance
+    DependsOn: PrivateSubnet
+    Properties:
+      InstanceType: t3.small
+      ImageId: ami-0a1b2c3d4e5f60718
+      SubnetId: !Ref PublicSubnet
+      SecurityGroupIds:
+        - !GetAtt AppSecurityGroup.GroupId
+      Tags:
+        - Key: Name
+          Value: cm-cfn-app
+
+  AppLoadBalancer:
+    Type: AWS::ElasticLoadBalancingV2::LoadBalancer
+    Properties:
+      Scheme: internet-facing
+      Type: application
+      Subnets:
+        - !Ref PublicSubnet
+        - !Ref PrivateSubnet
+      SecurityGroupIds:
+        - !GetAtt AppSecurityGroup.GroupId
+
+  AppDatabase:
+    Type: AWS::RDS::DBInstance
+    Properties:
+      Engine: postgres
+      DBInstanceClass: db.t3.micro
+      AllocatedStorage: '20'
+      PubliclyAccessible: false
+      VPCSecurityGroups:
+        - !GetAtt AppSecurityGroup.GroupId
+      DBSubnetGroupName: !Sub '${Environment}-app-subnets'
+
+  AssetsBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub 'cm-cfn-${Environment}-assets'
+
+  ThumbnailFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Runtime: nodejs22.x
+      Handler: index.handler
+      MemorySize: 512
+      Timeout: 30
+
+  PublicApi:
+    Type: AWS::Serverless::Api
+    Properties:
+      StageName: !Ref Environment

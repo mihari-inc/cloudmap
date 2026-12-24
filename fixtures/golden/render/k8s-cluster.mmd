@@ -1,0 +1,16 @@
+architecture-beta
+    %% k8s-cluster
+    %% snapshot: fixture-k8s-cluster
+    group qohcc5ii7ucn3kjvfho7fhqgzi(cloud)["shop-eu"]
+    group 5wde6ws5bnqphxdklgjqlu6zdk(cloud)["shop"] in qohcc5ii7ucn3kjvfho7fhqgzi
+    group 5ux6aczj2gf3d5ijf4dropvlm6(server)["web"] in 5wde6ws5bnqphxdklgjqlu6zdk
+    group 6xcpfphwhoilobxuvepd2sbrp5(server)["web-7d9f8c6b5"] in 5ux6aczj2gf3d5ijf4dropvlm6
+    group ea62cp2achibxr65m3zfjn5ug7(server)["web-7d9f8c6b5-x2k9q"] in 6xcpfphwhoilobxuvepd2sbrp5
+    service e3g7yy3otcltpuk2ln26ieods3(server)["web"] in ea62cp2achibxr65m3zfjn5ug7
+    service knu3pa4u4i4qtlmkblpqcflnrb(server)["web"] in 5wde6ws5bnqphxdklgjqlu6zdk
+    service tepugzzm7hkxvt7ub2le3oakbx(server)["web"] in 5wde6ws5bnqphxdklgjqlu6zdk
+    service ibdd6keoqe4nudyenaeapydqg4(server)["ip-10-0-1-10.eu-west-1.compute.internal"] in qohcc5ii7ucn3kjvfho7fhqgzi
+    knu3pa4u4i4qtlmkblpqcflnrb:L --> R:e3g7yy3otcltpuk2ln26ieods3{group}
+    knu3pa4u4i4qtlmkblpqcflnrb:R --> L:tepugzzm7hkxvt7ub2le3oakbx
+    tepugzzm7hkxvt7ub2le3oakbx:L --> R:e3g7yy3otcltpuk2ln26ieods3{group}
+    e3g7yy3otcltpuk2ln26ieods3{group}:B --> T:ibdd6keoqe4nudyenaeapydqg4

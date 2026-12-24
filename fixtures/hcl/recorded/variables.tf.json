@@ -1,0 +1,19 @@
+{
+  "variable": {
+    "web_count": [
+      {
+        "type": "${number}",
+        "default": 2
+      }
+    ],
+    "subnet_cidrs": [
+      {
+        "type": "${map(string)}",
+        "default": {
+          "a": "10.0.1.0/24",
+          "b": "10.0.2.0/24"
+        }
+      }
+    ]
+  }
+}

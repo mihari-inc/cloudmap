@@ -1,0 +1,37 @@
+name: Importer request
+description: Ask for a new infrastructure-as-code importer or a new export format.
+labels: [importer]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Importers read machine-readable outputs (for example `terraform show -json`), never raw HCL.
+        Exports are additive writers on the scene graph (SVG, PNG, JSON, draw.io, D2, Mermaid...).
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options:
+        - Importer (new input format)
+        - Exporter (new output format)
+    validations:
+      required: true
+  - type: input
+    id: format
+    attributes:
+      label: Format and version
+      placeholder: "e.g. Pulumi stack export, CloudFormation template, CDK cloud assembly"
+    validations:
+      required: true
+  - type: textarea
+    id: sample
+    attributes:
+      label: Redacted sample
+      description: A minimal input (or expected output) with every id, account, hostname and secret redacted.
+    validations:
+      required: true
+  - type: textarea
+    id: mapping
+    attributes:
+      label: Mapping notes
+      description: How resource types, ids and relationships map onto the cloudmap model.

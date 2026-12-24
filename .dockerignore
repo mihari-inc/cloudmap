@@ -1,0 +1,37 @@
+# The context of Dockerfile.agent: sources, the lockfile and the legal files.
+# Everything a build writes, and everything the agent image does not hold.
+**/node_modules
+**/dist
+**/coverage
+**/.vite
+**/.vite-temp
+**/*.tgz
+**/*.log
+**/.tsbuildinfo
+**/*.tsbuildinfo
+.git
+.github
+.changeset
+.pack-smoke
+.pack-artefacts
+.vitest-cache
+.vitest-reports
+test-results
+fixtures
+playground
+docs
+deploy/**/.build
+deploy/**/.terraform
+packages/aws
+packages/azure
+packages/gcp
+packages/*/LICENSE
+packages/*/NOTICE
+packages/*/THIRD_PARTY_LICENSES.md
+packages/*/tools.manifest.json
+packages/*/icons.manifest.json
+.env
+.env.*
+*.pem
+*.key
+*.p12

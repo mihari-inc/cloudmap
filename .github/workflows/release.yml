@@ -1,0 +1,554 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+concurrency: release-${{ github.ref }}
+
+permissions:
+  contents: write
+  id-token: write
+
+jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+    permissions:
+      contents: read
+
+  # This repository is written by a mirror, so a version pull request opened here
+  # would be undone by the next synchronisation. Versions are set where the
+  # sources are kept (`.changeset/README.md`), and while a changeset is pending
+  # nothing is published: the commit already differs from the version it still
+  # names.
+  versions:
+    name: pending changesets
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      pending: ${{ steps.count.outputs.pending }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: are the versions settled?
+        id: count
+        run: |
+          set -euo pipefail
+          pending="$(find .changeset -name '*.md' ! -name README.md | wc -l | tr -d ' ')"
+          echo "pending=$pending" >> "$GITHUB_OUTPUT"
+          if [ "$pending" != "0" ]; then
+            {
+              echo "### Nothing published"
+              echo
+              echo "$pending changeset(s) are pending: run \`pnpm version-packages\` where the sources are kept."
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+  release:
+    name: npm (provenance)
+    needs: [ci, versions]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4.3.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "24"
+          cache: pnpm
+          registry-url: https://registry.npmjs.org
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+
+      - name: pack artefacts
+        run: |
+          mkdir -p .pack-artefacts
+          pnpm -r --filter './packages/*' exec pnpm pack --pack-destination "$GITHUB_WORKSPACE/.pack-artefacts"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: npm-tarballs
+          path: .pack-artefacts/*.tgz
+          if-no-files-found: error
+
+      - name: detect npm token
+        id: npm
+        env:
+          HAS_NPM_TOKEN: ${{ secrets.NPM_TOKEN != '' }}
+        run: echo "has_token=$HAS_NPM_TOKEN" >> "$GITHUB_OUTPUT"
+
+      # `pnpm release` skips the versions the registry already holds. The packages
+      # share one version, so a version is one tag and one GitHub release.
+      - name: publish
+        if: steps.npm.outputs.has_token == 'true' && needs.versions.outputs.pending == '0'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          NPM_CONFIG_PROVENANCE: "true"
+        run: |
+          set -euo pipefail
+          pnpm release
+          version="$(node -p "require('./packages/cli/package.json').version")"
+          if gh release view "v$version" >/dev/null 2>&1; then
+            echo "v$version is already released."
+            exit 0
+          fi
+          for log in packages/*/CHANGELOG.md; do
+            sed -n '1s/^# /## /p' "$log"
+            awk -v heading="## $version" '$0 == heading { on = 1; next } /^## / { on = 0 } on' "$log"
+          done > release-notes.md
+          gh release create "v$version" --target "$GITHUB_SHA" --title "v$version" --notes-file release-notes.md
+
+      - name: publish dry-run (no NPM_TOKEN configured)
+        if: steps.npm.outputs.has_token != 'true'
+        run: |
+          echo "NPM_TOKEN is not configured: running a publish dry-run only."
+          pnpm -r publish --access public --no-git-checks --dry-run
+
+  # ── The Lambda agent artefact ───────────────────────────────────────────────
+  #
+  # The zip the CloudFormation quick-create path deploys. The Terraform modules
+  # do NOT use it — they build their own bundle from the npm tarball, for the
+  # reasons `deploy/aws-lambda/build-bundle.mjs` sets out — so this job exists
+  # for a path that is still blocked (see `publish-agent-bucket` below). It runs
+  # anyway: an artefact built, checksummed and signed on every release is one
+  # that works the day the account exists, rather than one written in a hurry
+  # that week.
+  agent-artefact:
+    name: lambda agent zip · sha256 · cosign
+    needs: [release, versions]
+    runs-on: ubuntu-latest
+    permissions:
+      # `contents: write` attaches the zip to the release the job above just cut.
+      contents: write
+      # The same OIDC token npm provenance signs with. There is no cosign key in
+      # this repository and there must never be one: keyless means there is
+      # nothing to leak, nothing to rotate, and the signature names the workflow
+      # that made it.
+      id-token: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "24"
+
+      - name: the version to package
+        id: target
+        run: |
+          version="$(node -p "require('./packages/cli/package.json').version")"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          # The bundle installs @mihari/cloudmap-cli and its dependency tree
+          # from the registry, exactly as a customer's `terraform apply` would.
+          # Until that version is on the registry there is nothing to package,
+          # and packaging something else under its name would be a lie.
+          if npm view "@mihari/cloudmap-cli@$version" version >/dev/null 2>&1; then
+            echo "packageable=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "packageable=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: nothing to package yet
+        if: steps.target.outputs.packageable != 'true'
+        env:
+          VERSION: ${{ steps.target.outputs.version }}
+        run: |
+          {
+            echo "### Lambda agent artefact — not packaged"
+            echo
+            echo "\`@mihari/cloudmap-cli@$VERSION\` is not resolvable on the registry, so the"
+            echo "bundle cannot be built from the packages a customer would install. The"
+            echo "first run after that version is on npm packages it."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: pack the zip
+        if: steps.target.outputs.packageable == 'true'
+        id: pack
+        env:
+          VERSION: ${{ steps.target.outputs.version }}
+        run: |
+          # pipefail: without it the pipeline's status is `tee`'s, and a packer
+          # that failed would leave an empty pack.json and a green step.
+          set -euo pipefail
+          node deploy/aws-lambda/pack-artefact.mjs --version "$VERSION" --out dist-artefacts | tee pack.json
+          echo "sha256=$(node -p "require('./pack.json').sha256")" >> "$GITHUB_OUTPUT"
+
+      - name: the checksum file describes the file we wrote
+        if: steps.target.outputs.packageable == 'true'
+        working-directory: dist-artefacts
+        run: sha256sum -c "cloudmap-agent-${{ steps.target.outputs.version }}.zip.sha256"
+
+      - uses: sigstore/cosign-installer@398d4b0eeef1380460a10c8013a76f728fb906ac # v3.9.1
+        if: steps.target.outputs.packageable == 'true'
+
+      - name: sign the zip (keyless, GitHub OIDC)
+        if: steps.target.outputs.packageable == 'true'
+        working-directory: dist-artefacts
+        env:
+          BASE: cloudmap-agent-${{ steps.target.outputs.version }}
+        run: |
+          cosign sign-blob --yes \
+            --output-signature "$BASE.zip.sig" \
+            --output-certificate "$BASE.zip.pem" \
+            "$BASE.zip"
+
+      - name: verify the signature we just made
+        if: steps.target.outputs.packageable == 'true'
+        working-directory: dist-artefacts
+        env:
+          BASE: cloudmap-agent-${{ steps.target.outputs.version }}
+          IDENTITY: ${{ github.server_url }}/${{ github.repository }}/.github/workflows/release.yml@${{ github.ref }}
+        run: |
+          # A signature nobody verified is a file with an odd extension.
+          cosign verify-blob \
+            --certificate-identity "$IDENTITY" \
+            --certificate-oidc-issuer https://token.actions.githubusercontent.com \
+            --signature "$BASE.zip.sig" \
+            --certificate "$BASE.zip.pem" \
+            "$BASE.zip"
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: steps.target.outputs.packageable == 'true'
+        with:
+          name: lambda-agent-zip
+          path: dist-artefacts/*
+          if-no-files-found: error
+
+      - name: the digest, where a reader of the release will find it
+        if: steps.target.outputs.packageable == 'true'
+        env:
+          VERSION: ${{ steps.target.outputs.version }}
+          SHA256: ${{ steps.pack.outputs.sha256 }}
+          IDENTITY: ${{ github.server_url }}/${{ github.repository }}/.github/workflows/release.yml@${{ github.ref }}
+        run: |
+          cat > artefact-notes.md <<NOTES
+          ### Lambda agent artefact
+
+          \`cloudmap-agent-$VERSION.zip\` — the bundle the CloudFormation quick-create
+          path deploys. **sha256 \`$SHA256\`**
+
+          \`\`\`sh
+          sha256sum -c cloudmap-agent-$VERSION.zip.sha256
+          cosign verify-blob \\
+            --certificate-identity "$IDENTITY" \\
+            --certificate-oidc-issuer https://token.actions.githubusercontent.com \\
+            --signature cloudmap-agent-$VERSION.zip.sig \\
+            --certificate cloudmap-agent-$VERSION.zip.pem \\
+            cloudmap-agent-$VERSION.zip
+          \`\`\`
+
+          It is published to **no S3 bucket**: the quick-create path needs a
+          bucket Mihari does not have, and the supported way to deploy the agent is the
+          Terraform module in \`deploy/aws-lambda\`, which builds its own bundle from
+          the npm tarball and never fetches this zip.
+          NOTES
+          cat artefact-notes.md >> "$GITHUB_STEP_SUMMARY"
+
+      # The notes are written last, so a release that has them has every file, and
+      # a run that finds none starts over whatever an earlier one left behind.
+      # GitHub gives back notes with CRLF line ends.
+      - name: attach it to the release
+        if: steps.target.outputs.packageable == 'true' && needs.versions.outputs.pending == '0'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: ${{ steps.target.outputs.version }}
+        run: |
+          set -euo pipefail
+          tag="v$VERSION"
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            echo "no release tagged $tag; the zip stays a workflow artefact."
+            exit 0
+          fi
+          gh release view "$tag" --json body -q .body | tr -d '\r' > release-body.md
+          if grep -qxF "$(head -n 1 artefact-notes.md)" release-body.md; then
+            echo "$tag already carries its zip."
+            exit 0
+          fi
+          gh release upload "$tag" dist-artefacts/* --clobber
+          { echo; cat artefact-notes.md; } >> release-body.md
+          gh release edit "$tag" --notes-file release-body.md
+
+  # ── The Kubernetes agent image ───────────────────────────────────────────────
+  #
+  # `ghcr.io/<owner>/cloudmap:<version of @mihari/cloudmap-cli>`, the image the
+  # `cloudmap` container of the mihari-collector chart runs. Built from this
+  # commit by `Dockerfile.agent`: it needs nothing from the npm registry, nor the
+  # token the packages wait for.
+  #
+  # IT BUILDS AND CHECKS ON EVERY RELEASE RUN, AND PUBLISHES ONLY WHEN TOLD TO.
+  # Publishing an image cannot be undone — a tag is never moved, and a cluster may
+  # already run it — so a person decides. The repository variable
+  # `CLOUDMAP_PUBLISH_IMAGE` is the only switch this job reads; until it says
+  # `true` the job proves the image is buildable and publishes nothing. A version
+  # is published from the commit this job runs on when the switch is on, no
+  # changeset is pending and the version is absent: the image says which commit,
+  # in its `org.opencontainers.image.revision` label.
+  #
+  # A TAG IS NEVER MOVED. The chart pins `cloudmap.image.tag`, so a version the
+  # registry already holds is left alone: a new image needs a new version. The
+  # registry is asked, and only a plain "no such manifest" (404) lets the push
+  # go ahead; any other answer — an outage, a timeout, a refusal — fails the
+  # job, because an error read as "absent" would push over the tag.
+  #
+  # Actions are pinned by commit in every workflow: the jobs here hold the tokens
+  # that publish and sign, and restore the pnpm cache the others write.
+  agent-image:
+    name: agent image · sbom · cosign
+    needs: [ci, versions]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      # Pushes the image to this repository's owner on ghcr.io.
+      packages: write
+      # Keyless signing, with the same OIDC token as the Lambda zip above: no
+      # key in this repository, nothing to leak, nothing to rotate.
+      id-token: write
+    env:
+      IMAGE: ghcr.io/${{ github.repository_owner }}/cloudmap
+      REVISION: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: build it for this runner and check what the chart relies on
+        run: |
+          sh scripts/agent-image-build.sh cloudmap-agent:ci
+          sh scripts/agent-image-test.sh cloudmap-agent:ci
+
+      - name: the version, and whether it may be published
+        id: target
+        env:
+          PENDING: ${{ needs.versions.outputs.pending }}
+          PUBLISH: ${{ vars.CLOUDMAP_PUBLISH_IMAGE }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -eu
+          version="$(sh scripts/agent-image-build.sh --version)"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if [ "$PUBLISH" != "true" ]; then
+            echo "reason=the repository variable CLOUDMAP_PUBLISH_IMAGE is not \`true\`" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [ "$PENDING" != "0" ]; then
+            echo "reason=$PENDING changeset(s) are pending, so this commit is not what version $version names" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          # The registry's own answer, by status: 200 is "published", 404 is
+          # "absent", and nothing else is taken for either.
+          status="$(curl --silent --output /dev/null --write-out '%{http_code}' --max-time 30 \
+            --header "Authorization: Bearer $(printf '%s' "$GITHUB_TOKEN" | base64 | tr -d '\n')" \
+            --header 'Accept: application/vnd.oci.image.index.v1+json, application/vnd.docker.distribution.manifest.list.v2+json, application/vnd.oci.image.manifest.v1+json, application/vnd.docker.distribution.manifest.v2+json' \
+            "https://ghcr.io/v2/${IMAGE#ghcr.io/}/manifests/$version" || true)"
+          case "$status" in
+            200) echo "reason=$IMAGE:$version is already published, and a published tag is never moved" >> "$GITHUB_OUTPUT" ;;
+            404) echo "publish=true" >> "$GITHUB_OUTPUT" ;;
+            *)
+              echo "::error::could not tell whether $IMAGE:$version is published (registry answered '$status'); nothing was pushed"
+              exit 1
+              ;;
+          esac
+
+      - name: not published
+        if: steps.target.outputs.publish != 'true'
+        env:
+          VERSION: ${{ steps.target.outputs.version }}
+          REASON: ${{ steps.target.outputs.reason }}
+        run: |
+          {
+            echo "### Agent image — built and checked, not published"
+            echo
+            echo "\`$IMAGE:$VERSION\` was not pushed: $REASON."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3.7.0
+        if: steps.target.outputs.publish == 'true'
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      # The build stage runs once, on the runner's own platform, and produces a
+      # tree with nothing built for a CPU (`scripts/agent-image-test.sh` checks
+      # it), so the second platform costs one copy and no emulation.
+      - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3.12.0
+        if: steps.target.outputs.publish == 'true'
+
+      - name: push the image for both platforms
+        if: steps.target.outputs.publish == 'true'
+        id: push
+        uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6.19.2
+        with:
+          context: .
+          file: Dockerfile.agent
+          platforms: linux/amd64,linux/arm64
+          build-args: |
+            VERSION=${{ steps.target.outputs.version }}
+            REVISION=${{ github.sha }}
+          tags: ${{ env.IMAGE }}:${{ steps.target.outputs.version }}
+          push: true
+          # The SBOM and the signature below are the attestations; BuildKit's
+          # own would add a second, unsigned index entry to explain.
+          provenance: false
+          sbom: false
+
+      # What was pushed is a second build, in another builder, of what was
+      # checked above. It is checked again, by digest, BEFORE it is signed: an
+      # image that fails here stays unsigned, and `cosign verify` refuses it.
+      - name: check the image that was pushed
+        if: steps.target.outputs.publish == 'true'
+        env:
+          REF: ${{ env.IMAGE }}@${{ steps.push.outputs.digest }}
+        run: sh scripts/agent-image-test.sh "$REF"
+
+      - name: list what is in it (SPDX)
+        if: steps.target.outputs.publish == 'true'
+        uses: anchore/sbom-action@e22c389904149dbc22b58101806040fa8d37a610 # v0.24.0
+        with:
+          image: ${{ env.IMAGE }}@${{ steps.push.outputs.digest }}
+          format: spdx-json
+          output-file: cloudmap-agent.spdx.json
+          upload-artifact: true
+
+      - uses: sigstore/cosign-installer@398d4b0eeef1380460a10c8013a76f728fb906ac # v3.9.1
+        if: steps.target.outputs.publish == 'true'
+
+      - name: sign the image and attach its SBOM (keyless, GitHub OIDC)
+        if: steps.target.outputs.publish == 'true'
+        env:
+          REF: ${{ env.IMAGE }}@${{ steps.push.outputs.digest }}
+        run: |
+          # By digest, never by tag: a tag names whatever it points at today.
+          cosign sign --yes "$REF"
+          cosign attest --yes --type spdxjson --predicate cloudmap-agent.spdx.json "$REF"
+
+      - name: verify the signature and the attestation we just made
+        if: steps.target.outputs.publish == 'true'
+        env:
+          REF: ${{ env.IMAGE }}@${{ steps.push.outputs.digest }}
+          IDENTITY: ${{ github.server_url }}/${{ github.repository }}/.github/workflows/release.yml@${{ github.ref }}
+        run: |
+          # A signature nobody verified is a file with an odd extension.
+          cosign verify \
+            --certificate-identity "$IDENTITY" \
+            --certificate-oidc-issuer https://token.actions.githubusercontent.com \
+            "$REF" > /dev/null
+          cosign verify-attestation --type spdxjson \
+            --certificate-identity "$IDENTITY" \
+            --certificate-oidc-issuer https://token.actions.githubusercontent.com \
+            "$REF" > /dev/null
+
+      - name: the digest, where a reader of the run will find it
+        if: steps.target.outputs.publish == 'true'
+        env:
+          VERSION: ${{ steps.target.outputs.version }}
+          DIGEST: ${{ steps.push.outputs.digest }}
+          IDENTITY: ${{ github.server_url }}/${{ github.repository }}/.github/workflows/release.yml@${{ github.ref }}
+        run: |
+          {
+            echo "### Agent image"
+            echo
+            echo "\`$IMAGE:$VERSION\` — **\`$DIGEST\`**, for linux/amd64 and linux/arm64, built from \`$REVISION\`."
+            echo
+            echo '```sh'
+            echo "cosign verify \\"
+            echo "  --certificate-identity \"$IDENTITY\" \\"
+            echo "  --certificate-oidc-issuer https://token.actions.githubusercontent.com \\"
+            echo "  $IMAGE@$DIGEST"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  # ── The per-region bucket publication ───────────────────────────────────────
+  #
+  # BLOCKED: it needs a Mihari-owned AWS account for the per-region artefact
+  # buckets. While there is none this job publishes nothing, and the Terraform
+  # module is the supported path.
+  #
+  # IT IS PRESENT AND SKIPPED RATHER THAN ABSENT, because the assertions it runs
+  # are the whole security argument of that path and they are worth writing down
+  # while the reasoning is fresh: CloudFormation verifies NEITHER the cosign
+  # signature above NOR any checksum when it fetches `Code.S3Bucket` /
+  # `Code.S3Key`, so immutability is the only integrity control there is. See
+  # `deploy/aws-cloudformation/PUBLISHING.md`.
+  publish-agent-bucket:
+    name: per-region buckets (blocked — no AWS account)
+    needs: [agent-artefact, versions]
+    if: needs.versions.outputs.pending == '0'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: is there an account to publish into?
+        id: account
+        env:
+          HAS_ROLE: ${{ secrets.CLOUDMAP_ARTEFACT_ROLE_ARN != '' }}
+        run: echo "has_role=$HAS_ROLE" >> "$GITHUB_OUTPUT"
+
+      - name: skipped — no Mihari-owned AWS account
+        if: steps.account.outputs.has_role != 'true'
+        run: |
+          {
+            echo "### Per-region publication: skipped"
+            echo
+            echo "Blocked on a Mihari-owned AWS account for the per-region Lambda zip buckets."
+            echo "Unblocking it needs, in this order:"
+            echo
+            echo "1. the account, and a bucket per supported region, each **versioned**, with"
+            echo "   **Object Lock in COMPLIANCE mode** and **MFA delete** enabled;"
+            echo "2. a publishing role trusted by this repository's OIDC subject, stored as the"
+            echo "   \`CLOUDMAP_ARTEFACT_ROLE_ARN\` secret — which is the only switch this job reads."
+            echo
+            echo "Requirements and their reasons: \`deploy/aws-cloudformation/PUBLISHING.md\`."
+            echo "Until then the supported path is the Terraform module in \`deploy/aws-lambda\`."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        if: steps.account.outputs.has_role == 'true'
+        with:
+          name: lambda-agent-zip
+          path: dist-artefacts
+
+      - uses: aws-actions/configure-aws-credentials@7474bc4690e29a8392af63c5b98e7449536d5c3a # v4.3.1
+        if: steps.account.outputs.has_role == 'true'
+        with:
+          role-to-assume: ${{ secrets.CLOUDMAP_ARTEFACT_ROLE_ARN }}
+          aws-region: ${{ vars.CLOUDMAP_ARTEFACT_REGION }}
+
+      - name: publish, then describe exactly what S3 accepted
+        if: steps.account.outputs.has_role == 'true'
+        env:
+          BUCKET: ${{ vars.CLOUDMAP_ARTEFACT_BUCKET }}
+          REGION: ${{ vars.CLOUDMAP_ARTEFACT_REGION }}
+        run: |
+          set -euo pipefail
+          version="$(node -p "require('./packages/cli/package.json').version")"
+          base="cloudmap-agent-$version"
+          artefact_key="agent/$version/$base.zip"
+          template_key="stack/$version/quick-create.yaml"
+
+          # `--output json` because the version ids below are the pins, and a
+          # pin read out of a human-readable table is a pin nobody checked.
+          artefact_put="$(aws s3api put-object --bucket "$BUCKET" --key "$artefact_key" \
+            --body "dist-artefacts/$base.zip" --checksum-algorithm SHA256 --output json)"
+          template_put="$(aws s3api put-object --bucket "$BUCKET" --key "$template_key" \
+            --body deploy/aws-cloudformation/quick-create.yaml --checksum-algorithm SHA256 --output json)"
+
+          jq -n \
+            --arg version "$version" --arg region "$REGION" --arg bucket "$BUCKET" \
+            --arg artefactKey "$artefact_key" --arg templateKey "$template_key" \
+            --arg artefactVersion "$(echo "$artefact_put" | jq -r .VersionId)" \
+            --arg templateVersion "$(echo "$template_put" | jq -r .VersionId)" \
+            --arg artefactSha "$(node -p "require('./dist-artefacts/$base.manifest.json').sha256")" \
+            --arg templateSha "$(sha256sum deploy/aws-cloudformation/quick-create.yaml | cut -d' ' -f1)" \
+            --argjson versioning "$(aws s3api get-bucket-versioning --bucket "$BUCKET" --output json)" \
+            --argjson lock "$(aws s3api get-object-lock-configuration --bucket "$BUCKET" --output json)" \
+            '{
+              version: $version, region: $region, bucket: $bucket,
+              artefact: { key: $artefactKey, versionId: $artefactVersion, sha256: $artefactSha },
+              template: { key: $templateKey, versionId: $templateVersion, sha256: $templateSha,
+                          url: "https://\($bucket).s3.\($region).amazonaws.com/\($templateKey)?versionId=\($templateVersion)" },
+              manifest: { agentObjectVersion: $artefactVersion, agentSha256: $artefactSha, templateVersionId: $templateVersion },
+              bucketVersioning: $versioning, objectLock: $lock
+            }' > publication.json
+
+      - name: the publication is pinned, versioned and locked
+        if: steps.account.outputs.has_role == 'true'
+        run: node deploy/aws-cloudformation/verify-publication.mjs publication.json

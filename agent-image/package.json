@@ -1,0 +1,12 @@
+{
+  "name": "@mihari/cloudmap-agent-image",
+  "version": "0.0.0",
+  "private": true,
+  "description": "What the agent image holds: the CLI and the Kubernetes provider. Never published; it is a workspace package so that the lockfile pins the image's whole dependency tree and Dockerfile.agent deploys it in one piece.",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@mihari/cloudmap-cli": "workspace:*",
+    "@mihari/cloudmap-k8s": "workspace:*"
+  }
+}

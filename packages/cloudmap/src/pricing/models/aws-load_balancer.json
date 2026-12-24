@@ -1,0 +1,37 @@
+{
+  "$comment": "Cost components of an Application Load Balancer: fixed hours are knowable, LCU-hours are not.",
+  "id": "aws.load_balancer",
+  "vendor": "aws",
+  "provider": "aws",
+  "kind": "load_balancer",
+  "service": "AWSELB",
+  "components": [
+    {
+      "id": "alb.hours",
+      "name": "Load balancer hours",
+      "unit": "Hrs",
+      "quantity": { "kind": "hours" },
+      "price": {
+        "kind": "lookup",
+        "service": "AWSELB",
+        "productFamily": "Load Balancer-Application",
+        "unit": "Hrs",
+        "attributes": { "usagetype": "LoadBalancerUsage" }
+      }
+    },
+    {
+      "id": "alb.lcu-hours",
+      "name": "Capacity units (connections, rules, bandwidth)",
+      "unit": "LCU-Hrs",
+      "note": "An LCU is the largest of four traffic dimensions; none of them is in an inventory.",
+      "quantity": { "kind": "usage", "default": 730 },
+      "price": {
+        "kind": "lookup",
+        "service": "AWSELB",
+        "productFamily": "Load Balancer-Application",
+        "unit": "LCU-Hrs",
+        "attributes": { "usagetype": "LCUUsage" }
+      }
+    }
+  ]
+}

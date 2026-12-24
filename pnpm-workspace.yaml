@@ -1,0 +1,9 @@
+packages:
+  - 'packages/*'
+  # What Dockerfile.agent deploys; private, never published.
+  - 'agent-image'
+
+# pnpm 10 ignores dependency build scripts unless they are approved here.
+# esbuild (pulled by tsup) is the only dependency whose postinstall we run.
+onlyBuiltDependencies:
+  - esbuild

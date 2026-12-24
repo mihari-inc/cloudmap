@@ -1,0 +1,93 @@
+{
+  "skus": [
+    {
+      "name": "services/6F81-5844-456A/skus/D973-5D65-BAB2",
+      "skuId": "D973-5D65-BAB2",
+      "description": "Storage PD Capacity in Belgium",
+      "category": {
+        "serviceDisplayName": "Compute Engine",
+        "resourceFamily": "Storage",
+        "resourceGroup": "PDStandard",
+        "usageType": "OnDemand"
+      },
+      "serviceRegions": ["europe-west1"],
+      "pricingInfo": [
+        {
+          "effectiveTime": "2026-08-01T00:00:00Z",
+          "pricingExpression": {
+            "usageUnit": "GiBy.mo",
+            "usageUnitDescription": "gibibyte month",
+            "baseUnit": "By.s",
+            "baseUnitConversionFactor": 2823290880000,
+            "displayQuantity": 1,
+            "tieredRates": [
+              { "startUsageAmount": 0, "unitPrice": { "currencyCode": "USD", "units": "0", "nanos": 48000000 } }
+            ]
+          },
+          "currencyConversionRate": 1
+        }
+      ],
+      "serviceProviderName": "Google"
+    },
+    {
+      "name": "services/6F81-5844-456A/skus/AAAA-BBBB-CCCC",
+      "skuId": "AAAA-BBBB-CCCC",
+      "description": "Network Internet Egress from Americas to Americas",
+      "category": {
+        "serviceDisplayName": "Compute Engine",
+        "resourceFamily": "Network",
+        "resourceGroup": "ExternalIpAddress",
+        "usageType": "OnDemand"
+      },
+      "serviceRegions": ["global"],
+      "pricingInfo": [
+        {
+          "effectiveTime": "2026-08-01T00:00:00Z",
+          "pricingExpression": {
+            "usageUnit": "GiBy",
+            "usageUnitDescription": "gibibyte",
+            "baseUnit": "By",
+            "baseUnitConversionFactor": 1073741824,
+            "displayQuantity": 1,
+            "tieredRates": [
+              { "startUsageAmount": 0, "unitPrice": { "currencyCode": "USD", "units": "0", "nanos": 0 } },
+              { "startUsageAmount": 1024, "unitPrice": { "currencyCode": "USD", "units": "0", "nanos": 85000000 } }
+            ]
+          },
+          "currencyConversionRate": 1
+        }
+      ],
+      "serviceProviderName": "Google"
+    },
+    {
+      "name": "services/6F81-5844-456A/skus/DDDD-EEEE-FFFF",
+      "skuId": "DDDD-EEEE-FFFF",
+      "description": "Licensing Fee for SQL Server 2019 Standard in Belgium (CPU cost)",
+      "category": {
+        "serviceDisplayName": "Compute Engine",
+        "resourceFamily": "License",
+        "resourceGroup": "SqlServerStandard",
+        "usageType": "OnDemand"
+      },
+      "serviceRegions": ["europe-west1"],
+      "pricingInfo": [
+        {
+          "effectiveTime": "2026-08-01T00:00:00Z",
+          "pricingExpression": {
+            "usageUnit": "h",
+            "usageUnitDescription": "hour",
+            "baseUnit": "s",
+            "baseUnitConversionFactor": 3600,
+            "displayQuantity": 1,
+            "tieredRates": [
+              { "startUsageAmount": 1, "unitPrice": { "currencyCode": "USD", "units": "0", "nanos": 41000000 } }
+            ]
+          },
+          "currencyConversionRate": 1
+        }
+      ],
+      "serviceProviderName": "Google"
+    }
+  ],
+  "nextPageToken": ""
+}

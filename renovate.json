@@ -1,0 +1,33 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended", ":semanticCommits"],
+  "rangeStrategy": "pin",
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": ["before 6am on monday"]
+  },
+  "packageRules": [
+    {
+      "description": "One pinned @aws-sdk family: every client bumps in a single PR",
+      "groupName": "aws-sdk",
+      "matchPackageNames": ["@aws-sdk/**"],
+      "schedule": ["before 6am on monday"]
+    },
+    {
+      "description": "CloudFormation registry source used by the type codegen; weekly",
+      "matchPackageNames": ["@aws-cdk/aws-service-spec"],
+      "schedule": ["before 6am on monday"]
+    },
+    {
+      "description": "Copyleft exceptions: a bump must update THIRD_PARTY_LICENSES.md and the licence scripts in the same PR",
+      "matchPackageNames": ["elkjs", "@resvg/resvg-js"],
+      "labels": ["licence-review"],
+      "dependencyDashboardApproval": true
+    },
+    {
+      "description": "Everything else monthly",
+      "matchPackageNames": ["!@aws-sdk/**", "!@aws-cdk/aws-service-spec"],
+      "schedule": ["before 6am on the first day of the month"]
+    }
+  ]
+}

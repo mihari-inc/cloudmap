@@ -1,0 +1,291 @@
+{
+  "snapshot": {
+    "schema": "cloudmap.snapshot/v1",
+    "id": "10c8ca28f1316de34ea715bdf86d1ce0daf3fff96f7c56fa4d2f0cf7ee171542",
+    "takenAt": "2026-09-08T00:00:00.000Z",
+    "kind": "declared",
+    "ref": "pulumi@v3.152.0",
+    "scopes": [
+      {
+        "provider": "aws",
+        "externalId": "000000000000"
+      }
+    ],
+    "coverage": [],
+    "resources": [
+      {
+        "id": "5wxsrjn52acbkecdzgd36p4r7z",
+        "urn": "cm:aws:000000000000:eu-west-1:AWS::EC2::VPC:arn%3Aaws%3Aec2%3Aeu-west-1%3A000000000000%3Avpc/vpc-0a1b2c3d4e5f60718",
+        "nativeId": "arn:aws:ec2:eu-west-1:000000000000:vpc/vpc-0a1b2c3d4e5f60718",
+        "akas": [
+          "tf:urn:pulumi:prod::cm-estate::aws:ec2/vpc:Vpc::main",
+          "vpc-0a1b2c3d4e5f60718"
+        ],
+        "provider": "aws",
+        "type": "AWS::EC2::VPC",
+        "kind": "network",
+        "category": "networking",
+        "service": "ec2",
+        "name": "main",
+        "scope": {
+          "provider": "aws",
+          "account": "000000000000",
+          "region": "eu-west-1"
+        },
+        "parentId": null,
+        "state": "unknown",
+        "tags": {
+          "Name": "cm-pulumi-vpc"
+        },
+        "exposure": "unknown",
+        "raw": {
+          "cidr_block": "10.30.0.0/16",
+          "enable_dns_hostnames": true
+        },
+        "rawHash": "e8b67dc4ad0c7ca8042f52aef80386d7fe90e4945cf83368148cc223b9caa811",
+        "provenance": {
+          "source": "pulumi",
+          "observedAt": "2026-09-08T00:00:00.000Z"
+        }
+      },
+      {
+        "id": "hkwhipfstauwzzhmw6kg4s2te3",
+        "urn": "cm:aws:000000000000:eu-west-1:AWS::RDS::DBInstance:arn%3Aaws%3Ards%3Aeu-west-1%3A000000000000%3Adb%3Acm-pulumi-app-db",
+        "nativeId": "arn:aws:rds:eu-west-1:000000000000:db:cm-pulumi-app-db",
+        "akas": [
+          "tf:urn:pulumi:prod::cm-estate::aws:rds/instance:Instance::app",
+          "cm-pulumi-app-db"
+        ],
+        "provider": "aws",
+        "type": "AWS::RDS::DBInstance",
+        "kind": "database",
+        "category": "database",
+        "service": "rds",
+        "name": "app",
+        "scope": {
+          "provider": "aws",
+          "account": "000000000000",
+          "region": "eu-west-1"
+        },
+        "parentId": null,
+        "state": "available",
+        "stateRaw": "available",
+        "tags": {},
+        "exposure": "internal",
+        "cost": {
+          "hints": {
+            "instanceClass": "db.t3.micro",
+            "engine": "postgres"
+          }
+        },
+        "raw": {
+          "engine": "postgres",
+          "instance_class": "db.t3.micro",
+          "publicly_accessible": false
+        },
+        "rawHash": "f36c1056743c9165c2274b1321317bf4e0389db0726363ccd0b0f9ee7eb28318",
+        "provenance": {
+          "source": "pulumi",
+          "observedAt": "2026-09-08T00:00:00.000Z"
+        }
+      },
+      {
+        "id": "sbmoydhu625didprwd7gnnr4ay",
+        "urn": "cm:aws:000000000000:eu-west-1:AWS::EC2::Subnet:arn%3Aaws%3Aec2%3Aeu-west-1%3A000000000000%3Asubnet/subnet-0aa11bb22cc33dd44",
+        "nativeId": "arn:aws:ec2:eu-west-1:000000000000:subnet/subnet-0aa11bb22cc33dd44",
+        "akas": [
+          "tf:urn:pulumi:prod::cm-estate::aws:ec2/subnet:Subnet::public",
+          "subnet-0aa11bb22cc33dd44"
+        ],
+        "provider": "aws",
+        "type": "AWS::EC2::Subnet",
+        "kind": "subnet",
+        "category": "networking",
+        "service": "ec2",
+        "name": "public",
+        "scope": {
+          "provider": "aws",
+          "account": "000000000000",
+          "region": "eu-west-1",
+          "zone": "eu-west-1a"
+        },
+        "parentId": "5wxsrjn52acbkecdzgd36p4r7z",
+        "placement": {
+          "networkId": "5wxsrjn52acbkecdzgd36p4r7z",
+          "zone": "eu-west-1a"
+        },
+        "state": "unknown",
+        "tags": {},
+        "exposure": "unknown",
+        "raw": {
+          "cidr_block": "10.30.1.0/24",
+          "availability_zone": "eu-west-1a",
+          "map_public_ip_on_launch": true,
+          "vpc_id": "vpc-0a1b2c3d4e5f60718"
+        },
+        "rawHash": "51bed359270241866546784ba87731a32ba0575c063536e52eed2c693e04cf33",
+        "provenance": {
+          "source": "pulumi",
+          "observedAt": "2026-09-08T00:00:00.000Z"
+        }
+      },
+      {
+        "id": "spwpf23tsj3swpmwjuaqn4svlq",
+        "urn": "cm:aws:000000000000:eu-west-1:AWS::EC2::Instance:arn%3Aaws%3Aec2%3Aeu-west-1%3A000000000000%3Ainstance/i-0123456789abcdef0",
+        "nativeId": "arn:aws:ec2:eu-west-1:000000000000:instance/i-0123456789abcdef0",
+        "akas": [
+          "tf:urn:pulumi:prod::cm-estate::aws:ec2/instance:Instance::app",
+          "i-0123456789abcdef0"
+        ],
+        "provider": "aws",
+        "type": "AWS::EC2::Instance",
+        "kind": "instance",
+        "category": "compute",
+        "service": "ec2",
+        "name": "app",
+        "scope": {
+          "provider": "aws",
+          "account": "000000000000",
+          "region": "eu-west-1",
+          "zone": "eu-west-1a"
+        },
+        "parentId": "sbmoydhu625didprwd7gnnr4ay",
+        "placement": {
+          "subnetId": "sbmoydhu625didprwd7gnnr4ay",
+          "zone": "eu-west-1a"
+        },
+        "state": "unknown",
+        "tags": {
+          "Name": "cm-pulumi-app"
+        },
+        "network": {
+          "privateIps": [
+            "10.30.1.17"
+          ],
+          "publicIps": [],
+          "dnsNames": []
+        },
+        "exposure": "unknown",
+        "cost": {
+          "hints": {
+            "instanceType": "t3.small"
+          }
+        },
+        "raw": {
+          "instance_type": "t3.small",
+          "ami": "ami-0a1b2c3d4e5f60718",
+          "availability_zone": "eu-west-1a",
+          "subnet_id": "subnet-0aa11bb22cc33dd44",
+          "vpc_security_group_ids": [
+            "sg-0c1d2e3f40516273"
+          ]
+        },
+        "rawHash": "f721d17d314d7fed25aa4de77d704669aab5b3e027b0a04e6386448927146e1b",
+        "provenance": {
+          "source": "pulumi",
+          "observedAt": "2026-09-08T00:00:00.000Z"
+        }
+      },
+      {
+        "id": "ukxesckutkrsxlzqpvvao2g2rw",
+        "urn": "cm:aws:000000000000:eu-west-1:AWS::EC2::SecurityGroup:arn%3Aaws%3Aec2%3Aeu-west-1%3A000000000000%3Asecurity-group/sg-0c1d2e3f40516273",
+        "nativeId": "arn:aws:ec2:eu-west-1:000000000000:security-group/sg-0c1d2e3f40516273",
+        "akas": [
+          "tf:urn:pulumi:prod::cm-estate::aws:ec2/securityGroup:SecurityGroup::app",
+          "sg-0c1d2e3f40516273"
+        ],
+        "provider": "aws",
+        "type": "AWS::EC2::SecurityGroup",
+        "kind": "security_group",
+        "category": "security",
+        "service": "ec2",
+        "name": "app",
+        "scope": {
+          "provider": "aws",
+          "account": "000000000000",
+          "region": "eu-west-1"
+        },
+        "parentId": "5wxsrjn52acbkecdzgd36p4r7z",
+        "placement": {
+          "networkId": "5wxsrjn52acbkecdzgd36p4r7z"
+        },
+        "state": "unknown",
+        "tags": {},
+        "exposure": "unknown",
+        "raw": {
+          "description": "application tier",
+          "vpc_id": "vpc-0a1b2c3d4e5f60718"
+        },
+        "rawHash": "4c7c655d3f12283c2d64b16bc2810309227d657b2784f6fe4515827355663108",
+        "provenance": {
+          "source": "pulumi",
+          "observedAt": "2026-09-08T00:00:00.000Z"
+        }
+      },
+      {
+        "id": "yvuk7ubpq5nw3ww4czgl3mivhu",
+        "urn": "cm:aws:000000000000:global:AWS::S3::Bucket:arn%3Aaws%3As3%3A%3A%3Acm-pulumi-assets",
+        "nativeId": "arn:aws:s3:::cm-pulumi-assets",
+        "akas": [
+          "tf:urn:pulumi:prod::cm-estate::aws:s3/bucketV2:BucketV2::assets",
+          "cm-pulumi-assets"
+        ],
+        "provider": "aws",
+        "type": "AWS::S3::Bucket",
+        "kind": "bucket",
+        "category": "storage",
+        "service": "s3",
+        "name": "assets",
+        "scope": {
+          "provider": "aws",
+          "account": "000000000000"
+        },
+        "parentId": null,
+        "state": "unknown",
+        "tags": {
+          "Name": "cm-pulumi-assets"
+        },
+        "exposure": "unknown",
+        "raw": {
+          "arn": "arn:aws:s3:::cm-pulumi-assets",
+          "bucket": "cm-pulumi-assets"
+        },
+        "rawHash": "32a227107a3b97ca770fdab7c0021d7c50e2eff64df5701373e24957aa7b70f4",
+        "provenance": {
+          "source": "pulumi",
+          "observedAt": "2026-09-08T00:00:00.000Z"
+        }
+      }
+    ],
+    "relationships": [
+      {
+        "key": "secured_by|hkwhipfstauwzzhmw6kg4s2te3|ukxesckutkrsxlzqpvvao2g2rw",
+        "type": "secured_by",
+        "from": "hkwhipfstauwzzhmw6kg4s2te3",
+        "to": "ukxesckutkrsxlzqpvvao2g2rw",
+        "confidence": "declared",
+        "source": "pulumi"
+      },
+      {
+        "key": "secured_by|spwpf23tsj3swpmwjuaqn4svlq|ukxesckutkrsxlzqpvvao2g2rw",
+        "type": "secured_by",
+        "from": "spwpf23tsj3swpmwjuaqn4svlq",
+        "to": "ukxesckutkrsxlzqpvvao2g2rw",
+        "confidence": "declared",
+        "source": "pulumi"
+      }
+    ],
+    "stats": {
+      "resources": 6,
+      "relationships": 2,
+      "byKind": {
+        "bucket": 1,
+        "database": 1,
+        "instance": 1,
+        "network": 1,
+        "security_group": 1,
+        "subnet": 1
+      }
+    }
+  }
+}

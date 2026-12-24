@@ -1,0 +1,103 @@
+{
+  "name": "@mihari/cloudmap-aws",
+  "version": "0.1.0",
+  "description": "AWS discovery provider for @mihari/cloudmap. Not affiliated with AWS Cloud Map.",
+  "license": "MIT AND Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mihari-inc/cloudmap.git",
+    "directory": "packages/aws"
+  },
+  "homepage": "https://github.com/mihari-inc/cloudmap#readme",
+  "bugs": "https://github.com/mihari-inc/cloudmap/issues",
+  "keywords": [
+    "cloudmap",
+    "aws",
+    "topology"
+  ],
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./coverage": {
+      "import": {
+        "types": "./dist/coverage.d.ts",
+        "default": "./dist/coverage.js"
+      },
+      "require": {
+        "types": "./dist/coverage.d.cts",
+        "default": "./dist/coverage.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "types": "./dist/index.d.ts",
+  "typesVersions": {
+    "*": {
+      "coverage": [
+        "./dist/coverage.d.ts"
+      ]
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "NOTICE",
+    "THIRD_PARTY_LICENSES.md"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsup",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "prepack": "node ../../scripts/sync-legal.mjs"
+  },
+  "dependencies": {
+    "@aws-sdk/client-account": "3.1127.0",
+    "@aws-sdk/client-acm": "3.1127.0",
+    "@aws-sdk/client-api-gateway": "3.1127.0",
+    "@aws-sdk/client-apigatewayv2": "3.1127.0",
+    "@aws-sdk/client-auto-scaling": "3.1127.0",
+    "@aws-sdk/client-cloudfront": "3.1127.0",
+    "@aws-sdk/client-direct-connect": "3.1127.0",
+    "@aws-sdk/client-dynamodb": "3.1127.0",
+    "@aws-sdk/client-ec2": "3.1127.0",
+    "@aws-sdk/client-ecr": "3.1127.0",
+    "@aws-sdk/client-ecs": "3.1127.0",
+    "@aws-sdk/client-efs": "3.1127.0",
+    "@aws-sdk/client-eks": "3.1127.0",
+    "@aws-sdk/client-elastic-load-balancing-v2": "3.1127.0",
+    "@aws-sdk/client-elasticache": "3.1127.0",
+    "@aws-sdk/client-eventbridge": "3.1127.0",
+    "@aws-sdk/client-fsx": "3.1127.0",
+    "@aws-sdk/client-iam": "3.1127.0",
+    "@aws-sdk/client-kinesis": "3.1127.0",
+    "@aws-sdk/client-lambda": "3.1127.0",
+    "@aws-sdk/client-opensearch": "3.1127.0",
+    "@aws-sdk/client-rds": "3.1127.0",
+    "@aws-sdk/client-redshift": "3.1127.0",
+    "@aws-sdk/client-resource-groups-tagging-api": "3.1127.0",
+    "@aws-sdk/client-route-53": "3.1127.0",
+    "@aws-sdk/client-s3": "3.1127.0",
+    "@aws-sdk/client-sns": "3.1127.0",
+    "@aws-sdk/client-sqs": "3.1127.0",
+    "@aws-sdk/client-sts": "3.1127.0",
+    "@aws-sdk/client-wafv2": "3.1127.0",
+    "@aws-sdk/credential-providers": "3.1127.0",
+    "@mihari/cloudmap": "workspace:*"
+  },
+  "devDependencies": {
+    "aws-sdk-client-mock": "4.1.0"
+  }
+}

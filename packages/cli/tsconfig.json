@@ -1,0 +1,11 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "paths": {
+      "@mihari/cloudmap": ["../cloudmap/src/index.ts"],
+      "@mihari/cloudmap/*": ["../cloudmap/src/*/index.ts"]
+    }
+  },
+  "include": ["src/**/*.ts"]
+}

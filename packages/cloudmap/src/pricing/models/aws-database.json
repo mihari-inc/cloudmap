@@ -1,0 +1,47 @@
+{
+  "$comment": "Cost components of an RDS instance. Single-AZ on-demand is assumed; Multi-AZ, read replicas, backups beyond the free allocation and I/O are not priced here.",
+  "id": "aws.database",
+  "vendor": "aws",
+  "provider": "aws",
+  "kind": "database",
+  "service": "AmazonRDS",
+  "components": [
+    {
+      "id": "rds.instance-hours",
+      "name": "Database instance usage",
+      "unit": "Hrs",
+      "quantity": { "kind": "hours" },
+      "price": {
+        "kind": "lookup",
+        "service": "AmazonRDS",
+        "productFamily": "Database Instance",
+        "unit": "Hrs",
+        "attributes": {
+          "instanceType": { "hint": "instanceClass" },
+          "databaseEngine": {
+            "hint": "engine",
+            "map": { "postgres": "PostgreSQL", "mysql": "MySQL", "mariadb": "MariaDB", "aurora-postgresql": "Aurora PostgreSQL", "aurora-mysql": "Aurora MySQL" }
+          },
+          "deploymentOption": {
+            "hint": "multiAz",
+            "map": { "false": "Single-AZ", "true": "Multi-AZ" },
+            "default": "Single-AZ"
+          }
+        }
+      }
+    },
+    {
+      "id": "rds.storage",
+      "name": "Provisioned storage",
+      "unit": "GB-Mo",
+      "quantity": { "kind": "hint", "hint": "allocatedStorageGb", "usageDefault": 20 },
+      "price": {
+        "kind": "lookup",
+        "service": "AmazonRDS",
+        "productFamily": "Database Storage",
+        "unit": "GB-Mo",
+        "attributes": { "volumeType": "General Purpose" }
+      }
+    }
+  ]
+}

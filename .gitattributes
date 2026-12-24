@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.woff2 binary
+*.tgz binary
+pnpm-lock.yaml -diff linguist-generated
+schema/*.json linguist-generated

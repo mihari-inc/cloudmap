@@ -1,0 +1,306 @@
+{
+  "name": "@mihari/cloudmap",
+  "version": "0.1.0",
+  "description": "Vendor-neutral cloud topology engine: model, IaC importers, layout, SVG rendering, viewer, wire protocol and icons. Not affiliated with AWS Cloud Map.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mihari-inc/cloudmap.git",
+    "directory": "packages/cloudmap"
+  },
+  "homepage": "https://github.com/mihari-inc/cloudmap#readme",
+  "bugs": "https://github.com/mihari-inc/cloudmap/issues",
+  "keywords": [
+    "cloud",
+    "topology",
+    "diagram",
+    "terraform",
+    "kubernetes",
+    "aws",
+    "svg",
+    "elk"
+  ],
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./iac": {
+      "import": {
+        "types": "./dist/iac.d.ts",
+        "default": "./dist/iac.js"
+      },
+      "require": {
+        "types": "./dist/iac.d.cts",
+        "default": "./dist/iac.cjs"
+      }
+    },
+    "./layout": {
+      "import": {
+        "types": "./dist/layout.d.ts",
+        "default": "./dist/layout.js"
+      },
+      "require": {
+        "types": "./dist/layout.d.cts",
+        "default": "./dist/layout.cjs"
+      }
+    },
+    "./layout/worker": {
+      "types": "./dist/layout-worker.d.ts",
+      "default": "./dist/layout-worker.js"
+    },
+    "./layout/worker-inline": {
+      "types": "./dist/layout-worker-inline.d.ts",
+      "default": "./dist/layout-worker-inline.js"
+    },
+    "./render": {
+      "import": {
+        "types": "./dist/render.d.ts",
+        "default": "./dist/render.js"
+      },
+      "require": {
+        "types": "./dist/render.d.cts",
+        "default": "./dist/render.cjs"
+      }
+    },
+    "./icons": {
+      "import": {
+        "types": "./dist/icons.d.ts",
+        "default": "./dist/icons.js"
+      },
+      "require": {
+        "types": "./dist/icons.d.cts",
+        "default": "./dist/icons.cjs"
+      }
+    },
+    "./policy": {
+      "import": {
+        "types": "./dist/policy.d.ts",
+        "default": "./dist/policy.js"
+      },
+      "require": {
+        "types": "./dist/policy.d.cts",
+        "default": "./dist/policy.cjs"
+      }
+    },
+    "./blueprint": {
+      "import": {
+        "types": "./dist/blueprint.d.ts",
+        "default": "./dist/blueprint.js"
+      },
+      "require": {
+        "types": "./dist/blueprint.d.cts",
+        "default": "./dist/blueprint.cjs"
+      }
+    },
+    "./manual": {
+      "import": {
+        "types": "./dist/manual.d.ts",
+        "default": "./dist/manual.js"
+      },
+      "require": {
+        "types": "./dist/manual.d.cts",
+        "default": "./dist/manual.cjs"
+      }
+    },
+    "./pricing": {
+      "import": {
+        "types": "./dist/pricing.d.ts",
+        "default": "./dist/pricing.js"
+      },
+      "require": {
+        "types": "./dist/pricing.d.cts",
+        "default": "./dist/pricing.cjs"
+      }
+    },
+    "./registry/azure": {
+      "import": {
+        "types": "./dist/registry-azure.d.ts",
+        "default": "./dist/registry-azure.js"
+      },
+      "require": {
+        "types": "./dist/registry-azure.d.cts",
+        "default": "./dist/registry-azure.cjs"
+      }
+    },
+    "./registry/gcp": {
+      "import": {
+        "types": "./dist/registry-gcp.d.ts",
+        "default": "./dist/registry-gcp.js"
+      },
+      "require": {
+        "types": "./dist/registry-gcp.d.cts",
+        "default": "./dist/registry-gcp.cjs"
+      }
+    },
+    "./posture": {
+      "import": {
+        "types": "./dist/posture.d.ts",
+        "default": "./dist/posture.js"
+      },
+      "require": {
+        "types": "./dist/posture.d.cts",
+        "default": "./dist/posture.cjs"
+      }
+    },
+    "./otel": {
+      "import": {
+        "types": "./dist/otel.d.ts",
+        "default": "./dist/otel.js"
+      },
+      "require": {
+        "types": "./dist/otel.d.cts",
+        "default": "./dist/otel.cjs"
+      }
+    },
+    "./protocol": {
+      "workerd": {
+        "types": "./dist/protocol.d.ts",
+        "default": "./dist/protocol.js"
+      },
+      "deno": {
+        "types": "./dist/protocol.d.ts",
+        "default": "./dist/protocol.js"
+      },
+      "node": {
+        "import": {
+          "types": "./dist/protocol.node.d.ts",
+          "default": "./dist/protocol.node.js"
+        },
+        "require": {
+          "types": "./dist/protocol.node.d.cts",
+          "default": "./dist/protocol.node.cjs"
+        }
+      },
+      "default": {
+        "types": "./dist/protocol.d.ts",
+        "default": "./dist/protocol.js"
+      }
+    },
+    "./view": {
+      "types": "./dist/view.d.ts",
+      "browser": "./dist/view.js",
+      "default": "./dist/view.js"
+    },
+    "./schema/snapshot.v1.json": "./schema/cloudmap.snapshot.v1.json",
+    "./schema/blueprint.v1.json": "./schema/cloudmap.blueprint.v1.json",
+    "./package.json": "./package.json"
+  },
+  "typesVersions": {
+    "*": {
+      "iac": [
+        "./dist/iac.d.ts"
+      ],
+      "layout": [
+        "./dist/layout.d.ts"
+      ],
+      "layout/worker": [
+        "./dist/layout-worker.d.ts"
+      ],
+      "layout/worker-inline": [
+        "./dist/layout-worker-inline.d.ts"
+      ],
+      "render": [
+        "./dist/render.d.ts"
+      ],
+      "icons": [
+        "./dist/icons.d.ts"
+      ],
+      "policy": [
+        "./dist/policy.d.ts"
+      ],
+      "blueprint": [
+        "./dist/blueprint.d.ts"
+      ],
+      "manual": [
+        "./dist/manual.d.ts"
+      ],
+      "pricing": [
+        "./dist/pricing.d.ts"
+      ],
+      "posture": [
+        "./dist/posture.d.ts"
+      ],
+      "registry/azure": [
+        "./dist/registry-azure.d.ts"
+      ],
+      "registry/gcp": [
+        "./dist/registry-gcp.d.ts"
+      ],
+      "otel": [
+        "./dist/otel.d.ts"
+      ],
+      "protocol": [
+        "./dist/protocol.d.ts"
+      ],
+      "view": [
+        "./dist/view.d.ts"
+      ]
+    }
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "schema",
+    "README.md",
+    "LICENSE",
+    "NOTICE",
+    "THIRD_PARTY_LICENSES.md"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "build": "NODE_OPTIONS=--max-old-space-size=4096 CLOUDMAP_BUILD_PASS=esm tsup && NODE_OPTIONS=--max-old-space-size=4096 CLOUDMAP_BUILD_PASS=cjs tsup && node ../../scripts/copy-dist-assets.mjs",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.scripts.json",
+    "gen:schema": "pnpm run gen:aws-types && node --disable-warning=ExperimentalWarning --experimental-strip-types --import ./scripts/lib/ts-hook.mjs scripts/gen-schema.mts",
+    "prepack": "node ../../scripts/sync-legal.mjs",
+    "gen:aws-types": "node --disable-warning=ExperimentalWarning --experimental-strip-types --import ./scripts/lib/ts-hook.mjs scripts/gen-aws-types.mts",
+    "gen:icons": "node --disable-warning=ExperimentalWarning --experimental-strip-types --import ./scripts/lib/ts-hook.mjs scripts/gen-icons.mts",
+    "gen:synthetic": "node --disable-warning=ExperimentalWarning --experimental-strip-types --import ./scripts/lib/ts-hook.mjs scripts/gen-synthetic.mts"
+  },
+  "dependencies": {
+    "@aws-cdk/cloud-assembly-schema": "54.22.0",
+    "@opentelemetry/semantic-conventions": "1.43.0",
+    "d3-selection": "3.0.0",
+    "d3-zoom": "3.0.0",
+    "elkjs": "0.12.0",
+    "js-yaml": "5.4.1",
+    "jsondiffpatch": "0.7.6",
+    "potpack": "2.1.0",
+    "web-worker": "1.5.0",
+    "zod": "4.5.4"
+  },
+  "optionalDependencies": {
+    "@dagrejs/dagre": "3.1.1",
+    "@resvg/resvg-js": "2.6.2"
+  },
+  "peerDependencies": {
+    "@aws-icons/svg": "4.1.1",
+    "@aws-sdk/client-pricing": "3.1127.0"
+  },
+  "peerDependenciesMeta": {
+    "@aws-icons/svg": {
+      "optional": true
+    },
+    "@aws-sdk/client-pricing": {
+      "optional": true
+    }
+  }
+}

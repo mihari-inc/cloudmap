@@ -1,0 +1,548 @@
+{
+  "schema": "cloudmap.snapshot/v1",
+  "id": "7c66fd0f5455ff9743a38ae5d0d57adabfc4ea41f093e74a248ed65af94dd762",
+  "takenAt": "2026-09-01T08:00:00.000Z",
+  "kind": "live",
+  "scopes": [
+    {
+      "provider": "aws",
+      "externalId": "123456789012",
+      "name": "perf",
+      "platform": "aws"
+    }
+  ],
+  "coverage": [
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "service": "ec2",
+      "status": "ok",
+      "rows": 10
+    }
+  ],
+  "resources": [
+    {
+      "id": "qkqo2ycswogy3wnza6lwlzqtwh",
+      "urn": "cm:aws:123456789012:global:AWS::Organizations::Account:123456789012",
+      "nativeId": "arn:aws:organizations::123456789012:account/o-synthetic/123456789012",
+      "akas": [
+        "123456789012"
+      ],
+      "provider": "aws",
+      "type": "AWS::Organizations::Account",
+      "kind": "account",
+      "category": "management",
+      "service": "organizations",
+      "name": "perf",
+      "scope": {
+        "provider": "aws",
+        "account": "123456789012"
+      },
+      "parentId": null,
+      "state": "running",
+      "tags": {
+        "Name": "perf",
+        "env": "perf"
+      },
+      "exposure": "internal",
+      "raw": {
+        "Id": "123456789012",
+        "Status": "ACTIVE"
+      },
+      "rawHash": "0f3bd334c07fb83315758049528932f9d801ddbbb0aaece3d3baf2cd64efd353",
+      "provenance": {
+        "source": "aws-sdk",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "ws7vg37hjumjrvuyphrbo3p6q2",
+      "urn": "cm:aws:123456789012:eu-west-1:cm::Region:eu-west-1",
+      "nativeId": "eu-west-1",
+      "akas": [],
+      "provider": "aws",
+      "type": "cm::Region",
+      "kind": "region",
+      "category": "management",
+      "service": "cm",
+      "name": "eu-west-1",
+      "scope": {
+        "provider": "aws",
+        "account": "123456789012",
+        "region": "eu-west-1"
+      },
+      "parentId": "qkqo2ycswogy3wnza6lwlzqtwh",
+      "state": "running",
+      "tags": {
+        "Name": "eu-west-1",
+        "env": "perf"
+      },
+      "exposure": "internal",
+      "raw": {
+        "RegionName": "eu-west-1"
+      },
+      "rawHash": "6ae6f3a2efe95d686b2e1f82bb430cb8ad04af34663ac09ea1ca9962639e916a",
+      "provenance": {
+        "source": "aws-sdk",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "yzojdblisvq75d7avvsurc3j3u",
+      "urn": "cm:aws:123456789012:eu-west-1:AWS::EC2::VPC:vpc-euwest10000",
+      "nativeId": "arn:aws:ec2:eu-west-1:123456789012:vpc/vpc-euwest10000",
+      "akas": [
+        "vpc-euwest10000"
+      ],
+      "provider": "aws",
+      "type": "AWS::EC2::VPC",
+      "kind": "network",
+      "category": "networking",
+      "service": "ec2",
+      "name": "vpc-0",
+      "scope": {
+        "provider": "aws",
+        "account": "123456789012",
+        "region": "eu-west-1"
+      },
+      "parentId": "ws7vg37hjumjrvuyphrbo3p6q2",
+      "state": "running",
+      "tags": {
+        "Name": "vpc-0",
+        "env": "perf"
+      },
+      "exposure": "internal",
+      "raw": {
+        "CidrBlock": "10.0.0.0/16"
+      },
+      "rawHash": "6e4852c69da86a666a0b964f350ed8421d3637bf529dff2078f38cb12fcbac82",
+      "provenance": {
+        "source": "aws-sdk",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "mo4qydc2ynzy3j4yt2k2dxauel",
+      "urn": "cm:aws:123456789012:eu-west-1:AWS::EC2::Subnet:subnet-euwest1000000",
+      "nativeId": "arn:aws:ec2:eu-west-1:123456789012:subnet/subnet-euwest1000000",
+      "akas": [
+        "subnet-euwest1000000"
+      ],
+      "provider": "aws",
+      "type": "AWS::EC2::Subnet",
+      "kind": "subnet",
+      "category": "networking",
+      "service": "ec2",
+      "name": "vpc-0-subnet-0",
+      "scope": {
+        "provider": "aws",
+        "account": "123456789012",
+        "region": "eu-west-1",
+        "zone": "eu-west-1a"
+      },
+      "parentId": "yzojdblisvq75d7avvsurc3j3u",
+      "placement": {
+        "networkId": "yzojdblisvq75d7avvsurc3j3u",
+        "zone": "eu-west-1a"
+      },
+      "state": "running",
+      "tags": {
+        "Name": "vpc-0-subnet-0",
+        "env": "perf"
+      },
+      "exposure": "internal",
+      "raw": {
+        "CidrBlock": "10.0.0.0/24"
+      },
+      "rawHash": "667b9104cd367f9da777945a5fdea30dbe683641682fbb301d711354a6dd5f88",
+      "provenance": {
+        "source": "aws-sdk",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "fyislkyimkkniwyo3hukbbgt52",
+      "urn": "cm:aws:123456789012:eu-west-1:AWS::EC2::Subnet:subnet-euwest1000001",
+      "nativeId": "arn:aws:ec2:eu-west-1:123456789012:subnet/subnet-euwest1000001",
+      "akas": [
+        "subnet-euwest1000001"
+      ],
+      "provider": "aws",
+      "type": "AWS::EC2::Subnet",
+      "kind": "subnet",
+      "category": "networking",
+      "service": "ec2",
+      "name": "vpc-0-subnet-1",
+      "scope": {
+        "provider": "aws",
+        "account": "123456789012",
+        "region": "eu-west-1",
+        "zone": "eu-west-1b"
+      },
+      "parentId": "yzojdblisvq75d7avvsurc3j3u",
+      "placement": {
+        "networkId": "yzojdblisvq75d7avvsurc3j3u",
+        "zone": "eu-west-1b"
+      },
+      "state": "running",
+      "tags": {
+        "Name": "vpc-0-subnet-1",
+        "env": "perf"
+      },
+      "exposure": "internal",
+      "raw": {
+        "CidrBlock": "10.0.1.0/24"
+      },
+      "rawHash": "163423b3d1cd7cf63228b15a4f0efa267ca73cd91012587c06927178ac6d33a6",
+      "provenance": {
+        "source": "aws-sdk",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "5dlhkq72kdnjptsf76ljlr6swr",
+      "urn": "cm:aws:123456789012:eu-west-1:AWS::EC2::SecurityGroup:sg-euwest100000",
+      "nativeId": "arn:aws:ec2:eu-west-1:123456789012:security-group/sg-euwest100000",
+      "akas": [
+        "sg-euwest100000"
+      ],
+      "provider": "aws",
+      "type": "AWS::EC2::SecurityGroup",
+      "kind": "security_group",
+      "category": "security",
+      "service": "ec2",
+      "name": "vpc-0-sg-0",
+      "scope": {
+        "provider": "aws",
+        "account": "123456789012",
+        "region": "eu-west-1"
+      },
+      "parentId": "yzojdblisvq75d7avvsurc3j3u",
+      "placement": {
+        "networkId": "yzojdblisvq75d7avvsurc3j3u"
+      },
+      "state": "running",
+      "tags": {
+        "Name": "vpc-0-sg-0",
+        "env": "perf"
+      },
+      "exposure": "internal",
+      "raw": {
+        "GroupName": "vpc-0-sg-0"
+      },
+      "rawHash": "9b20a2a6bfb59fb739544327b7b5ba892750000f1b9d2187b7cbd4004a09bdc0",
+      "provenance": {
+        "source": "aws-sdk",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "dg4jmck7ieaheu7l5c37akiezg",
+      "urn": "cm:aws:123456789012:eu-west-1:AWS::ElasticLoadBalancingV2::LoadBalancer:vpc-0-alb",
+      "nativeId": "arn:aws:elasticloadbalancing:eu-west-1:123456789012:loadbalancer/app/vpc-0-alb/0123456789abcdef",
+      "akas": [
+        "vpc-0-alb"
+      ],
+      "provider": "aws",
+      "type": "AWS::ElasticLoadBalancingV2::LoadBalancer",
+      "kind": "load_balancer",
+      "category": "networking",
+      "service": "elbv2",
+      "name": "vpc-0-alb",
+      "scope": {
+        "provider": "aws",
+        "account": "123456789012",
+        "region": "eu-west-1",
+        "zone": "eu-west-1a"
+      },
+      "parentId": "mo4qydc2ynzy3j4yt2k2dxauel",
+      "placement": {
+        "networkId": "yzojdblisvq75d7avvsurc3j3u",
+        "subnetId": "mo4qydc2ynzy3j4yt2k2dxauel",
+        "zone": "eu-west-1a"
+      },
+      "state": "running",
+      "tags": {
+        "Name": "vpc-0-alb",
+        "env": "perf"
+      },
+      "exposure": "public",
+      "raw": {
+        "Scheme": "internet-facing",
+        "Type": "application"
+      },
+      "rawHash": "831ba55fbf085a05fe88b274e29cc612faa0592379f31754e2c054c0f52db68d",
+      "provenance": {
+        "source": "aws-sdk",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "hayg62snsp27j77ss7bxapbxws",
+      "urn": "cm:aws:123456789012:eu-west-1:AWS::EC2::Instance:instance-euwest1000000-001",
+      "nativeId": "arn:aws:ec2:eu-west-1:123456789012:instance/instance-euwest1000000-001",
+      "akas": [
+        "instance-euwest1000000-001"
+      ],
+      "provider": "aws",
+      "type": "AWS::EC2::Instance",
+      "kind": "instance",
+      "category": "compute",
+      "service": "ec2",
+      "name": "instance-euwest1000000-001",
+      "scope": {
+        "provider": "aws",
+        "account": "123456789012",
+        "region": "eu-west-1",
+        "zone": "eu-west-1a"
+      },
+      "parentId": "mo4qydc2ynzy3j4yt2k2dxauel",
+      "placement": {
+        "networkId": "yzojdblisvq75d7avvsurc3j3u",
+        "subnetId": "mo4qydc2ynzy3j4yt2k2dxauel",
+        "zone": "eu-west-1a"
+      },
+      "state": "running",
+      "tags": {
+        "Name": "instance-euwest1000000-001",
+        "env": "perf"
+      },
+      "exposure": "internal",
+      "raw": {
+        "Kind": "instance",
+        "Index": 1
+      },
+      "rawHash": "4792e0693faaa8840042855b0ce2488b1f28778061a754408c4dde3c3f31607c",
+      "provenance": {
+        "source": "aws-sdk",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "r3rqrmmhi2utvjxt2viyfk46gr",
+      "urn": "cm:aws:123456789012:eu-west-1:AWS::EC2::Instance:instance-euwest1000000-002",
+      "nativeId": "arn:aws:ec2:eu-west-1:123456789012:instance/instance-euwest1000000-002",
+      "akas": [
+        "instance-euwest1000000-002"
+      ],
+      "provider": "aws",
+      "type": "AWS::EC2::Instance",
+      "kind": "instance",
+      "category": "compute",
+      "service": "ec2",
+      "name": "instance-euwest1000000-002",
+      "scope": {
+        "provider": "aws",
+        "account": "123456789012",
+        "region": "eu-west-1",
+        "zone": "eu-west-1a"
+      },
+      "parentId": "mo4qydc2ynzy3j4yt2k2dxauel",
+      "placement": {
+        "networkId": "yzojdblisvq75d7avvsurc3j3u",
+        "subnetId": "mo4qydc2ynzy3j4yt2k2dxauel",
+        "zone": "eu-west-1a"
+      },
+      "state": "running",
+      "tags": {
+        "Name": "instance-euwest1000000-002",
+        "env": "perf"
+      },
+      "exposure": "internal",
+      "raw": {
+        "Kind": "instance",
+        "Index": 2
+      },
+      "rawHash": "f239a4257b58840cfc46461b5106811d2dd7cc9bacc5614798642f6818153fa3",
+      "provenance": {
+        "source": "aws-sdk",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "nsl2z5qjjf5zsxk6vysbpy5y64",
+      "urn": "cm:aws:123456789012:eu-west-1:AWS::EC2::Instance:instance-euwest1000001-001",
+      "nativeId": "arn:aws:ec2:eu-west-1:123456789012:instance/instance-euwest1000001-001",
+      "akas": [
+        "instance-euwest1000001-001"
+      ],
+      "provider": "aws",
+      "type": "AWS::EC2::Instance",
+      "kind": "instance",
+      "category": "compute",
+      "service": "ec2",
+      "name": "instance-euwest1000001-001",
+      "scope": {
+        "provider": "aws",
+        "account": "123456789012",
+        "region": "eu-west-1",
+        "zone": "eu-west-1b"
+      },
+      "parentId": "fyislkyimkkniwyo3hukbbgt52",
+      "placement": {
+        "networkId": "yzojdblisvq75d7avvsurc3j3u",
+        "subnetId": "fyislkyimkkniwyo3hukbbgt52",
+        "zone": "eu-west-1b"
+      },
+      "state": "running",
+      "tags": {
+        "Name": "instance-euwest1000001-001",
+        "env": "perf"
+      },
+      "exposure": "internal",
+      "raw": {
+        "Kind": "instance",
+        "Index": 1
+      },
+      "rawHash": "4792e0693faaa8840042855b0ce2488b1f28778061a754408c4dde3c3f31607c",
+      "provenance": {
+        "source": "aws-sdk",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    },
+    {
+      "id": "jfeflxayzb3qvhijlaz3ymmykw",
+      "urn": "cm:aws:123456789012:eu-west-1:AWS::EC2::Instance:instance-euwest1000001-002",
+      "nativeId": "arn:aws:ec2:eu-west-1:123456789012:instance/instance-euwest1000001-002",
+      "akas": [
+        "instance-euwest1000001-002"
+      ],
+      "provider": "aws",
+      "type": "AWS::EC2::Instance",
+      "kind": "instance",
+      "category": "compute",
+      "service": "ec2",
+      "name": "instance-euwest1000001-002",
+      "scope": {
+        "provider": "aws",
+        "account": "123456789012",
+        "region": "eu-west-1",
+        "zone": "eu-west-1b"
+      },
+      "parentId": "fyislkyimkkniwyo3hukbbgt52",
+      "placement": {
+        "networkId": "yzojdblisvq75d7avvsurc3j3u",
+        "subnetId": "fyislkyimkkniwyo3hukbbgt52",
+        "zone": "eu-west-1b"
+      },
+      "state": "running",
+      "tags": {
+        "Name": "instance-euwest1000001-002",
+        "env": "perf"
+      },
+      "exposure": "internal",
+      "raw": {
+        "Kind": "instance",
+        "Index": 2
+      },
+      "rawHash": "f239a4257b58840cfc46461b5106811d2dd7cc9bacc5614798642f6818153fa3",
+      "provenance": {
+        "source": "aws-sdk",
+        "observedAt": "2026-09-01T08:00:00.000Z"
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "key": "routes_to|dg4jmck7ieaheu7l5c37akiezg|hayg62snsp27j77ss7bxapbxws",
+      "type": "routes_to",
+      "from": "dg4jmck7ieaheu7l5c37akiezg",
+      "to": "hayg62snsp27j77ss7bxapbxws",
+      "confidence": "authoritative",
+      "source": "aws-sdk"
+    },
+    {
+      "key": "routes_to|dg4jmck7ieaheu7l5c37akiezg|r3rqrmmhi2utvjxt2viyfk46gr",
+      "type": "routes_to",
+      "from": "dg4jmck7ieaheu7l5c37akiezg",
+      "to": "r3rqrmmhi2utvjxt2viyfk46gr",
+      "confidence": "authoritative",
+      "source": "aws-sdk"
+    },
+    {
+      "key": "routes_to|dg4jmck7ieaheu7l5c37akiezg|nsl2z5qjjf5zsxk6vysbpy5y64",
+      "type": "routes_to",
+      "from": "dg4jmck7ieaheu7l5c37akiezg",
+      "to": "nsl2z5qjjf5zsxk6vysbpy5y64",
+      "confidence": "authoritative",
+      "source": "aws-sdk"
+    },
+    {
+      "key": "routes_to|dg4jmck7ieaheu7l5c37akiezg|jfeflxayzb3qvhijlaz3ymmykw",
+      "type": "routes_to",
+      "from": "dg4jmck7ieaheu7l5c37akiezg",
+      "to": "jfeflxayzb3qvhijlaz3ymmykw",
+      "confidence": "authoritative",
+      "source": "aws-sdk"
+    },
+    {
+      "key": "peers_with|hayg62snsp27j77ss7bxapbxws|nsl2z5qjjf5zsxk6vysbpy5y64",
+      "type": "peers_with",
+      "from": "hayg62snsp27j77ss7bxapbxws",
+      "to": "nsl2z5qjjf5zsxk6vysbpy5y64",
+      "confidence": "inferred",
+      "source": "aws-sdk"
+    },
+    {
+      "key": "peers_with|nsl2z5qjjf5zsxk6vysbpy5y64|hayg62snsp27j77ss7bxapbxws",
+      "type": "peers_with",
+      "from": "nsl2z5qjjf5zsxk6vysbpy5y64",
+      "to": "hayg62snsp27j77ss7bxapbxws",
+      "confidence": "inferred",
+      "source": "aws-sdk"
+    },
+    {
+      "key": "secured_by|dg4jmck7ieaheu7l5c37akiezg|5dlhkq72kdnjptsf76ljlr6swr",
+      "type": "secured_by",
+      "from": "dg4jmck7ieaheu7l5c37akiezg",
+      "to": "5dlhkq72kdnjptsf76ljlr6swr",
+      "confidence": "authoritative",
+      "source": "aws-sdk"
+    },
+    {
+      "key": "secured_by|hayg62snsp27j77ss7bxapbxws|5dlhkq72kdnjptsf76ljlr6swr",
+      "type": "secured_by",
+      "from": "hayg62snsp27j77ss7bxapbxws",
+      "to": "5dlhkq72kdnjptsf76ljlr6swr",
+      "confidence": "authoritative",
+      "source": "aws-sdk"
+    },
+    {
+      "key": "secured_by|r3rqrmmhi2utvjxt2viyfk46gr|5dlhkq72kdnjptsf76ljlr6swr",
+      "type": "secured_by",
+      "from": "r3rqrmmhi2utvjxt2viyfk46gr",
+      "to": "5dlhkq72kdnjptsf76ljlr6swr",
+      "confidence": "authoritative",
+      "source": "aws-sdk"
+    },
+    {
+      "key": "secured_by|nsl2z5qjjf5zsxk6vysbpy5y64|5dlhkq72kdnjptsf76ljlr6swr",
+      "type": "secured_by",
+      "from": "nsl2z5qjjf5zsxk6vysbpy5y64",
+      "to": "5dlhkq72kdnjptsf76ljlr6swr",
+      "confidence": "authoritative",
+      "source": "aws-sdk"
+    },
+    {
+      "key": "secured_by|jfeflxayzb3qvhijlaz3ymmykw|5dlhkq72kdnjptsf76ljlr6swr",
+      "type": "secured_by",
+      "from": "jfeflxayzb3qvhijlaz3ymmykw",
+      "to": "5dlhkq72kdnjptsf76ljlr6swr",
+      "confidence": "authoritative",
+      "source": "aws-sdk"
+    }
+  ],
+  "stats": {
+    "resources": 11,
+    "relationships": 11,
+    "byKind": {
+      "account": 1,
+      "instance": 4,
+      "load_balancer": 1,
+      "network": 1,
+      "region": 1,
+      "security_group": 1,
+      "subnet": 2
+    }
+  }
+}
