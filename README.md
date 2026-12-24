@@ -28,12 +28,11 @@ npx @mihari/cloudmap-cli --help
 | `@mihari/cloudmap-gcp` | Google Cloud discovery provider (Cloud Asset Inventory) | ESM-only |
 | `@mihari/cloudmap-cli` | `cloudmap` command line and agent runtime | ESM, bin `cloudmap` |
 
-All packages require Node `>=22.13` (WebCrypto Ed25519 is stable from that
-release). They are a **fixed release group**: every package carries the same
-version number and a bump does not imply a change in every package. Pre-1.0,
-a `minor` may contain breaking changes or features and a `patch` contains fixes
-only; breaking changes are always listed under a `### Breaking` heading in the
-changelog.
+All packages require Node `>=22.19`, which the Kubernetes client needs. They are
+a **fixed release group**: every package carries the same version number and a
+bump does not imply a change in every package. Pre-1.0, a `minor` may contain
+breaking changes or features and a `patch` contains fixes only; breaking changes
+are always listed under a `### Breaking` heading in the changelog.
 
 ## What is supported
 

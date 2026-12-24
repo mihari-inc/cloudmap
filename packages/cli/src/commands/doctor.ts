@@ -19,12 +19,10 @@ import { describeError } from '../errors.js';
 import type { CliIo } from '../io.js';
 import { line } from '../io.js';
 import { EXIT_OK } from '../usage.js';
-import { cliVersion, engineVersion } from '../version.js';
+import { cliVersion, engineVersion, requiredNode } from '../version.js';
 
 /** Name of the manifest of optional binaries. */
 export const TOOLS_MANIFEST = 'tools.manifest.json';
-/** Node version the package requires. */
-export const NODE_FLOOR = '22.13';
 
 /**
  * Optional packages that unlock a capability when installed.
@@ -138,7 +136,7 @@ const reportPackages = (io: CliIo): void => {
 
 const execute = async (_rawArgs: readonly string[], io: CliIo): Promise<number> => {
   line(io, 'runtime');
-  line(io, row('node', process.version, `requires >= ${NODE_FLOOR}`));
+  line(io, row('node', process.version, `requires ${requiredNode()}`));
   line(io, row('platform', `${process.platform}-${process.arch}`, ''));
   line(io, row('@mihari/cloudmap-cli', cliVersion(), ''));
   line(io, row('@mihari/cloudmap', engineVersion(), 'engine'));

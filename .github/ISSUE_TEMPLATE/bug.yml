@@ -18,7 +18,7 @@ body:
     id: node
     attributes:
       label: Node.js version and OS
-      placeholder: "node 22.13.1, Ubuntu 24.04"
+      placeholder: "node 22.19.0, Ubuntu 24.04"
     validations:
       required: true
   - type: textarea

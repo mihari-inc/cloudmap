@@ -13,7 +13,7 @@ request. Use your real name and a reachable e-mail address.
 
 ## Setup
 
-Requirements: Node.js `>=22.13` and pnpm (the version is pinned in the root
+Requirements: Node.js `>=22.19` and pnpm (the version is pinned in the root
 `package.json` `packageManager` field; `corepack use` or a pnpm installed by any
 other means works as long as the version matches).
 

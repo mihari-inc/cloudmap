@@ -450,7 +450,25 @@ describe('prepack file sync', () => {
 });
 
 describe('CI workflow', () => {
-  const ci = readFileSync(join(import.meta.dirname, '..', '.github', 'workflows', 'ci.yml'), 'utf8');
+  const workflows = join(REPOSITORY_ROOT, '.github', 'workflows');
+  const ci = readFileSync(join(workflows, 'ci.yml'), 'utf8');
+
+  it('runs every job on a runner image named by its version', () => {
+    const runners = readdirSync(workflows).flatMap((file) =>
+      [...readFileSync(join(workflows, file), 'utf8').matchAll(/^ +runs-on: (.+)$/gm)].map(([, image]) => `${file}: ${image}`),
+    );
+    expect(runners.length).toBeGreaterThan(0);
+    for (const runner of runners) expect(runner).toMatch(/: ubuntu-\d{2}\.\d{2}$/);
+  });
+
+  it('checks every package on the oldest Node it accepts', () => {
+    const accepted = ['.', ...WORKSPACE_PACKAGES.map((name) => join('packages', name))].map(
+      (directory) => readJson<{ readonly engines: { readonly node: string } }>(directory, 'package.json').engines.node,
+    );
+    const oldest = [...ci.matchAll(/^ +node: \["([^"]+)"/gm)].map(([, version]) => `>=${version}`);
+    expect(oldest.length).toBeGreaterThan(0);
+    expect(new Set([...accepted, ...oldest])).toEqual(new Set(oldest.slice(0, 1)));
+  });
 
   it('validates every .drawio golden against the mxfile schema with xmllint (06 P3-PKG-1 "Tests first")', () => {
     expect(ci).toContain('xmllint --noout --schema fixtures/drawio/mxfile.xsd fixtures/golden/render/*.drawio');

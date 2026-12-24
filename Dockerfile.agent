@@ -25,7 +25,7 @@ ARG RUNTIME_IMAGE=gcr.io/distroless/nodejs22-debian12:nonroot@sha256:13593b75706
 
 # ── build ────────────────────────────────────────────────────────────────────
 # Node 24 here, 22 at run time: `.npmrc` sets engine-strict and a development
-# dependency of the workspace needs 24 to install; the packages target 22.13.
+# dependency of the workspace needs 24 to install; the packages target 22.19.
 # On the builder's own platform: what it produces is JavaScript, the same for
 # every platform the image is published for, so it runs once and never under
 # emulation.

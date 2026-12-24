@@ -6,7 +6,7 @@
  * numbers, key fingerprints, the config / error responses and the ingest guard that
  * keeps drawn data out of an observed inventory.
  *
- * Universal: WebCrypto + Compression Streams only (Node ≥ 22.13, Workers, Deno, Bun,
+ * Universal: WebCrypto + Compression Streams only (Node, Workers, Deno, Bun,
  * browsers). Never imported by `./view`. Normative text: `docs/protocol/snapshot-v1.md`.
  */
 export { CloudmapError, isCloudmapError } from '../errors.js';

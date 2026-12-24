@@ -3,7 +3,7 @@
 /**
  * Signing side of the `cloudmap.snapshot/v1` wire contract: preimage, Ed25519
  * signatures and key helpers. Universal code — WebCrypto (`globalThis.crypto.subtle`)
- * only, no Node import, so it runs in Node ≥ 22.13, Workers, Deno, Bun and browsers.
+ * only, no Node import, so it runs in Node, Workers, Deno, Bun and browsers.
  */
 import { CloudmapError } from '../errors.js';
 import { sha256Bytes } from '../model/ids.js';

@@ -31,7 +31,7 @@ rewriting graph theory. So:
 | Pan / zoom / fit in the browser | **d3-zoom** + **d3-selection** | Wheel, trackpad, touch and pointer-capture edge cases across browsers |
 | SVG → PNG | **@resvg/resvg-js** (optional) | A correct SVG renderer is a multi-year project |
 | Schema validation and JSON Schema generation | **zod** | One source of truth for types, runtime validation and the published schema |
-| Ed25519 signatures, gzip | **WebCrypto** + **Compression Streams** (platform) | Node ≥ 22.13 ships both; a crypto dependency would be a liability, not an asset |
+| Ed25519 signatures, gzip | **WebCrypto** + **Compression Streams** (platform) | Node ships both; a crypto dependency would be a liability, not an asset |
 | Attribute semantics for Terraform types | a ported rule table from **inframap** | That table is years of accumulated field knowledge; we carry its notice |
 
 What *is* ours, because nothing off the shelf does it: the resource identity recipe (the
@@ -354,8 +354,8 @@ follows the zoom transform; clicking it centres the view on that point.
 
 ## Requirements and budgets
 
-- **Node `>=22.13`.** WebCrypto `Ed25519` — the only signing primitive the protocol uses
-  — is experimental before that release.
+- **Node `>=22.19`**, like every package of the release group: the Kubernetes client of
+  `@mihari/cloudmap-k8s` needs it.
 - **Browsers:** `./view` and `./render` weigh **91 kB gzip together**, Tier-1 sprite
   included, against a 120 kB budget enforced by `size-limit` in CI. `elkjs` is never in
   that figure: the worker chunk loads it lazily. Numbers and method: [docs/perf.md](../../docs/perf.md).

@@ -7,7 +7,7 @@ AWS APIs, the relationship rules derived from Workload Discovery on AWS, and one
 `unknown` node for every other tagged ARN so a partial map says so instead of
 looking complete.
 
-- ESM-only, Node `>=22.13`.
+- ESM-only, Node `>=22.19`.
 - Never imported by a CommonJS worker: the AWS SDK clients are confined here.
 - Use it through `npx @mihari/cloudmap-cli` — do not run the bare `npx cloudmap`,
   that is an unrelated package.

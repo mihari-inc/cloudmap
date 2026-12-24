@@ -15,7 +15,7 @@ registry, scrubbing and containment pass — nothing reimplemented here.
 - **Never reads a Secret or a ConfigMap.** No RBAC verb on them, no informer,
   no code path. `managedFields` is always dropped, and annotations survive only
   under the engine's prefix allowlist.
-- ESM-only, Node `>=22.13`. The Kubernetes client is confined to the adapter
+- ESM-only, Node `>=22.19`. The Kubernetes client is confined to the adapter
   that implements the `KubeSource` port, so the NestJS worker never imports it.
 
 ```ts
