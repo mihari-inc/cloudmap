@@ -166,7 +166,7 @@ variable "invoke_on_apply" {
 variable "agent_package_version" {
   description = "Version of @mihari/cloudmap-cli bundled into the Lambda."
   type        = string
-  default     = "0.1.0"
+  default     = "0.1.1"
 }
 
 variable "agent_package_integrity" {
@@ -188,7 +188,7 @@ variable "agent_package_tarball" {
 variable "aws_package_version" {
   description = "Version of the optional @mihari/cloudmap-aws discovery provider."
   type        = string
-  default     = "0.1.0"
+  default     = "0.1.1"
 }
 
 variable "sdk_package_version" {

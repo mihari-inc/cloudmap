@@ -372,7 +372,7 @@ against an allowlist of `Apache-2.0`, `MIT`, `ISC`, the BSD family, `0BSD`, `Unl
 
 | Dependency | Version | SPDX | Where |
 |---|---|---|---|
-| `zod` | 4.5.4 | MIT | model schemas, JSON Schema generation |
+| `zod` | 4.6.7 | MIT | model schemas, JSON Schema generation |
 | `jsondiffpatch` | 0.7.6 | MIT | `diffSnapshots` attribute deltas (bundled into the CJS build) |
 | `elkjs` | 0.12.0 | **EPL-2.0** OR GPL-3.0-or-later (EPL branch used) | layout — *exception 1*, unmodified, replaceable by the dagre engine |
 | `potpack` | 2.1.0 | ISC | leaf packing helper (bundled into the CJS build) |

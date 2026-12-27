@@ -1,4 +1,8 @@
 // SPDX-License-Identifier: MIT
+import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
 import { describe, expect, it } from 'vitest';
 
 import { validateSnapshot } from '../model/snapshot.js';
@@ -63,6 +67,18 @@ describe('a CDK cloud assembly', () => {
     expect(box?.tags['access_key']).toBe(REDACTED_MARKER);
     expect(box?.tags['Name']).toBe('secret-box');
     expect(new Set(result.redactions.map((r) => r.reason)).has('not_allowlisted')).toBe(true);
+  });
+
+  it('reads an assembly a current CDK writes', () => {
+    const directory = mkdtempSync(join(tmpdir(), 'cloudmap-cdk-'));
+    try {
+      cpSync(fixturePath('cdk/app'), directory, { recursive: true });
+      const manifest = JSON.parse(readFileSync(join(directory, 'manifest.json'), 'utf8')) as Record<string, unknown>;
+      writeFileSync(join(directory, 'manifest.json'), JSON.stringify({ ...manifest, version: '56.0.0' }));
+      expect(readCdkAssembly(directory)).toMatchObject({ version: '56.0.0', stacks: readCdkAssembly(fixturePath('cdk/app')).stacks });
+    } finally {
+      rmSync(directory, { recursive: true, force: true });
+    }
   });
 
   it('refuses a directory that is not a cloud assembly', async () => {

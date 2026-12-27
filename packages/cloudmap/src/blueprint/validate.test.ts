@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 import { describe, expect, it } from 'vitest';
 
+import { MAX_LISTED_ISSUES } from '../bounded-parse.js';
 import { isCloudmapError } from '../errors.js';
 import { makeResource } from '../graph/testing.js';
 import { E_BLUEPRINT_INVALID, safeValidateBlueprint, validateBlueprint } from './validate.js';
@@ -78,5 +79,27 @@ describe('the 2000-resource cap', () => {
     const result = safeValidateBlueprint({ ...makeBlueprint(), resources, geometry });
     expect(result.ok).toBe(false);
     expect(result.ok ? '' : result.issues.map((i) => i.path).join(' ')).toMatch(/resources/);
+  });
+});
+
+describe('a document with hundreds of thousands of problems', () => {
+  const doc = makeBlueprint();
+  const note = { kind: 'note', id: 'n1', text: '', x: 0, y: 0, w: 1, h: 1 };
+  const problemsOf = (input: unknown): number => {
+    const result = safeValidateBlueprint(input);
+    return result.ok ? 0 : result.issues.length;
+  };
+
+  it.each([
+    ['a value of the wrong type', { relationships: Array(300_000).fill(0) }],
+    ['an annotation with a key too many', { annotations: Array(300_000).fill({ ...note, extra: 1 }) }],
+    ['two annotations of one id', { annotations: Array(5_000).fill(note) }],
+  ])('is refused with the first ones only: %s', (_what, lists) => {
+    expect(problemsOf({ ...doc, ...lists })).toBe(MAX_LISTED_ISSUES);
+  });
+
+  it('lists as many of a resource with hundreds of thousands of bad ports', () => {
+    const network = { privateIps: [], publicIps: [], dnsNames: [], ports: Array(300_000).fill(-1) };
+    expect(problemsOf({ ...doc, resources: [{ ...doc.resources[0], network }] })).toBe(MAX_LISTED_ISSUES);
   });
 });

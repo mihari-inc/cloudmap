@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: MIT
+import { readFile } from 'node:fs/promises';
+
 import { describe, expect, it } from 'vitest';
 
 import { EXIT_ERROR, EXIT_OK, USAGE, COMMAND_NAMES } from './usage.js';
@@ -48,6 +50,13 @@ describe('cloudmap usage', () => {
     expect(result.exitCode).toBe(0);
     expect(result.stdout).toContain('npx @mihari/cloudmap-cli');
     expect(result.stdout).toContain('policy');
+  });
+
+  it.each(['--version', '-v'])('prints the version of its own package on %s and exits 0', async (flag) => {
+    const manifest = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8')) as { readonly version: string };
+    const result = await runCli([flag]);
+    expect(result).toMatchObject({ exitCode: 0, stdout: manifest.version, stderr: '' });
+    expect(USAGE).toContain(flag);
   });
 
   it('prints usage with no arguments and exits 0', async () => {

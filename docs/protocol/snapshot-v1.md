@@ -479,6 +479,10 @@ Both schemas are generated from the reference zod schemas; CI fails when they dr
 - Servers MUST NOT inflate a body before the signature verifies and MUST bound
   inflation (the reference default is 64 MB; a 10 MB gzip stream can inflate to
   ~10 GB). Inflation belongs in a worker, never in the request path.
+- Servers MUST bound what refusing a body costs: an 8 MB chunk can hold millions of
+  invalid entries, and a validator that keeps a report of each one exhausts the memory
+  of its process. The reference implementation stops at the first 1 000 problems of a
+  body.
 - Servers MUST NOT read a body before the pair is resolved from headers, so a token
   holder rotating `X-Cloudmap-Agent` cannot stream unlimited bodies; the same reason
   keeps control messages at 4 KB.

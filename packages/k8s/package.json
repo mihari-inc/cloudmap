@@ -1,6 +1,6 @@
 {
   "name": "@mihari/cloudmap-k8s",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Kubernetes discovery provider for @mihari/cloudmap. Not affiliated with AWS Cloud Map.",
   "license": "MIT AND Apache-2.0",
   "repository": {

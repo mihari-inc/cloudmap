@@ -3,6 +3,7 @@
 /** Snapshot, Coverage, SnapshotDiff schemas plus `validateSnapshot()`. */
 import { z } from 'zod';
 
+import { MAX_LISTED_ISSUES, boundedSafeParse, issuesLeft } from '../bounded-parse.js';
 import { CloudmapError } from '../errors.js';
 import { SHA256_HEX_PATTERN, contentHash } from './ids.js';
 import { RelationshipSchema } from './relationship.js';
@@ -89,9 +90,11 @@ const toIssue = (issue: z.core.$ZodIssue): SnapshotIssue => ({
   message: issue.message,
 });
 
-/** Validates without throwing. */
+export { MAX_LISTED_ISSUES };
+
+/** Validates without throwing. Lists the first {@link MAX_LISTED_ISSUES} issues at most. */
 export const safeValidateSnapshot = (input: unknown): SnapshotValidation => {
-  const result = SnapshotSchema.safeParse(input);
+  const result = boundedSafeParse(SnapshotSchema, input);
   return result.success
     ? { ok: true, snapshot: result.data }
     : { ok: false, issues: Object.freeze(result.error.issues.map(toIssue)) };
@@ -104,7 +107,7 @@ export const validateSnapshot = (input: unknown): Snapshot => {
   const result = safeValidateSnapshot(input);
   if (result.ok) return result.snapshot;
   const shown = result.issues.slice(0, MAX_ISSUES_IN_MESSAGE).map((i) => `${i.path || '<root>'}: ${i.message}`);
-  const more = result.issues.length > MAX_ISSUES_IN_MESSAGE ? ` (+${result.issues.length - MAX_ISSUES_IN_MESSAGE} more)` : '';
+  const more = issuesLeft(result.issues.length, MAX_ISSUES_IN_MESSAGE);
   throw new CloudmapError(E_SNAPSHOT_INVALID, `Invalid ${SNAPSHOT_SCHEMA} snapshot: ${shown.join('; ')}${more}`, {
     cause: result.issues,
   });

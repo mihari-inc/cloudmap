@@ -1,6 +1,6 @@
 {
   "name": "@mihari/cloudmap",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Vendor-neutral cloud topology engine: model, IaC importers, layout, SVG rendering, viewer, wire protocol and icons. Not affiliated with AWS Cloud Map.",
   "license": "MIT",
   "repository": {
@@ -276,7 +276,7 @@
     "gen:synthetic": "node --disable-warning=ExperimentalWarning --experimental-strip-types --import ./scripts/lib/ts-hook.mjs scripts/gen-synthetic.mts"
   },
   "dependencies": {
-    "@aws-cdk/cloud-assembly-schema": "54.22.0",
+    "@aws-cdk/cloud-assembly-schema": "56.0.0",
     "@opentelemetry/semantic-conventions": "1.43.0",
     "d3-selection": "3.0.0",
     "d3-zoom": "3.0.0",
@@ -285,7 +285,7 @@
     "jsondiffpatch": "0.7.6",
     "potpack": "2.1.0",
     "web-worker": "1.5.0",
-    "zod": "4.5.4"
+    "zod": "4.6.7"
   },
   "optionalDependencies": {
     "@dagrejs/dagre": "3.1.1",

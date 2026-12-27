@@ -16,6 +16,7 @@
  */
 import { z } from 'zod';
 
+import { MAX_LISTED_ISSUES, boundedSafeParse, issuesLeft } from '../bounded-parse.js';
 import { CloudmapError } from '../errors.js';
 import type { Blueprint } from './schema.js';
 import { BlueprintSchema } from './schema.js';
@@ -73,14 +74,14 @@ const annotationIssues = (doc: Blueprint): readonly BlueprintIssue[] => {
     .map((a) => issue('annotations', `duplicate annotation id ${a.id}`));
 };
 
-/** Validates without throwing. */
+/** Validates without throwing. Lists the first {@link MAX_LISTED_ISSUES} issues at most. */
 export const safeValidateBlueprint = (input: unknown): BlueprintValidation => {
-  const parsed = BlueprintSchema.safeParse(input);
+  const parsed = boundedSafeParse(BlueprintSchema, input);
   if (!parsed.success) return { ok: false, issues: Object.freeze(parsed.error.issues.map(toIssue)) };
   const doc = parsed.data;
   const ids = new Set(doc.resources.map((r) => r.id));
   const issues = [...duplicateIssues(doc), ...geometryIssues(doc, ids), ...referenceIssues(doc, ids), ...annotationIssues(doc)];
-  return issues.length === 0 ? { ok: true, blueprint: doc } : { ok: false, issues: Object.freeze(issues) };
+  return issues.length === 0 ? { ok: true, blueprint: doc } : { ok: false, issues: Object.freeze(issues.slice(0, MAX_LISTED_ISSUES)) };
 };
 
 const MAX_ISSUES_IN_MESSAGE = 5;
@@ -90,6 +91,6 @@ export const validateBlueprint = (input: unknown): Blueprint => {
   const result = safeValidateBlueprint(input);
   if (result.ok) return result.blueprint;
   const shown = result.issues.slice(0, MAX_ISSUES_IN_MESSAGE).map((i) => `${i.path || '<root>'}: ${i.message}`);
-  const more = result.issues.length > MAX_ISSUES_IN_MESSAGE ? ` (+${result.issues.length - MAX_ISSUES_IN_MESSAGE} more)` : '';
+  const more = issuesLeft(result.issues.length, MAX_ISSUES_IN_MESSAGE);
   throw new CloudmapError(E_BLUEPRINT_INVALID, `Invalid cloudmap.blueprint/v1 document: ${shown.join('; ')}${more}`, { cause: result.issues });
 };

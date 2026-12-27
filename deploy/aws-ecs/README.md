@@ -27,8 +27,8 @@ Build and push the image first. The build context is `deploy/`, because the
 image and the Lambda bundle share one bootstrap:
 
 ```sh
-docker build -f aws-ecs/Dockerfile -t <registry>/cloudmap-agent:0.1.0 .
-docker push <registry>/cloudmap-agent:0.1.0
+docker build -f aws-ecs/Dockerfile -t <registry>/cloudmap-agent:0.1.1 .
+docker push <registry>/cloudmap-agent:0.1.1
 ```
 
 Then:
@@ -37,7 +37,7 @@ Then:
 terraform init
 terraform apply \
   -var 'ingest_url=https://<your-host>/v1/ingest/cloudmap' \
-  -var 'image=<registry>/cloudmap-agent:0.1.0' \
+  -var 'image=<registry>/cloudmap-agent:0.1.1' \
   -var 'subnet_ids=["subnet-aaa","subnet-bbb"]' \
   -var 'enrolment_code=<from the Install page>' \
   -var 'stack_nonce=<from the Install page>'

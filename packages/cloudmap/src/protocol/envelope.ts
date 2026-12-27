@@ -7,6 +7,7 @@
  */
 import { z } from 'zod';
 
+import { boundedSafeParse } from '../bounded-parse.js';
 import { CloudmapError } from '../errors.js';
 import { canonicalJson } from '../model/ids.js';
 import { ResourceProvenanceSchema, ResourceSchema, ScopeRefSchema, TimestampSchema } from '../model/resource.js';
@@ -301,7 +302,7 @@ export const serializeEnvelope = (envelope: Envelope): Uint8Array => encoder.enc
 export const parseEnvelope = (body: Uint8Array | string): Envelope => {
   const json = parseJson(body, E_ENVELOPE_INVALID);
   assertIngestableSources(json);
-  const result = EnvelopeSchema.safeParse(json);
+  const result = boundedSafeParse(EnvelopeSchema, json);
   if (!result.success) throw new CloudmapError(E_ENVELOPE_INVALID, `Invalid ${SNAPSHOT_SCHEMA} envelope: ${firstIssues(result.error.issues)}`, { cause: result.error.issues });
   return result.data;
 };

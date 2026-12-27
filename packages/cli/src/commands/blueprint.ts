@@ -45,6 +45,7 @@ import { assertExportable, writeScene } from '../export.js';
 import { readJsonFile, writeText } from '../files.js';
 import type { CliIo } from '../io.js';
 import { line, note } from '../io.js';
+import { noteIssues } from '../issues.js';
 import { describeLayout } from '../scene.js';
 import { EXIT_OK, EXIT_VALIDATION } from '../usage.js';
 
@@ -69,9 +70,6 @@ export const SEED_SOURCES: readonly string[] = Object.freeze(['snapshot', 'tfsta
 
 /** Output formats of `blueprint diff`, the same three `cloudmap diff` writes. */
 export const BLUEPRINT_DIFF_FORMATS: readonly string[] = Object.freeze(['text', 'md', 'json']);
-
-/** Issues printed before the count is summarised, as `validate` does for a snapshot. */
-export const MAX_PRINTED_ISSUES = 20;
 
 const meta = { name: 'blueprint', description: 'Create, check, draw and compare a cloudmap.blueprint/v1 document' };
 
@@ -257,11 +255,7 @@ const runValidate = async (parsed: Parsed, io: CliIo): Promise<number> => {
 
   const result = safeValidateBlueprint(document);
   if (!result.ok) {
-    note(io, `${String(result.issues.length)} violation(s) in ${path}:`);
-    for (const issue of result.issues.slice(0, MAX_PRINTED_ISSUES)) {
-      note(io, `  ${issue.path === '' ? '<root>' : issue.path}: ${issue.message}`);
-    }
-    if (result.issues.length > MAX_PRINTED_ISSUES) note(io, `  (+${String(result.issues.length - MAX_PRINTED_ISSUES)} more)`);
+    noteIssues(io, 'violation(s)', path, result.issues);
     return EXIT_VALIDATION;
   }
 

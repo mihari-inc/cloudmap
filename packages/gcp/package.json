@@ -1,6 +1,6 @@
 {
   "name": "@mihari/cloudmap-gcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Google Cloud discovery provider for @mihari/cloudmap (Cloud Asset Inventory). Not affiliated with AWS Cloud Map.",
   "license": "MIT",
   "repository": {

@@ -1,6 +1,6 @@
 {
   "name": "@mihari/cloudmap-cli",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Command line for @mihari/cloudmap: import IaC, validate, diff, layout, render and push snapshots. Not affiliated with AWS Cloud Map.",
   "license": "MIT",
   "repository": {
@@ -62,10 +62,10 @@
   },
   "peerDependencies": {
     "@aws-icons/svg": "4.1.1",
-    "@mihari/cloudmap-aws": "0.1.0",
-    "@mihari/cloudmap-azure": "0.1.0",
-    "@mihari/cloudmap-gcp": "0.1.0",
-    "@mihari/cloudmap-k8s": "0.1.0"
+    "@mihari/cloudmap-aws": "0.1.1",
+    "@mihari/cloudmap-azure": "0.1.1",
+    "@mihari/cloudmap-gcp": "0.1.1",
+    "@mihari/cloudmap-k8s": "0.1.1"
   },
   "peerDependenciesMeta": {
     "@aws-icons/svg": {

@@ -111,7 +111,8 @@ pass `--allow-unverified-tool` to accept running it anyway.
 | `icons fetch aws\|azure\|gcp --accept-terms [--from <file>] [--url <href>] [--sha256 <hex>]` / `icons list` / `icons attribution [--format text\|json]` | Brings a vendor icon set onto **this** machine, under that vendor's own terms. Refuses without `--accept-terms`, verifies every byte against the sha256 `icons.manifest.json` pins (or `--sha256`) and exits `3` on a mismatch, naming the file and both digests. No artwork ships with cloudmap. |
 | `doctor` | Reports the Node version, the optional binaries of `tools.manifest.json` and the optional packages. Never fails for a missing optional. |
 
-Run `npx @mihari/cloudmap-cli <command> --help` for the flags of one command.
+Run `npx @mihari/cloudmap-cli <command> --help` for the flags of one command, and
+`npx @mihari/cloudmap-cli --version` for the version you run.
 
 ### The local viewer
 

@@ -31,6 +31,15 @@ describe('cloudmap validate', () => {
     expect(result.stderr).toMatch(/id|takenAt|kind/);
   });
 
+  it('gives a minimum when the document has more violations than are listed', async () => {
+    const path = join(temp.path, 'hostile.json');
+    await writeFile(path, JSON.stringify({ schema: 'cloudmap.snapshot/v1', resources: Array(30_000).fill(0) }), 'utf8');
+    const result = await runCli(['validate', path]);
+    expect(result.exitCode).toBe(3);
+    expect(result.stderr).toMatch(/^at least 1000 schema violation\(s\) in /);
+    expect(result.stderr).toMatch(/\(\+980 or more\)$/m);
+  });
+
   it('exits 3 when the file is not JSON at all', async () => {
     const path = join(temp.path, 'not-json.json');
     await writeFile(path, 'nope', 'utf8');

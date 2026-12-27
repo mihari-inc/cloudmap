@@ -185,7 +185,7 @@ variable "secret_recovery_days" {
 variable "agent_package_version" {
   description = "Version of @mihari/cloudmap-cli whose inventory policy is attached to the task role. Match the image."
   type        = string
-  default     = "0.1.0"
+  default     = "0.1.1"
 }
 
 variable "build_dir" {

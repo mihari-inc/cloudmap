@@ -21,7 +21,7 @@ https://console.aws.amazon.com/cloudformation/home?region=<region>#/stacks/creat
   &stackName=cloudmap-agent
   &param_IngestUrl=https://<your-host>/v1/ingest/cloudmap
   &param_AgentBucket=<bucket>
-  &param_AgentObjectKey=agent/0.1.0/cloudmap-agent.zip
+  &param_AgentObjectKey=agent/0.1.1/cloudmap-agent.zip
   &param_AgentObjectVersion=<version id>
   &param_EnrolmentCode=<single-use code>
   &param_StackNonce=<nonce>
@@ -114,7 +114,7 @@ aws cloudformation create-stack-set \
   --parameters \
       ParameterKey=IngestUrl,ParameterValue=https://<your-host>/v1/ingest/cloudmap \
       ParameterKey=AgentBucket,ParameterValue=<bucket> \
-      ParameterKey=AgentObjectKey,ParameterValue=agent/0.1.0/cloudmap-agent.zip \
+      ParameterKey=AgentObjectKey,ParameterValue=agent/0.1.1/cloudmap-agent.zip \
       ParameterKey=AgentObjectVersion,ParameterValue=<version id>
 
 # 2. One instance per account, each with its own code. Repeat per account.

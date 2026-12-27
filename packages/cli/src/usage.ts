@@ -51,6 +51,9 @@ export const isCommandName = (value: string): value is CommandName =>
 /** Flags that print help instead of running anything. */
 export const HELP_FLAGS: ReadonlySet<string> = new Set(['-h', '--help', 'help']);
 
+/** Flags that print the version of this package instead of running anything. */
+export const VERSION_FLAGS: ReadonlySet<string> = new Set(['-v', '--version']);
+
 /** Top-level usage text. Never prints a literal version number, never advertises the bare package. */
 export const USAGE = [
   'Usage: npx @mihari/cloudmap-cli <command> [options]',
@@ -77,7 +80,8 @@ export const USAGE = [
   '  doctor     Report Node, optional binaries and optional packages',
   '',
   'Options:',
-  '  -h, --help    Show this help and exit',
+  '  -h, --help     Show this help and exit',
+  '  -v, --version  Show the version of this package and exit',
   '',
   'Run "npx @mihari/cloudmap-cli <command> --help" for the flags of one command.',
   '',

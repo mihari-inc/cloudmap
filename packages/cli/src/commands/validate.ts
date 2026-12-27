@@ -13,11 +13,9 @@ import { SNAPSHOT_SCHEMA, safeValidateSnapshot, verifySnapshotId } from '@mihari
 import type { CliCommand } from '../command.js';
 import { readJsonFile } from '../files.js';
 import type { CliIo } from '../io.js';
+import { noteIssues } from '../issues.js';
 import { line, note } from '../io.js';
 import { EXIT_OK, EXIT_VALIDATION } from '../usage.js';
-
-/** Issues printed before the count is summarised. */
-export const MAX_PRINTED_ISSUES = 20;
 
 const meta = { name: 'validate', description: `Check a file against the ${SNAPSHOT_SCHEMA} schema` };
 
@@ -30,13 +28,7 @@ const execute = async (rawArgs: readonly string[], io: CliIo): Promise<number> =
   const result = safeValidateSnapshot(await readJsonFile(parsed.file ?? ''));
 
   if (!result.ok) {
-    note(io, `${String(result.issues.length)} schema violation(s) in ${parsed.file ?? ''}:`);
-    for (const issue of result.issues.slice(0, MAX_PRINTED_ISSUES)) {
-      note(io, `  ${issue.path === '' ? '<root>' : issue.path}: ${issue.message}`);
-    }
-    if (result.issues.length > MAX_PRINTED_ISSUES) {
-      note(io, `  (+${String(result.issues.length - MAX_PRINTED_ISSUES)} more)`);
-    }
+    noteIssues(io, 'schema violation(s)', parsed.file ?? '', result.issues);
     return EXIT_VALIDATION;
   }
 

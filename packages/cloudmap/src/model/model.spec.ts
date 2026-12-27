@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest';
 import { CloudmapError } from '../errors.js';
 import { buildUrn, contentHash, parseUrn, resourceId, typeKeyOf } from './ids.js';
 import type { Snapshot } from './snapshot.js';
-import { SnapshotSchema, computeStats, safeValidateSnapshot, validateSnapshot, verifySnapshotId } from './snapshot.js';
+import { MAX_LISTED_ISSUES, SnapshotSchema, computeStats, safeValidateSnapshot, validateSnapshot, verifySnapshotId } from './snapshot.js';
 
 const fixturesDir = fileURLToPath(new URL('../../../../fixtures/', import.meta.url));
 const readJson = (path: string): unknown => JSON.parse(readFileSync(path, 'utf8'));
@@ -165,6 +165,37 @@ describe('validateSnapshot', () => {
     if (!result.ok) {
       expect(result.issues.some((i) => i.path === 'kind')).toBe(true);
     }
+  });
+
+  it('lists the first problems only of a snapshot with hundreds of thousands of them', () => {
+    const snapshot = snapshots[0]!.data as Snapshot;
+    const problemsOf = (lists: Readonly<Record<string, unknown>>): number => {
+      const result = safeValidateSnapshot({ ...snapshot, ...lists });
+      return result.ok ? 0 : result.issues.length;
+    };
+    const network = { privateIps: [], publicIps: [], dnsNames: [], ports: Array(300_000).fill(-1) };
+    expect(problemsOf({ relationships: Array(300_000).fill(0) })).toBe(MAX_LISTED_ISSUES);
+    expect(problemsOf({ resources: [{ ...snapshot.resources[0], network }] })).toBe(MAX_LISTED_ISSUES);
+  });
+
+  it('accepts a resource whose raw is not scrubbed yet, however large', () => {
+    const snapshot = snapshots[0]!.data as Snapshot;
+    const raw = { Rules: Array(30_000).fill('0.0.0.0/0') };
+    expect(safeValidateSnapshot({ ...snapshot, resources: [{ ...snapshot.resources[0], raw }] }).ok).toBe(true);
+  });
+
+  it('says how many problems its message leaves out, a minimum when the list is full', () => {
+    const snapshot = snapshots[0]!.data as Snapshot;
+    const messageOf = (count: number): string => {
+      try {
+        return validateSnapshot({ ...snapshot, relationships: Array(count).fill(0) }).id;
+      } catch (error) {
+        return (error as Error).message;
+      }
+    };
+    expect(messageOf(5)).toMatch(/received number$/);
+    expect(messageOf(7)).toMatch(/ \(\+2 more\)$/);
+    expect(messageOf(300_000)).toMatch(/ \(\+995 or more\)$/);
   });
 
   it('accepts a coverage row with `error` (never `message`)', () => {

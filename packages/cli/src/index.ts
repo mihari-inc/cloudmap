@@ -14,8 +14,9 @@ import { describeError, exitCodeFor } from './errors.js';
 import type { CliIo } from './io.js';
 import { line, note, processIo } from './io.js';
 import { guardedIo } from './secrets.js';
-import { COMMAND_NAMES, EXIT_ERROR, EXIT_OK, HELP_FLAGS, USAGE, isCommandName } from './usage.js';
+import { COMMAND_NAMES, EXIT_ERROR, EXIT_OK, HELP_FLAGS, USAGE, VERSION_FLAGS, isCommandName } from './usage.js';
 import type { CommandName } from './usage.js';
+import { cliVersion } from './version.js';
 
 export type { CliCommand } from './command.js';
 export type { CliIo } from './io.js';
@@ -85,6 +86,10 @@ export const run = async (argv: readonly string[], rawIo: CliIo): Promise<number
   const [name, ...rest] = argv;
   if (name === undefined || HELP_FLAGS.has(name)) {
     line(io, USAGE);
+    return EXIT_OK;
+  }
+  if (VERSION_FLAGS.has(name)) {
+    line(io, cliVersion());
     return EXIT_OK;
   }
   if (!isCommandName(name)) {

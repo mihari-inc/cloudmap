@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 import { describe, expect, it } from 'vitest';
 
+import { MAX_LISTED_ISSUES } from '../bounded-parse.js';
 import type { Snapshot } from '../model/snapshot.js';
 import {
   CONTROL_KINDS,
@@ -38,6 +39,16 @@ const PUB = 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=';
 const agent = { id: AGENT, version: '0.1.0', publicKey: PUB, engineVersion: '0.1.0' };
 
 const envelope = (): Envelope => buildEnvelope({ snapshot: awsSmall, agent, seq: 4 });
+
+const refusalOf = (body: unknown): { readonly code?: string; readonly problems?: number } => {
+  try {
+    parseEnvelope(JSON.stringify(body));
+    return {};
+  } catch (error) {
+    const { code, cause } = error as { readonly code: string; readonly cause: readonly unknown[] };
+    return { code, problems: cause.length };
+  }
+};
 
 describe('message kinds', () => {
   it('EnvelopeKind ⊂ MessageKind and the control kinds are the complement', () => {
@@ -152,6 +163,19 @@ describe('envelope', () => {
     expect(parseEnvelope(textBody)).toEqual(e);
     expect(() => parseEnvelope('{"schema":"nope"}')).toThrow(expect.objectContaining({ code: 'E_ENVELOPE_INVALID' }));
     expect(() => parseEnvelope('not json')).toThrow(expect.objectContaining({ code: 'E_ENVELOPE_INVALID' }));
+  });
+
+  it.each([
+    ['of the wrong type', { deleted: Array(300_000).fill(0) }],
+    ['refused by a rule', { deleted: Array(300_000).fill({ id: '' }) }],
+  ])('keeps the first problems only of a body with hundreds of thousands of entries %s', (_what, lists) => {
+    expect(refusalOf({ ...envelope(), ...lists })).toEqual({ code: 'E_ENVELOPE_INVALID', problems: MAX_LISTED_ISSUES });
+  });
+
+  it('lists as many of a resource with hundreds of thousands of bad ports', () => {
+    const [first] = envelope().resources;
+    const network = { privateIps: [], publicIps: [], dnsNames: [], ports: Array(300_000).fill(-1) };
+    expect(refusalOf({ ...envelope(), resources: [{ ...first, network }] })).toEqual({ code: 'E_ENVELOPE_INVALID', problems: MAX_LISTED_ISSUES });
   });
 
   it('checkEnvelopeHeaders lists every field that disagrees with the signed headers', () => {

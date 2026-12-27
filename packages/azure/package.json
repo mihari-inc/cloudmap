@@ -1,6 +1,6 @@
 {
   "name": "@mihari/cloudmap-azure",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Azure discovery provider for @mihari/cloudmap (Azure Resource Graph). Not affiliated with AWS Cloud Map.",
   "license": "MIT",
   "repository": {
